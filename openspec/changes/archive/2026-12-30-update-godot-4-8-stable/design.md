@@ -61,7 +61,9 @@ A trial refresh in this worktree showed:
    commit from source; downloading the matching 4.8-stable release binaries
    keeps every workflow that provisions Godot aligned and removes the obsolete
    compile path. The active `ci_{linux,macos,windows}.yaml` workflows already
-   download 4.8-stable directly.
+   download 4.8-stable directly; macOS selects the per-architecture
+   `macos.arm64.zip` or `macos.x86_64.zip` asset because 4.8 no longer publishes
+   a universal archive.
 
 ## Risks / Trade-offs
 

@@ -9,7 +9,7 @@
 ## 2. Align documentation, demo, and CI with Godot 4.8-stable
 
 - [x] 2.1 Update `README.md` (title, minimum version, tested release link, `compatibility_minimum` example) and `test/demo/example.gdextension` / `test/demo/project.godot` (`compatibility_minimum`, `config/features`) from 4.7 to 4.8-stable / 4.8; verify no stale 4.7 references remain in those files.
-- [x] 2.2 Update `.github/workflows/ci_linux.yaml`, `ci_macos.yaml`, and `ci_windows.yaml` Godot install names, download URLs, and the Windows `GODOT` path from 4.7-stable to 4.8-stable; verify every download URL names `4.8-stable` archives.
+- [x] 2.2 Update `.github/workflows/ci_linux.yaml`, `ci_macos.yaml`, and `ci_windows.yaml` Godot install names, download URLs, and the Windows `GODOT` path from 4.7-stable to 4.8-stable; verify every download URL names `4.8-stable` archives. macOS uses its per-architecture `macos.arm64.zip`/`macos.x86_64.zip` assets.
 - [x] 2.3 Replace the stale source-build checkout in `.github/workflows/ci_build_godot_linux.yaml` and `ci_build_godot_windows.yaml` with official Godot 4.8-stable release downloads; verify both workflows fetch `4.8-stable` archives and upload the existing artifact names and paths.
 
 ## 3. Integration verification and commit

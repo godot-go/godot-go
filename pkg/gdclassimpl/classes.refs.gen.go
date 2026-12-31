@@ -696,6 +696,166 @@ func NewRefAnimationNodeExtensionGDExtensionReturnOwner(reference AnimationNodeE
 	return &RefAnimationNodeExtensionImpl{RefBase: NewRefTransfer[AnimationNodeExtension](reference)}
 }
 
+var _ RefAnimationNodeObserver = &RefAnimationNodeObserverImpl{}
+var _ Ref = &RefAnimationNodeObserverImpl{}
+
+type RefAnimationNodeObserverImpl struct {
+	*RefBase[AnimationNodeObserver]
+}
+
+func NewRefAnimationNodeObserver(reference AnimationNodeObserver) RefAnimationNodeObserver {
+	return &RefAnimationNodeObserverImpl{RefBase: NewRefInit[AnimationNodeObserver](reference)}
+}
+
+func NewRefAnimationNodeObserverAsRef(reference RefCounted) Ref {
+	return NewRef[AnimationNodeObserver](reference.(AnimationNodeObserver))
+}
+
+// NewRefAnimationNodeObserverAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefAnimationNodeObserverAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[AnimationNodeObserver](reference.(AnimationNodeObserver))
+}
+
+// NewRefAnimationNodeObserverGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewAnimationNodeObserverWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefAnimationNodeObserverGDExtensionIternalConstructor(reference AnimationNodeObserver) RefAnimationNodeObserver {
+	return &RefAnimationNodeObserverImpl{RefBase: NewRef[AnimationNodeObserver](reference)}
+}
+
+// NewRefAnimationNodeObserverGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefAnimationNodeObserverGDExtensionReturnOwner(reference AnimationNodeObserver) RefAnimationNodeObserver {
+	return &RefAnimationNodeObserverImpl{RefBase: NewRefTransfer[AnimationNodeObserver](reference)}
+}
+
+var _ RefAnimationNodeObserverBlendSpace = &RefAnimationNodeObserverBlendSpaceImpl{}
+var _ Ref = &RefAnimationNodeObserverBlendSpaceImpl{}
+
+type RefAnimationNodeObserverBlendSpaceImpl struct {
+	*RefBase[AnimationNodeObserverBlendSpace]
+}
+
+func NewRefAnimationNodeObserverBlendSpace(reference AnimationNodeObserverBlendSpace) RefAnimationNodeObserverBlendSpace {
+	return &RefAnimationNodeObserverBlendSpaceImpl{RefBase: NewRefInit[AnimationNodeObserverBlendSpace](reference)}
+}
+
+func NewRefAnimationNodeObserverBlendSpaceAsRef(reference RefCounted) Ref {
+	return NewRef[AnimationNodeObserverBlendSpace](reference.(AnimationNodeObserverBlendSpace))
+}
+
+// NewRefAnimationNodeObserverBlendSpaceAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefAnimationNodeObserverBlendSpaceAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[AnimationNodeObserverBlendSpace](reference.(AnimationNodeObserverBlendSpace))
+}
+
+// NewRefAnimationNodeObserverBlendSpaceGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewAnimationNodeObserverBlendSpaceWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefAnimationNodeObserverBlendSpaceGDExtensionIternalConstructor(reference AnimationNodeObserverBlendSpace) RefAnimationNodeObserverBlendSpace {
+	return &RefAnimationNodeObserverBlendSpaceImpl{RefBase: NewRef[AnimationNodeObserverBlendSpace](reference)}
+}
+
+// NewRefAnimationNodeObserverBlendSpaceGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefAnimationNodeObserverBlendSpaceGDExtensionReturnOwner(reference AnimationNodeObserverBlendSpace) RefAnimationNodeObserverBlendSpace {
+	return &RefAnimationNodeObserverBlendSpaceImpl{RefBase: NewRefTransfer[AnimationNodeObserverBlendSpace](reference)}
+}
+
+var _ RefAnimationNodeObserverOneShot = &RefAnimationNodeObserverOneShotImpl{}
+var _ Ref = &RefAnimationNodeObserverOneShotImpl{}
+
+type RefAnimationNodeObserverOneShotImpl struct {
+	*RefBase[AnimationNodeObserverOneShot]
+}
+
+func NewRefAnimationNodeObserverOneShot(reference AnimationNodeObserverOneShot) RefAnimationNodeObserverOneShot {
+	return &RefAnimationNodeObserverOneShotImpl{RefBase: NewRefInit[AnimationNodeObserverOneShot](reference)}
+}
+
+func NewRefAnimationNodeObserverOneShotAsRef(reference RefCounted) Ref {
+	return NewRef[AnimationNodeObserverOneShot](reference.(AnimationNodeObserverOneShot))
+}
+
+// NewRefAnimationNodeObserverOneShotAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefAnimationNodeObserverOneShotAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[AnimationNodeObserverOneShot](reference.(AnimationNodeObserverOneShot))
+}
+
+// NewRefAnimationNodeObserverOneShotGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewAnimationNodeObserverOneShotWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefAnimationNodeObserverOneShotGDExtensionIternalConstructor(reference AnimationNodeObserverOneShot) RefAnimationNodeObserverOneShot {
+	return &RefAnimationNodeObserverOneShotImpl{RefBase: NewRef[AnimationNodeObserverOneShot](reference)}
+}
+
+// NewRefAnimationNodeObserverOneShotGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefAnimationNodeObserverOneShotGDExtensionReturnOwner(reference AnimationNodeObserverOneShot) RefAnimationNodeObserverOneShot {
+	return &RefAnimationNodeObserverOneShotImpl{RefBase: NewRefTransfer[AnimationNodeObserverOneShot](reference)}
+}
+
+var _ RefAnimationNodeObserverTransition = &RefAnimationNodeObserverTransitionImpl{}
+var _ Ref = &RefAnimationNodeObserverTransitionImpl{}
+
+type RefAnimationNodeObserverTransitionImpl struct {
+	*RefBase[AnimationNodeObserverTransition]
+}
+
+func NewRefAnimationNodeObserverTransition(reference AnimationNodeObserverTransition) RefAnimationNodeObserverTransition {
+	return &RefAnimationNodeObserverTransitionImpl{RefBase: NewRefInit[AnimationNodeObserverTransition](reference)}
+}
+
+func NewRefAnimationNodeObserverTransitionAsRef(reference RefCounted) Ref {
+	return NewRef[AnimationNodeObserverTransition](reference.(AnimationNodeObserverTransition))
+}
+
+// NewRefAnimationNodeObserverTransitionAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefAnimationNodeObserverTransitionAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[AnimationNodeObserverTransition](reference.(AnimationNodeObserverTransition))
+}
+
+// NewRefAnimationNodeObserverTransitionGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewAnimationNodeObserverTransitionWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefAnimationNodeObserverTransitionGDExtensionIternalConstructor(reference AnimationNodeObserverTransition) RefAnimationNodeObserverTransition {
+	return &RefAnimationNodeObserverTransitionImpl{RefBase: NewRef[AnimationNodeObserverTransition](reference)}
+}
+
+// NewRefAnimationNodeObserverTransitionGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefAnimationNodeObserverTransitionGDExtensionReturnOwner(reference AnimationNodeObserverTransition) RefAnimationNodeObserverTransition {
+	return &RefAnimationNodeObserverTransitionImpl{RefBase: NewRefTransfer[AnimationNodeObserverTransition](reference)}
+}
+
 var _ RefAnimationNodeOneShot = &RefAnimationNodeOneShotImpl{}
 var _ Ref = &RefAnimationNodeOneShotImpl{}
 
@@ -7536,6 +7696,86 @@ func NewRefFontVariationGDExtensionReturnOwner(reference FontVariation) RefFontV
 	return &RefFontVariationImpl{RefBase: NewRefTransfer[FontVariation](reference)}
 }
 
+var _ RefFuzzySearch = &RefFuzzySearchImpl{}
+var _ Ref = &RefFuzzySearchImpl{}
+
+type RefFuzzySearchImpl struct {
+	*RefBase[FuzzySearch]
+}
+
+func NewRefFuzzySearch(reference FuzzySearch) RefFuzzySearch {
+	return &RefFuzzySearchImpl{RefBase: NewRefInit[FuzzySearch](reference)}
+}
+
+func NewRefFuzzySearchAsRef(reference RefCounted) Ref {
+	return NewRef[FuzzySearch](reference.(FuzzySearch))
+}
+
+// NewRefFuzzySearchAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefFuzzySearchAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[FuzzySearch](reference.(FuzzySearch))
+}
+
+// NewRefFuzzySearchGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewFuzzySearchWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefFuzzySearchGDExtensionIternalConstructor(reference FuzzySearch) RefFuzzySearch {
+	return &RefFuzzySearchImpl{RefBase: NewRef[FuzzySearch](reference)}
+}
+
+// NewRefFuzzySearchGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefFuzzySearchGDExtensionReturnOwner(reference FuzzySearch) RefFuzzySearch {
+	return &RefFuzzySearchImpl{RefBase: NewRefTransfer[FuzzySearch](reference)}
+}
+
+var _ RefFuzzySearchMatch = &RefFuzzySearchMatchImpl{}
+var _ Ref = &RefFuzzySearchMatchImpl{}
+
+type RefFuzzySearchMatchImpl struct {
+	*RefBase[FuzzySearchMatch]
+}
+
+func NewRefFuzzySearchMatch(reference FuzzySearchMatch) RefFuzzySearchMatch {
+	return &RefFuzzySearchMatchImpl{RefBase: NewRefInit[FuzzySearchMatch](reference)}
+}
+
+func NewRefFuzzySearchMatchAsRef(reference RefCounted) Ref {
+	return NewRef[FuzzySearchMatch](reference.(FuzzySearchMatch))
+}
+
+// NewRefFuzzySearchMatchAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefFuzzySearchMatchAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[FuzzySearchMatch](reference.(FuzzySearchMatch))
+}
+
+// NewRefFuzzySearchMatchGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewFuzzySearchMatchWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefFuzzySearchMatchGDExtensionIternalConstructor(reference FuzzySearchMatch) RefFuzzySearchMatch {
+	return &RefFuzzySearchMatchImpl{RefBase: NewRef[FuzzySearchMatch](reference)}
+}
+
+// NewRefFuzzySearchMatchGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefFuzzySearchMatchGDExtensionReturnOwner(reference FuzzySearchMatch) RefFuzzySearchMatch {
+	return &RefFuzzySearchMatchImpl{RefBase: NewRefTransfer[FuzzySearchMatch](reference)}
+}
+
 var _ RefGDExtension = &RefGDExtensionImpl{}
 var _ Ref = &RefGDExtensionImpl{}
 
@@ -13136,6 +13376,46 @@ func NewRefOpenXRSpatialComponentPolygon2DListGDExtensionReturnOwner(reference O
 	return &RefOpenXRSpatialComponentPolygon2DListImpl{RefBase: NewRefTransfer[OpenXRSpatialComponentPolygon2DList](reference)}
 }
 
+var _ RefOpenXRSpatialContainerState = &RefOpenXRSpatialContainerStateImpl{}
+var _ Ref = &RefOpenXRSpatialContainerStateImpl{}
+
+type RefOpenXRSpatialContainerStateImpl struct {
+	*RefBase[OpenXRSpatialContainerState]
+}
+
+func NewRefOpenXRSpatialContainerState(reference OpenXRSpatialContainerState) RefOpenXRSpatialContainerState {
+	return &RefOpenXRSpatialContainerStateImpl{RefBase: NewRefInit[OpenXRSpatialContainerState](reference)}
+}
+
+func NewRefOpenXRSpatialContainerStateAsRef(reference RefCounted) Ref {
+	return NewRef[OpenXRSpatialContainerState](reference.(OpenXRSpatialContainerState))
+}
+
+// NewRefOpenXRSpatialContainerStateAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefOpenXRSpatialContainerStateAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[OpenXRSpatialContainerState](reference.(OpenXRSpatialContainerState))
+}
+
+// NewRefOpenXRSpatialContainerStateGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewOpenXRSpatialContainerStateWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefOpenXRSpatialContainerStateGDExtensionIternalConstructor(reference OpenXRSpatialContainerState) RefOpenXRSpatialContainerState {
+	return &RefOpenXRSpatialContainerStateImpl{RefBase: NewRef[OpenXRSpatialContainerState](reference)}
+}
+
+// NewRefOpenXRSpatialContainerStateGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefOpenXRSpatialContainerStateGDExtensionReturnOwner(reference OpenXRSpatialContainerState) RefOpenXRSpatialContainerState {
+	return &RefOpenXRSpatialContainerStateImpl{RefBase: NewRefTransfer[OpenXRSpatialContainerState](reference)}
+}
+
 var _ RefOpenXRSpatialContextPersistenceConfig = &RefOpenXRSpatialContextPersistenceConfigImpl{}
 var _ Ref = &RefOpenXRSpatialContextPersistenceConfigImpl{}
 
@@ -13814,6 +14094,486 @@ func NewRefPhysicalSkyMaterialGDExtensionIternalConstructor(reference PhysicalSk
 // generated return path uses this; see builtin.NewRefTransfer.
 func NewRefPhysicalSkyMaterialGDExtensionReturnOwner(reference PhysicalSkyMaterial) RefPhysicalSkyMaterial {
 	return &RefPhysicalSkyMaterialImpl{RefBase: NewRefTransfer[PhysicalSkyMaterial](reference)}
+}
+
+var _ RefPhysicsCastMotionResult2D = &RefPhysicsCastMotionResult2DImpl{}
+var _ Ref = &RefPhysicsCastMotionResult2DImpl{}
+
+type RefPhysicsCastMotionResult2DImpl struct {
+	*RefBase[PhysicsCastMotionResult2D]
+}
+
+func NewRefPhysicsCastMotionResult2D(reference PhysicsCastMotionResult2D) RefPhysicsCastMotionResult2D {
+	return &RefPhysicsCastMotionResult2DImpl{RefBase: NewRefInit[PhysicsCastMotionResult2D](reference)}
+}
+
+func NewRefPhysicsCastMotionResult2DAsRef(reference RefCounted) Ref {
+	return NewRef[PhysicsCastMotionResult2D](reference.(PhysicsCastMotionResult2D))
+}
+
+// NewRefPhysicsCastMotionResult2DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefPhysicsCastMotionResult2DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[PhysicsCastMotionResult2D](reference.(PhysicsCastMotionResult2D))
+}
+
+// NewRefPhysicsCastMotionResult2DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewPhysicsCastMotionResult2DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefPhysicsCastMotionResult2DGDExtensionIternalConstructor(reference PhysicsCastMotionResult2D) RefPhysicsCastMotionResult2D {
+	return &RefPhysicsCastMotionResult2DImpl{RefBase: NewRef[PhysicsCastMotionResult2D](reference)}
+}
+
+// NewRefPhysicsCastMotionResult2DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefPhysicsCastMotionResult2DGDExtensionReturnOwner(reference PhysicsCastMotionResult2D) RefPhysicsCastMotionResult2D {
+	return &RefPhysicsCastMotionResult2DImpl{RefBase: NewRefTransfer[PhysicsCastMotionResult2D](reference)}
+}
+
+var _ RefPhysicsCastMotionResult3D = &RefPhysicsCastMotionResult3DImpl{}
+var _ Ref = &RefPhysicsCastMotionResult3DImpl{}
+
+type RefPhysicsCastMotionResult3DImpl struct {
+	*RefBase[PhysicsCastMotionResult3D]
+}
+
+func NewRefPhysicsCastMotionResult3D(reference PhysicsCastMotionResult3D) RefPhysicsCastMotionResult3D {
+	return &RefPhysicsCastMotionResult3DImpl{RefBase: NewRefInit[PhysicsCastMotionResult3D](reference)}
+}
+
+func NewRefPhysicsCastMotionResult3DAsRef(reference RefCounted) Ref {
+	return NewRef[PhysicsCastMotionResult3D](reference.(PhysicsCastMotionResult3D))
+}
+
+// NewRefPhysicsCastMotionResult3DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefPhysicsCastMotionResult3DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[PhysicsCastMotionResult3D](reference.(PhysicsCastMotionResult3D))
+}
+
+// NewRefPhysicsCastMotionResult3DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewPhysicsCastMotionResult3DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefPhysicsCastMotionResult3DGDExtensionIternalConstructor(reference PhysicsCastMotionResult3D) RefPhysicsCastMotionResult3D {
+	return &RefPhysicsCastMotionResult3DImpl{RefBase: NewRef[PhysicsCastMotionResult3D](reference)}
+}
+
+// NewRefPhysicsCastMotionResult3DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefPhysicsCastMotionResult3DGDExtensionReturnOwner(reference PhysicsCastMotionResult3D) RefPhysicsCastMotionResult3D {
+	return &RefPhysicsCastMotionResult3DImpl{RefBase: NewRefTransfer[PhysicsCastMotionResult3D](reference)}
+}
+
+var _ RefPhysicsCollideShapeResult2D = &RefPhysicsCollideShapeResult2DImpl{}
+var _ Ref = &RefPhysicsCollideShapeResult2DImpl{}
+
+type RefPhysicsCollideShapeResult2DImpl struct {
+	*RefBase[PhysicsCollideShapeResult2D]
+}
+
+func NewRefPhysicsCollideShapeResult2D(reference PhysicsCollideShapeResult2D) RefPhysicsCollideShapeResult2D {
+	return &RefPhysicsCollideShapeResult2DImpl{RefBase: NewRefInit[PhysicsCollideShapeResult2D](reference)}
+}
+
+func NewRefPhysicsCollideShapeResult2DAsRef(reference RefCounted) Ref {
+	return NewRef[PhysicsCollideShapeResult2D](reference.(PhysicsCollideShapeResult2D))
+}
+
+// NewRefPhysicsCollideShapeResult2DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefPhysicsCollideShapeResult2DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[PhysicsCollideShapeResult2D](reference.(PhysicsCollideShapeResult2D))
+}
+
+// NewRefPhysicsCollideShapeResult2DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewPhysicsCollideShapeResult2DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefPhysicsCollideShapeResult2DGDExtensionIternalConstructor(reference PhysicsCollideShapeResult2D) RefPhysicsCollideShapeResult2D {
+	return &RefPhysicsCollideShapeResult2DImpl{RefBase: NewRef[PhysicsCollideShapeResult2D](reference)}
+}
+
+// NewRefPhysicsCollideShapeResult2DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefPhysicsCollideShapeResult2DGDExtensionReturnOwner(reference PhysicsCollideShapeResult2D) RefPhysicsCollideShapeResult2D {
+	return &RefPhysicsCollideShapeResult2DImpl{RefBase: NewRefTransfer[PhysicsCollideShapeResult2D](reference)}
+}
+
+var _ RefPhysicsCollideShapeResult3D = &RefPhysicsCollideShapeResult3DImpl{}
+var _ Ref = &RefPhysicsCollideShapeResult3DImpl{}
+
+type RefPhysicsCollideShapeResult3DImpl struct {
+	*RefBase[PhysicsCollideShapeResult3D]
+}
+
+func NewRefPhysicsCollideShapeResult3D(reference PhysicsCollideShapeResult3D) RefPhysicsCollideShapeResult3D {
+	return &RefPhysicsCollideShapeResult3DImpl{RefBase: NewRefInit[PhysicsCollideShapeResult3D](reference)}
+}
+
+func NewRefPhysicsCollideShapeResult3DAsRef(reference RefCounted) Ref {
+	return NewRef[PhysicsCollideShapeResult3D](reference.(PhysicsCollideShapeResult3D))
+}
+
+// NewRefPhysicsCollideShapeResult3DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefPhysicsCollideShapeResult3DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[PhysicsCollideShapeResult3D](reference.(PhysicsCollideShapeResult3D))
+}
+
+// NewRefPhysicsCollideShapeResult3DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewPhysicsCollideShapeResult3DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefPhysicsCollideShapeResult3DGDExtensionIternalConstructor(reference PhysicsCollideShapeResult3D) RefPhysicsCollideShapeResult3D {
+	return &RefPhysicsCollideShapeResult3DImpl{RefBase: NewRef[PhysicsCollideShapeResult3D](reference)}
+}
+
+// NewRefPhysicsCollideShapeResult3DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefPhysicsCollideShapeResult3DGDExtensionReturnOwner(reference PhysicsCollideShapeResult3D) RefPhysicsCollideShapeResult3D {
+	return &RefPhysicsCollideShapeResult3DImpl{RefBase: NewRefTransfer[PhysicsCollideShapeResult3D](reference)}
+}
+
+var _ RefPhysicsGetRestInfoResult2D = &RefPhysicsGetRestInfoResult2DImpl{}
+var _ Ref = &RefPhysicsGetRestInfoResult2DImpl{}
+
+type RefPhysicsGetRestInfoResult2DImpl struct {
+	*RefBase[PhysicsGetRestInfoResult2D]
+}
+
+func NewRefPhysicsGetRestInfoResult2D(reference PhysicsGetRestInfoResult2D) RefPhysicsGetRestInfoResult2D {
+	return &RefPhysicsGetRestInfoResult2DImpl{RefBase: NewRefInit[PhysicsGetRestInfoResult2D](reference)}
+}
+
+func NewRefPhysicsGetRestInfoResult2DAsRef(reference RefCounted) Ref {
+	return NewRef[PhysicsGetRestInfoResult2D](reference.(PhysicsGetRestInfoResult2D))
+}
+
+// NewRefPhysicsGetRestInfoResult2DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefPhysicsGetRestInfoResult2DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[PhysicsGetRestInfoResult2D](reference.(PhysicsGetRestInfoResult2D))
+}
+
+// NewRefPhysicsGetRestInfoResult2DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewPhysicsGetRestInfoResult2DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefPhysicsGetRestInfoResult2DGDExtensionIternalConstructor(reference PhysicsGetRestInfoResult2D) RefPhysicsGetRestInfoResult2D {
+	return &RefPhysicsGetRestInfoResult2DImpl{RefBase: NewRef[PhysicsGetRestInfoResult2D](reference)}
+}
+
+// NewRefPhysicsGetRestInfoResult2DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefPhysicsGetRestInfoResult2DGDExtensionReturnOwner(reference PhysicsGetRestInfoResult2D) RefPhysicsGetRestInfoResult2D {
+	return &RefPhysicsGetRestInfoResult2DImpl{RefBase: NewRefTransfer[PhysicsGetRestInfoResult2D](reference)}
+}
+
+var _ RefPhysicsGetRestInfoResult3D = &RefPhysicsGetRestInfoResult3DImpl{}
+var _ Ref = &RefPhysicsGetRestInfoResult3DImpl{}
+
+type RefPhysicsGetRestInfoResult3DImpl struct {
+	*RefBase[PhysicsGetRestInfoResult3D]
+}
+
+func NewRefPhysicsGetRestInfoResult3D(reference PhysicsGetRestInfoResult3D) RefPhysicsGetRestInfoResult3D {
+	return &RefPhysicsGetRestInfoResult3DImpl{RefBase: NewRefInit[PhysicsGetRestInfoResult3D](reference)}
+}
+
+func NewRefPhysicsGetRestInfoResult3DAsRef(reference RefCounted) Ref {
+	return NewRef[PhysicsGetRestInfoResult3D](reference.(PhysicsGetRestInfoResult3D))
+}
+
+// NewRefPhysicsGetRestInfoResult3DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefPhysicsGetRestInfoResult3DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[PhysicsGetRestInfoResult3D](reference.(PhysicsGetRestInfoResult3D))
+}
+
+// NewRefPhysicsGetRestInfoResult3DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewPhysicsGetRestInfoResult3DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefPhysicsGetRestInfoResult3DGDExtensionIternalConstructor(reference PhysicsGetRestInfoResult3D) RefPhysicsGetRestInfoResult3D {
+	return &RefPhysicsGetRestInfoResult3DImpl{RefBase: NewRef[PhysicsGetRestInfoResult3D](reference)}
+}
+
+// NewRefPhysicsGetRestInfoResult3DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefPhysicsGetRestInfoResult3DGDExtensionReturnOwner(reference PhysicsGetRestInfoResult3D) RefPhysicsGetRestInfoResult3D {
+	return &RefPhysicsGetRestInfoResult3DImpl{RefBase: NewRefTransfer[PhysicsGetRestInfoResult3D](reference)}
+}
+
+var _ RefPhysicsIntersectPointResult2D = &RefPhysicsIntersectPointResult2DImpl{}
+var _ Ref = &RefPhysicsIntersectPointResult2DImpl{}
+
+type RefPhysicsIntersectPointResult2DImpl struct {
+	*RefBase[PhysicsIntersectPointResult2D]
+}
+
+func NewRefPhysicsIntersectPointResult2D(reference PhysicsIntersectPointResult2D) RefPhysicsIntersectPointResult2D {
+	return &RefPhysicsIntersectPointResult2DImpl{RefBase: NewRefInit[PhysicsIntersectPointResult2D](reference)}
+}
+
+func NewRefPhysicsIntersectPointResult2DAsRef(reference RefCounted) Ref {
+	return NewRef[PhysicsIntersectPointResult2D](reference.(PhysicsIntersectPointResult2D))
+}
+
+// NewRefPhysicsIntersectPointResult2DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefPhysicsIntersectPointResult2DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[PhysicsIntersectPointResult2D](reference.(PhysicsIntersectPointResult2D))
+}
+
+// NewRefPhysicsIntersectPointResult2DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewPhysicsIntersectPointResult2DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefPhysicsIntersectPointResult2DGDExtensionIternalConstructor(reference PhysicsIntersectPointResult2D) RefPhysicsIntersectPointResult2D {
+	return &RefPhysicsIntersectPointResult2DImpl{RefBase: NewRef[PhysicsIntersectPointResult2D](reference)}
+}
+
+// NewRefPhysicsIntersectPointResult2DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefPhysicsIntersectPointResult2DGDExtensionReturnOwner(reference PhysicsIntersectPointResult2D) RefPhysicsIntersectPointResult2D {
+	return &RefPhysicsIntersectPointResult2DImpl{RefBase: NewRefTransfer[PhysicsIntersectPointResult2D](reference)}
+}
+
+var _ RefPhysicsIntersectPointResult3D = &RefPhysicsIntersectPointResult3DImpl{}
+var _ Ref = &RefPhysicsIntersectPointResult3DImpl{}
+
+type RefPhysicsIntersectPointResult3DImpl struct {
+	*RefBase[PhysicsIntersectPointResult3D]
+}
+
+func NewRefPhysicsIntersectPointResult3D(reference PhysicsIntersectPointResult3D) RefPhysicsIntersectPointResult3D {
+	return &RefPhysicsIntersectPointResult3DImpl{RefBase: NewRefInit[PhysicsIntersectPointResult3D](reference)}
+}
+
+func NewRefPhysicsIntersectPointResult3DAsRef(reference RefCounted) Ref {
+	return NewRef[PhysicsIntersectPointResult3D](reference.(PhysicsIntersectPointResult3D))
+}
+
+// NewRefPhysicsIntersectPointResult3DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefPhysicsIntersectPointResult3DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[PhysicsIntersectPointResult3D](reference.(PhysicsIntersectPointResult3D))
+}
+
+// NewRefPhysicsIntersectPointResult3DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewPhysicsIntersectPointResult3DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefPhysicsIntersectPointResult3DGDExtensionIternalConstructor(reference PhysicsIntersectPointResult3D) RefPhysicsIntersectPointResult3D {
+	return &RefPhysicsIntersectPointResult3DImpl{RefBase: NewRef[PhysicsIntersectPointResult3D](reference)}
+}
+
+// NewRefPhysicsIntersectPointResult3DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefPhysicsIntersectPointResult3DGDExtensionReturnOwner(reference PhysicsIntersectPointResult3D) RefPhysicsIntersectPointResult3D {
+	return &RefPhysicsIntersectPointResult3DImpl{RefBase: NewRefTransfer[PhysicsIntersectPointResult3D](reference)}
+}
+
+var _ RefPhysicsIntersectRayResult2D = &RefPhysicsIntersectRayResult2DImpl{}
+var _ Ref = &RefPhysicsIntersectRayResult2DImpl{}
+
+type RefPhysicsIntersectRayResult2DImpl struct {
+	*RefBase[PhysicsIntersectRayResult2D]
+}
+
+func NewRefPhysicsIntersectRayResult2D(reference PhysicsIntersectRayResult2D) RefPhysicsIntersectRayResult2D {
+	return &RefPhysicsIntersectRayResult2DImpl{RefBase: NewRefInit[PhysicsIntersectRayResult2D](reference)}
+}
+
+func NewRefPhysicsIntersectRayResult2DAsRef(reference RefCounted) Ref {
+	return NewRef[PhysicsIntersectRayResult2D](reference.(PhysicsIntersectRayResult2D))
+}
+
+// NewRefPhysicsIntersectRayResult2DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefPhysicsIntersectRayResult2DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[PhysicsIntersectRayResult2D](reference.(PhysicsIntersectRayResult2D))
+}
+
+// NewRefPhysicsIntersectRayResult2DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewPhysicsIntersectRayResult2DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefPhysicsIntersectRayResult2DGDExtensionIternalConstructor(reference PhysicsIntersectRayResult2D) RefPhysicsIntersectRayResult2D {
+	return &RefPhysicsIntersectRayResult2DImpl{RefBase: NewRef[PhysicsIntersectRayResult2D](reference)}
+}
+
+// NewRefPhysicsIntersectRayResult2DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefPhysicsIntersectRayResult2DGDExtensionReturnOwner(reference PhysicsIntersectRayResult2D) RefPhysicsIntersectRayResult2D {
+	return &RefPhysicsIntersectRayResult2DImpl{RefBase: NewRefTransfer[PhysicsIntersectRayResult2D](reference)}
+}
+
+var _ RefPhysicsIntersectRayResult3D = &RefPhysicsIntersectRayResult3DImpl{}
+var _ Ref = &RefPhysicsIntersectRayResult3DImpl{}
+
+type RefPhysicsIntersectRayResult3DImpl struct {
+	*RefBase[PhysicsIntersectRayResult3D]
+}
+
+func NewRefPhysicsIntersectRayResult3D(reference PhysicsIntersectRayResult3D) RefPhysicsIntersectRayResult3D {
+	return &RefPhysicsIntersectRayResult3DImpl{RefBase: NewRefInit[PhysicsIntersectRayResult3D](reference)}
+}
+
+func NewRefPhysicsIntersectRayResult3DAsRef(reference RefCounted) Ref {
+	return NewRef[PhysicsIntersectRayResult3D](reference.(PhysicsIntersectRayResult3D))
+}
+
+// NewRefPhysicsIntersectRayResult3DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefPhysicsIntersectRayResult3DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[PhysicsIntersectRayResult3D](reference.(PhysicsIntersectRayResult3D))
+}
+
+// NewRefPhysicsIntersectRayResult3DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewPhysicsIntersectRayResult3DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefPhysicsIntersectRayResult3DGDExtensionIternalConstructor(reference PhysicsIntersectRayResult3D) RefPhysicsIntersectRayResult3D {
+	return &RefPhysicsIntersectRayResult3DImpl{RefBase: NewRef[PhysicsIntersectRayResult3D](reference)}
+}
+
+// NewRefPhysicsIntersectRayResult3DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefPhysicsIntersectRayResult3DGDExtensionReturnOwner(reference PhysicsIntersectRayResult3D) RefPhysicsIntersectRayResult3D {
+	return &RefPhysicsIntersectRayResult3DImpl{RefBase: NewRefTransfer[PhysicsIntersectRayResult3D](reference)}
+}
+
+var _ RefPhysicsIntersectShapeResult2D = &RefPhysicsIntersectShapeResult2DImpl{}
+var _ Ref = &RefPhysicsIntersectShapeResult2DImpl{}
+
+type RefPhysicsIntersectShapeResult2DImpl struct {
+	*RefBase[PhysicsIntersectShapeResult2D]
+}
+
+func NewRefPhysicsIntersectShapeResult2D(reference PhysicsIntersectShapeResult2D) RefPhysicsIntersectShapeResult2D {
+	return &RefPhysicsIntersectShapeResult2DImpl{RefBase: NewRefInit[PhysicsIntersectShapeResult2D](reference)}
+}
+
+func NewRefPhysicsIntersectShapeResult2DAsRef(reference RefCounted) Ref {
+	return NewRef[PhysicsIntersectShapeResult2D](reference.(PhysicsIntersectShapeResult2D))
+}
+
+// NewRefPhysicsIntersectShapeResult2DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefPhysicsIntersectShapeResult2DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[PhysicsIntersectShapeResult2D](reference.(PhysicsIntersectShapeResult2D))
+}
+
+// NewRefPhysicsIntersectShapeResult2DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewPhysicsIntersectShapeResult2DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefPhysicsIntersectShapeResult2DGDExtensionIternalConstructor(reference PhysicsIntersectShapeResult2D) RefPhysicsIntersectShapeResult2D {
+	return &RefPhysicsIntersectShapeResult2DImpl{RefBase: NewRef[PhysicsIntersectShapeResult2D](reference)}
+}
+
+// NewRefPhysicsIntersectShapeResult2DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefPhysicsIntersectShapeResult2DGDExtensionReturnOwner(reference PhysicsIntersectShapeResult2D) RefPhysicsIntersectShapeResult2D {
+	return &RefPhysicsIntersectShapeResult2DImpl{RefBase: NewRefTransfer[PhysicsIntersectShapeResult2D](reference)}
+}
+
+var _ RefPhysicsIntersectShapeResult3D = &RefPhysicsIntersectShapeResult3DImpl{}
+var _ Ref = &RefPhysicsIntersectShapeResult3DImpl{}
+
+type RefPhysicsIntersectShapeResult3DImpl struct {
+	*RefBase[PhysicsIntersectShapeResult3D]
+}
+
+func NewRefPhysicsIntersectShapeResult3D(reference PhysicsIntersectShapeResult3D) RefPhysicsIntersectShapeResult3D {
+	return &RefPhysicsIntersectShapeResult3DImpl{RefBase: NewRefInit[PhysicsIntersectShapeResult3D](reference)}
+}
+
+func NewRefPhysicsIntersectShapeResult3DAsRef(reference RefCounted) Ref {
+	return NewRef[PhysicsIntersectShapeResult3D](reference.(PhysicsIntersectShapeResult3D))
+}
+
+// NewRefPhysicsIntersectShapeResult3DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefPhysicsIntersectShapeResult3DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[PhysicsIntersectShapeResult3D](reference.(PhysicsIntersectShapeResult3D))
+}
+
+// NewRefPhysicsIntersectShapeResult3DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewPhysicsIntersectShapeResult3DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefPhysicsIntersectShapeResult3DGDExtensionIternalConstructor(reference PhysicsIntersectShapeResult3D) RefPhysicsIntersectShapeResult3D {
+	return &RefPhysicsIntersectShapeResult3DImpl{RefBase: NewRef[PhysicsIntersectShapeResult3D](reference)}
+}
+
+// NewRefPhysicsIntersectShapeResult3DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefPhysicsIntersectShapeResult3DGDExtensionReturnOwner(reference PhysicsIntersectShapeResult3D) RefPhysicsIntersectShapeResult3D {
+	return &RefPhysicsIntersectShapeResult3DImpl{RefBase: NewRefTransfer[PhysicsIntersectShapeResult3D](reference)}
 }
 
 var _ RefPhysicsMaterial = &RefPhysicsMaterialImpl{}
@@ -16856,6 +17616,46 @@ func NewRefResourceImporterShaderFileGDExtensionReturnOwner(reference ResourceIm
 	return &RefResourceImporterShaderFileImpl{RefBase: NewRefTransfer[ResourceImporterShaderFile](reference)}
 }
 
+var _ RefResourceImporterStreamedTexture = &RefResourceImporterStreamedTextureImpl{}
+var _ Ref = &RefResourceImporterStreamedTextureImpl{}
+
+type RefResourceImporterStreamedTextureImpl struct {
+	*RefBase[ResourceImporterStreamedTexture]
+}
+
+func NewRefResourceImporterStreamedTexture(reference ResourceImporterStreamedTexture) RefResourceImporterStreamedTexture {
+	return &RefResourceImporterStreamedTextureImpl{RefBase: NewRefInit[ResourceImporterStreamedTexture](reference)}
+}
+
+func NewRefResourceImporterStreamedTextureAsRef(reference RefCounted) Ref {
+	return NewRef[ResourceImporterStreamedTexture](reference.(ResourceImporterStreamedTexture))
+}
+
+// NewRefResourceImporterStreamedTextureAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefResourceImporterStreamedTextureAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[ResourceImporterStreamedTexture](reference.(ResourceImporterStreamedTexture))
+}
+
+// NewRefResourceImporterStreamedTextureGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewResourceImporterStreamedTextureWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefResourceImporterStreamedTextureGDExtensionIternalConstructor(reference ResourceImporterStreamedTexture) RefResourceImporterStreamedTexture {
+	return &RefResourceImporterStreamedTextureImpl{RefBase: NewRef[ResourceImporterStreamedTexture](reference)}
+}
+
+// NewRefResourceImporterStreamedTextureGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefResourceImporterStreamedTextureGDExtensionReturnOwner(reference ResourceImporterStreamedTexture) RefResourceImporterStreamedTexture {
+	return &RefResourceImporterStreamedTextureImpl{RefBase: NewRefTransfer[ResourceImporterStreamedTexture](reference)}
+}
+
 var _ RefResourceImporterTexture = &RefResourceImporterTextureImpl{}
 var _ Ref = &RefResourceImporterTextureImpl{}
 
@@ -18854,6 +19654,46 @@ func NewRefStreamPeerUDSGDExtensionIternalConstructor(reference StreamPeerUDS) R
 // generated return path uses this; see builtin.NewRefTransfer.
 func NewRefStreamPeerUDSGDExtensionReturnOwner(reference StreamPeerUDS) RefStreamPeerUDS {
 	return &RefStreamPeerUDSImpl{RefBase: NewRefTransfer[StreamPeerUDS](reference)}
+}
+
+var _ RefStreamedTexture2D = &RefStreamedTexture2DImpl{}
+var _ Ref = &RefStreamedTexture2DImpl{}
+
+type RefStreamedTexture2DImpl struct {
+	*RefBase[StreamedTexture2D]
+}
+
+func NewRefStreamedTexture2D(reference StreamedTexture2D) RefStreamedTexture2D {
+	return &RefStreamedTexture2DImpl{RefBase: NewRefInit[StreamedTexture2D](reference)}
+}
+
+func NewRefStreamedTexture2DAsRef(reference RefCounted) Ref {
+	return NewRef[StreamedTexture2D](reference.(StreamedTexture2D))
+}
+
+// NewRefStreamedTexture2DAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefStreamedTexture2DAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[StreamedTexture2D](reference.(StreamedTexture2D))
+}
+
+// NewRefStreamedTexture2DGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewStreamedTexture2DWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefStreamedTexture2DGDExtensionIternalConstructor(reference StreamedTexture2D) RefStreamedTexture2D {
+	return &RefStreamedTexture2DImpl{RefBase: NewRef[StreamedTexture2D](reference)}
+}
+
+// NewRefStreamedTexture2DGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefStreamedTexture2DGDExtensionReturnOwner(reference StreamedTexture2D) RefStreamedTexture2D {
+	return &RefStreamedTexture2DImpl{RefBase: NewRefTransfer[StreamedTexture2D](reference)}
 }
 
 var _ RefStyleBox = &RefStyleBoxImpl{}
@@ -20936,6 +21776,46 @@ func NewRefVisualShaderGDExtensionReturnOwner(reference VisualShader) RefVisualS
 	return &RefVisualShaderImpl{RefBase: NewRefTransfer[VisualShader](reference)}
 }
 
+var _ RefVisualShaderGroup = &RefVisualShaderGroupImpl{}
+var _ Ref = &RefVisualShaderGroupImpl{}
+
+type RefVisualShaderGroupImpl struct {
+	*RefBase[VisualShaderGroup]
+}
+
+func NewRefVisualShaderGroup(reference VisualShaderGroup) RefVisualShaderGroup {
+	return &RefVisualShaderGroupImpl{RefBase: NewRefInit[VisualShaderGroup](reference)}
+}
+
+func NewRefVisualShaderGroupAsRef(reference RefCounted) Ref {
+	return NewRef[VisualShaderGroup](reference.(VisualShaderGroup))
+}
+
+// NewRefVisualShaderGroupAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefVisualShaderGroupAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[VisualShaderGroup](reference.(VisualShaderGroup))
+}
+
+// NewRefVisualShaderGroupGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewVisualShaderGroupWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefVisualShaderGroupGDExtensionIternalConstructor(reference VisualShaderGroup) RefVisualShaderGroup {
+	return &RefVisualShaderGroupImpl{RefBase: NewRef[VisualShaderGroup](reference)}
+}
+
+// NewRefVisualShaderGroupGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefVisualShaderGroupGDExtensionReturnOwner(reference VisualShaderGroup) RefVisualShaderGroup {
+	return &RefVisualShaderGroupImpl{RefBase: NewRefTransfer[VisualShaderGroup](reference)}
+}
+
 var _ RefVisualShaderNode = &RefVisualShaderNodeImpl{}
 var _ Ref = &RefVisualShaderNodeImpl{}
 
@@ -22136,6 +23016,46 @@ func NewRefVisualShaderNodeGlobalExpressionGDExtensionReturnOwner(reference Visu
 	return &RefVisualShaderNodeGlobalExpressionImpl{RefBase: NewRefTransfer[VisualShaderNodeGlobalExpression](reference)}
 }
 
+var _ RefVisualShaderNodeGroup = &RefVisualShaderNodeGroupImpl{}
+var _ Ref = &RefVisualShaderNodeGroupImpl{}
+
+type RefVisualShaderNodeGroupImpl struct {
+	*RefBase[VisualShaderNodeGroup]
+}
+
+func NewRefVisualShaderNodeGroup(reference VisualShaderNodeGroup) RefVisualShaderNodeGroup {
+	return &RefVisualShaderNodeGroupImpl{RefBase: NewRefInit[VisualShaderNodeGroup](reference)}
+}
+
+func NewRefVisualShaderNodeGroupAsRef(reference RefCounted) Ref {
+	return NewRef[VisualShaderNodeGroup](reference.(VisualShaderNodeGroup))
+}
+
+// NewRefVisualShaderNodeGroupAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefVisualShaderNodeGroupAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[VisualShaderNodeGroup](reference.(VisualShaderNodeGroup))
+}
+
+// NewRefVisualShaderNodeGroupGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewVisualShaderNodeGroupWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefVisualShaderNodeGroupGDExtensionIternalConstructor(reference VisualShaderNodeGroup) RefVisualShaderNodeGroup {
+	return &RefVisualShaderNodeGroupImpl{RefBase: NewRef[VisualShaderNodeGroup](reference)}
+}
+
+// NewRefVisualShaderNodeGroupGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefVisualShaderNodeGroupGDExtensionReturnOwner(reference VisualShaderNodeGroup) RefVisualShaderNodeGroup {
+	return &RefVisualShaderNodeGroupImpl{RefBase: NewRefTransfer[VisualShaderNodeGroup](reference)}
+}
+
 var _ RefVisualShaderNodeGroupBase = &RefVisualShaderNodeGroupBaseImpl{}
 var _ Ref = &RefVisualShaderNodeGroupBaseImpl{}
 
@@ -22174,6 +23094,86 @@ func NewRefVisualShaderNodeGroupBaseGDExtensionIternalConstructor(reference Visu
 // generated return path uses this; see builtin.NewRefTransfer.
 func NewRefVisualShaderNodeGroupBaseGDExtensionReturnOwner(reference VisualShaderNodeGroupBase) RefVisualShaderNodeGroupBase {
 	return &RefVisualShaderNodeGroupBaseImpl{RefBase: NewRefTransfer[VisualShaderNodeGroupBase](reference)}
+}
+
+var _ RefVisualShaderNodeGroupInput = &RefVisualShaderNodeGroupInputImpl{}
+var _ Ref = &RefVisualShaderNodeGroupInputImpl{}
+
+type RefVisualShaderNodeGroupInputImpl struct {
+	*RefBase[VisualShaderNodeGroupInput]
+}
+
+func NewRefVisualShaderNodeGroupInput(reference VisualShaderNodeGroupInput) RefVisualShaderNodeGroupInput {
+	return &RefVisualShaderNodeGroupInputImpl{RefBase: NewRefInit[VisualShaderNodeGroupInput](reference)}
+}
+
+func NewRefVisualShaderNodeGroupInputAsRef(reference RefCounted) Ref {
+	return NewRef[VisualShaderNodeGroupInput](reference.(VisualShaderNodeGroupInput))
+}
+
+// NewRefVisualShaderNodeGroupInputAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefVisualShaderNodeGroupInputAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[VisualShaderNodeGroupInput](reference.(VisualShaderNodeGroupInput))
+}
+
+// NewRefVisualShaderNodeGroupInputGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewVisualShaderNodeGroupInputWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefVisualShaderNodeGroupInputGDExtensionIternalConstructor(reference VisualShaderNodeGroupInput) RefVisualShaderNodeGroupInput {
+	return &RefVisualShaderNodeGroupInputImpl{RefBase: NewRef[VisualShaderNodeGroupInput](reference)}
+}
+
+// NewRefVisualShaderNodeGroupInputGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefVisualShaderNodeGroupInputGDExtensionReturnOwner(reference VisualShaderNodeGroupInput) RefVisualShaderNodeGroupInput {
+	return &RefVisualShaderNodeGroupInputImpl{RefBase: NewRefTransfer[VisualShaderNodeGroupInput](reference)}
+}
+
+var _ RefVisualShaderNodeGroupOutput = &RefVisualShaderNodeGroupOutputImpl{}
+var _ Ref = &RefVisualShaderNodeGroupOutputImpl{}
+
+type RefVisualShaderNodeGroupOutputImpl struct {
+	*RefBase[VisualShaderNodeGroupOutput]
+}
+
+func NewRefVisualShaderNodeGroupOutput(reference VisualShaderNodeGroupOutput) RefVisualShaderNodeGroupOutput {
+	return &RefVisualShaderNodeGroupOutputImpl{RefBase: NewRefInit[VisualShaderNodeGroupOutput](reference)}
+}
+
+func NewRefVisualShaderNodeGroupOutputAsRef(reference RefCounted) Ref {
+	return NewRef[VisualShaderNodeGroupOutput](reference.(VisualShaderNodeGroupOutput))
+}
+
+// NewRefVisualShaderNodeGroupOutputAsRefAcquired wraps an object the caller merely
+// observes and takes a reference of its own, released by a finalizer on drop.
+// The method-argument decode paths register this flavor so a Go method that
+// stores its Ref parameter keeps the object alive, mirroring godot-cpp's
+// PtrToArg<Ref<T>>::convert; see builtin.NewRefAcquire.
+func NewRefVisualShaderNodeGroupOutputAsRefAcquired(reference RefCounted) Ref {
+	return NewRefAcquire[VisualShaderNodeGroupOutput](reference.(VisualShaderNodeGroupOutput))
+}
+
+// NewRefVisualShaderNodeGroupOutputGDExtensionIternalConstructor wraps an instance this
+// binding constructed but does not hold an engine reference to, such as the
+// Go-side object built by NewVisualShaderNodeGroupOutputWithGodotOwnerObject. Borrowing: dropping
+// the wrapper releases nothing.
+func NewRefVisualShaderNodeGroupOutputGDExtensionIternalConstructor(reference VisualShaderNodeGroupOutput) RefVisualShaderNodeGroupOutput {
+	return &RefVisualShaderNodeGroupOutputImpl{RefBase: NewRef[VisualShaderNodeGroupOutput](reference)}
+}
+
+// NewRefVisualShaderNodeGroupOutputGDExtensionReturnOwner wraps a reference the engine
+// transferred into a ptrcall return slot. The +1 already exists and is now
+// owned here, so a finalizer releases it exactly once on drop. Only the
+// generated return path uses this; see builtin.NewRefTransfer.
+func NewRefVisualShaderNodeGroupOutputGDExtensionReturnOwner(reference VisualShaderNodeGroupOutput) RefVisualShaderNodeGroupOutput {
+	return &RefVisualShaderNodeGroupOutputImpl{RefBase: NewRefTransfer[VisualShaderNodeGroupOutput](reference)}
 }
 
 var _ RefVisualShaderNodeIf = &RefVisualShaderNodeIfImpl{}

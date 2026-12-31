@@ -6,9 +6,9 @@
   "C": "creation-info routed names not present in extension_api.json: _get, _get_property_list, _notification, _property_can_revert, _property_get_revert, _set, _to_string, _validate_property"
  },
  "counts": {
-  "total_virtuals": 1437,
-  "category_a": 524,
-  "category_b": 913
+  "total_virtuals": 1449,
+  "category_a": 529,
+  "category_b": 920
  },
  "category_a": [
   {
@@ -351,6 +351,14 @@
    "class": "OpenXRSpatialComponentData",
    "method": "_get_component_type",
    "signature": [],
+   "return_type": "uint64"
+  },
+  {
+   "class": "OpenXRStructureBase",
+   "method": "_get_header",
+   "signature": [
+    "uint64"
+   ],
    "return_type": "uint64"
   },
   {
@@ -1669,6 +1677,14 @@
   },
   {
    "class": "PhysicsServer3DExtension",
+   "method": "_generic_6dof_joint_get_angular_target_rotation",
+   "signature": [
+    "RID"
+   ],
+   "return_type": "Quaternion"
+  },
+  {
+   "class": "PhysicsServer3DExtension",
    "method": "_generic_6dof_joint_get_flag",
    "signature": [
     "RID",
@@ -2876,6 +2892,12 @@
   },
   {
    "class": "TextServerExtension",
+   "method": "_get_short_name",
+   "signature": [],
+   "return_type": "String"
+  },
+  {
+   "class": "TextServerExtension",
    "method": "_get_support_data",
    "signature": [],
    "return_type": "PackedByteArray"
@@ -4014,6 +4036,25 @@
    "method": "_get_camera_feed_id",
    "signature": [],
    "return_type": "int32"
+  },
+  {
+   "class": "XRInterfaceExtension",
+   "method": "_get_camera_offsets",
+   "signature": [
+    "StringName"
+   ],
+   "return_type": "typedarray::Transform3D"
+  },
+  {
+   "class": "XRInterfaceExtension",
+   "method": "_get_camera_projections",
+   "signature": [
+    "StringName",
+    "double",
+    "double",
+    "double"
+   ],
+   "return_type": "typedarray::Projection"
   },
   {
    "class": "XRInterfaceExtension",

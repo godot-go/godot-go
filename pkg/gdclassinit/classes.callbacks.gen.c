@@ -487,6 +487,82 @@ GDExtensionBool cgo_gdextension_class_binding_reference_callback_AnimationNodeEx
 
 
 
+void *cgo_gdextension_class_binding_create_callback_AnimationNodeObserver(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("AnimationNodeObserver", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_AnimationNodeObserver(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("AnimationNodeObserver", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_AnimationNodeObserver(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("AnimationNodeObserver", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_AnimationNodeObserverBlendSpace(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("AnimationNodeObserverBlendSpace", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_AnimationNodeObserverBlendSpace(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("AnimationNodeObserverBlendSpace", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_AnimationNodeObserverBlendSpace(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("AnimationNodeObserverBlendSpace", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_AnimationNodeObserverOneShot(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("AnimationNodeObserverOneShot", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_AnimationNodeObserverOneShot(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("AnimationNodeObserverOneShot", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_AnimationNodeObserverOneShot(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("AnimationNodeObserverOneShot", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_AnimationNodeObserverTransition(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("AnimationNodeObserverTransition", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_AnimationNodeObserverTransition(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("AnimationNodeObserverTransition", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_AnimationNodeObserverTransition(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("AnimationNodeObserverTransition", p_token, p_instance, p_reference);
+}
+
+
+
 void *cgo_gdextension_class_binding_create_callback_AnimationNodeOneShot(void *p_token, void *p_instance) {
 	printStacktrace();
 	// The Handle value returns to the engine as a void* here, but crosses
@@ -2155,6 +2231,25 @@ void cgo_gdextension_class_binding_free_callback_BoneMap(void *p_token, void *p_
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_BoneMap(void *p_token, void *p_instance, GDExtensionBool p_reference) {
 	printStacktrace();
 	return GoCallback_GDExtensionBindingReference("BoneMap", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_BoneSpaceAdjuster3D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("BoneSpaceAdjuster3D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_BoneSpaceAdjuster3D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("BoneSpaceAdjuster3D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_BoneSpaceAdjuster3D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("BoneSpaceAdjuster3D", p_token, p_instance, p_reference);
 }
 
 
@@ -5522,6 +5617,44 @@ GDExtensionBool cgo_gdextension_class_binding_reference_callback_FramebufferCach
 
 
 
+void *cgo_gdextension_class_binding_create_callback_FuzzySearch(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("FuzzySearch", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_FuzzySearch(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("FuzzySearch", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_FuzzySearch(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("FuzzySearch", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_FuzzySearchMatch(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("FuzzySearchMatch", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_FuzzySearchMatch(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("FuzzySearchMatch", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_FuzzySearchMatch(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("FuzzySearchMatch", p_token, p_instance, p_reference);
+}
+
+
+
 void *cgo_gdextension_class_binding_create_callback_GDExtension(void *p_token, void *p_instance) {
 	printStacktrace();
 	// The Handle value returns to the engine as a void* here, but crosses
@@ -7935,6 +8068,25 @@ GDExtensionBool cgo_gdextension_class_binding_reference_callback_Line2D(void *p_
 
 
 
+void *cgo_gdextension_class_binding_create_callback_LineBase3D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("LineBase3D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_LineBase3D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("LineBase3D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_LineBase3D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("LineBase3D", p_token, p_instance, p_reference);
+}
+
+
+
 void *cgo_gdextension_class_binding_create_callback_LineEdit(void *p_token, void *p_instance) {
 	printStacktrace();
 	// The Handle value returns to the engine as a void* here, but crosses
@@ -9683,6 +9835,25 @@ GDExtensionBool cgo_gdextension_class_binding_reference_callback_OpenXRExtension
 
 
 
+void *cgo_gdextension_class_binding_create_callback_OpenXRFoveatedInsetViewport(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("OpenXRFoveatedInsetViewport", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_OpenXRFoveatedInsetViewport(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("OpenXRFoveatedInsetViewport", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_OpenXRFoveatedInsetViewport(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("OpenXRFoveatedInsetViewport", p_token, p_instance, p_reference);
+}
+
+
+
 void *cgo_gdextension_class_binding_create_callback_OpenXRFrameSynthesisExtension(void *p_token, void *p_instance) {
 	printStacktrace();
 	// The Handle value returns to the engine as a void* here, but crosses
@@ -10405,6 +10576,63 @@ GDExtensionBool cgo_gdextension_class_binding_reference_callback_OpenXRSpatialCo
 
 
 
+void *cgo_gdextension_class_binding_create_callback_OpenXRSpatialContainerExtension(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("OpenXRSpatialContainerExtension", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_OpenXRSpatialContainerExtension(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("OpenXRSpatialContainerExtension", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_OpenXRSpatialContainerExtension(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("OpenXRSpatialContainerExtension", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_OpenXRSpatialContainerSelfRenderingExtension(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("OpenXRSpatialContainerSelfRenderingExtension", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_OpenXRSpatialContainerSelfRenderingExtension(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("OpenXRSpatialContainerSelfRenderingExtension", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_OpenXRSpatialContainerSelfRenderingExtension(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("OpenXRSpatialContainerSelfRenderingExtension", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_OpenXRSpatialContainerState(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("OpenXRSpatialContainerState", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_OpenXRSpatialContainerState(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("OpenXRSpatialContainerState", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_OpenXRSpatialContainerState(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("OpenXRSpatialContainerState", p_token, p_instance, p_reference);
+}
+
+
+
 void *cgo_gdextension_class_binding_create_callback_OpenXRSpatialContextPersistenceConfig(void *p_token, void *p_instance) {
 	printStacktrace();
 	// The Handle value returns to the engine as a void* here, but crosses
@@ -11108,6 +11336,82 @@ GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsBody3D(v
 
 
 
+void *cgo_gdextension_class_binding_create_callback_PhysicsCastMotionResult2D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("PhysicsCastMotionResult2D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_PhysicsCastMotionResult2D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("PhysicsCastMotionResult2D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsCastMotionResult2D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("PhysicsCastMotionResult2D", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsCastMotionResult3D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("PhysicsCastMotionResult3D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_PhysicsCastMotionResult3D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("PhysicsCastMotionResult3D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsCastMotionResult3D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("PhysicsCastMotionResult3D", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsCollideShapeResult2D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("PhysicsCollideShapeResult2D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_PhysicsCollideShapeResult2D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("PhysicsCollideShapeResult2D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsCollideShapeResult2D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("PhysicsCollideShapeResult2D", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsCollideShapeResult3D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("PhysicsCollideShapeResult3D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_PhysicsCollideShapeResult3D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("PhysicsCollideShapeResult3D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsCollideShapeResult3D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("PhysicsCollideShapeResult3D", p_token, p_instance, p_reference);
+}
+
+
+
 void *cgo_gdextension_class_binding_create_callback_PhysicsDirectBodyState2D(void *p_token, void *p_instance) {
 	printStacktrace();
 	// The Handle value returns to the engine as a void* here, but crosses
@@ -11256,6 +11560,158 @@ void cgo_gdextension_class_binding_free_callback_PhysicsDirectSpaceState3DExtens
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsDirectSpaceState3DExtension(void *p_token, void *p_instance, GDExtensionBool p_reference) {
 	printStacktrace();
 	return GoCallback_GDExtensionBindingReference("PhysicsDirectSpaceState3DExtension", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsGetRestInfoResult2D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("PhysicsGetRestInfoResult2D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_PhysicsGetRestInfoResult2D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("PhysicsGetRestInfoResult2D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsGetRestInfoResult2D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("PhysicsGetRestInfoResult2D", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsGetRestInfoResult3D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("PhysicsGetRestInfoResult3D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_PhysicsGetRestInfoResult3D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("PhysicsGetRestInfoResult3D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsGetRestInfoResult3D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("PhysicsGetRestInfoResult3D", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsIntersectPointResult2D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("PhysicsIntersectPointResult2D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_PhysicsIntersectPointResult2D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("PhysicsIntersectPointResult2D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsIntersectPointResult2D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("PhysicsIntersectPointResult2D", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsIntersectPointResult3D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("PhysicsIntersectPointResult3D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_PhysicsIntersectPointResult3D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("PhysicsIntersectPointResult3D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsIntersectPointResult3D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("PhysicsIntersectPointResult3D", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsIntersectRayResult2D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("PhysicsIntersectRayResult2D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_PhysicsIntersectRayResult2D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("PhysicsIntersectRayResult2D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsIntersectRayResult2D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("PhysicsIntersectRayResult2D", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsIntersectRayResult3D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("PhysicsIntersectRayResult3D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_PhysicsIntersectRayResult3D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("PhysicsIntersectRayResult3D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsIntersectRayResult3D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("PhysicsIntersectRayResult3D", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsIntersectShapeResult2D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("PhysicsIntersectShapeResult2D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_PhysicsIntersectShapeResult2D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("PhysicsIntersectShapeResult2D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsIntersectShapeResult2D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("PhysicsIntersectShapeResult2D", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsIntersectShapeResult3D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("PhysicsIntersectShapeResult3D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_PhysicsIntersectShapeResult3D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("PhysicsIntersectShapeResult3D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsIntersectShapeResult3D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("PhysicsIntersectShapeResult3D", p_token, p_instance, p_reference);
 }
 
 
@@ -13293,6 +13749,25 @@ GDExtensionBool cgo_gdextension_class_binding_reference_callback_ResourceImporte
 
 
 
+void *cgo_gdextension_class_binding_create_callback_ResourceImporterStreamedTexture(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("ResourceImporterStreamedTexture", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_ResourceImporterStreamedTexture(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("ResourceImporterStreamedTexture", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_ResourceImporterStreamedTexture(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("ResourceImporterStreamedTexture", p_token, p_instance, p_reference);
+}
+
+
+
 void *cgo_gdextension_class_binding_create_callback_ResourceImporterTexture(void *p_token, void *p_instance) {
 	printStacktrace();
 	// The Handle value returns to the engine as a void* here, but crosses
@@ -13574,6 +14049,25 @@ void cgo_gdextension_class_binding_free_callback_SceneMultiplayer(void *p_token,
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_SceneMultiplayer(void *p_token, void *p_instance, GDExtensionBool p_reference) {
 	printStacktrace();
 	return GoCallback_GDExtensionBindingReference("SceneMultiplayer", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_ScenePaint2DEditor(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("ScenePaint2DEditor", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_ScenePaint2DEditor(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("ScenePaint2DEditor", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_ScenePaint2DEditor(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("ScenePaint2DEditor", p_token, p_instance, p_reference);
 }
 
 
@@ -15098,6 +15592,25 @@ GDExtensionBool cgo_gdextension_class_binding_reference_callback_StreamPeerUDS(v
 
 
 
+void *cgo_gdextension_class_binding_create_callback_StreamedTexture2D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("StreamedTexture2D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_StreamedTexture2D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("StreamedTexture2D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_StreamedTexture2D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("StreamedTexture2D", p_token, p_instance, p_reference);
+}
+
+
+
 void *cgo_gdextension_class_binding_create_callback_StyleBox(void *p_token, void *p_instance) {
 	printStacktrace();
 	// The Handle value returns to the engine as a void* here, but crosses
@@ -15820,6 +16333,25 @@ GDExtensionBool cgo_gdextension_class_binding_reference_callback_TextureRect(voi
 
 
 
+void *cgo_gdextension_class_binding_create_callback_TextureStreaming(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("TextureStreaming", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_TextureStreaming(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("TextureStreaming", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_TextureStreaming(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("TextureStreaming", p_token, p_instance, p_reference);
+}
+
+
+
 void *cgo_gdextension_class_binding_create_callback_Theme(void *p_token, void *p_instance) {
 	printStacktrace();
 	// The Handle value returns to the engine as a void* here, but crosses
@@ -16101,6 +16633,25 @@ void cgo_gdextension_class_binding_free_callback_TouchScreenButton(void *p_token
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_TouchScreenButton(void *p_token, void *p_instance, GDExtensionBool p_reference) {
 	printStacktrace();
 	return GoCallback_GDExtensionBindingReference("TouchScreenButton", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_Trail3D(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("Trail3D", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_Trail3D(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("Trail3D", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_Trail3D(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("Trail3D", p_token, p_instance, p_reference);
 }
 
 
@@ -16808,6 +17359,25 @@ GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShader(vo
 
 
 
+void *cgo_gdextension_class_binding_create_callback_VisualShaderGroup(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("VisualShaderGroup", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_VisualShaderGroup(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("VisualShaderGroup", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShaderGroup(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("VisualShaderGroup", p_token, p_instance, p_reference);
+}
+
+
+
 void *cgo_gdextension_class_binding_create_callback_VisualShaderNode(void *p_token, void *p_instance) {
 	printStacktrace();
 	// The Handle value returns to the engine as a void* here, but crosses
@@ -17378,6 +17948,25 @@ GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShaderNod
 
 
 
+void *cgo_gdextension_class_binding_create_callback_VisualShaderNodeGroup(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("VisualShaderNodeGroup", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_VisualShaderNodeGroup(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("VisualShaderNodeGroup", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGroup(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("VisualShaderNodeGroup", p_token, p_instance, p_reference);
+}
+
+
+
 void *cgo_gdextension_class_binding_create_callback_VisualShaderNodeGroupBase(void *p_token, void *p_instance) {
 	printStacktrace();
 	// The Handle value returns to the engine as a void* here, but crosses
@@ -17393,6 +17982,44 @@ void cgo_gdextension_class_binding_free_callback_VisualShaderNodeGroupBase(void 
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGroupBase(void *p_token, void *p_instance, GDExtensionBool p_reference) {
 	printStacktrace();
 	return GoCallback_GDExtensionBindingReference("VisualShaderNodeGroupBase", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_VisualShaderNodeGroupInput(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("VisualShaderNodeGroupInput", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_VisualShaderNodeGroupInput(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("VisualShaderNodeGroupInput", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGroupInput(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("VisualShaderNodeGroupInput", p_token, p_instance, p_reference);
+}
+
+
+
+void *cgo_gdextension_class_binding_create_callback_VisualShaderNodeGroupOutput(void *p_token, void *p_instance) {
+	printStacktrace();
+	// The Handle value returns to the engine as a void* here, but crosses
+	// the Go boundary as an integer (openspec fix-instance-handle-lifecycle).
+	return (void *)GoCallback_GDExtensionBindingCreate("VisualShaderNodeGroupOutput", p_token, p_instance);
+}
+
+void cgo_gdextension_class_binding_free_callback_VisualShaderNodeGroupOutput(void *p_token, void *p_instance, void *p_binding) {
+	printStacktrace();
+	GoCallback_GDExtensionBindingFree("VisualShaderNodeGroupOutput", p_token, p_instance, (uintptr_t)p_binding);
+}
+
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGroupOutput(void *p_token, void *p_instance, GDExtensionBool p_reference) {
+	printStacktrace();
+	return GoCallback_GDExtensionBindingReference("VisualShaderNodeGroupOutput", p_token, p_instance, p_reference);
 }
 
 

@@ -22239,6 +22239,110 @@ func (cx *AnimationNodeExtensionImpl) GetRemainingTime(
 	return ret
 }
 
+type AnimationNodeObserverImpl struct {
+	ResourceImpl
+}
+
+func NewGDExtensionClassFromAnimationNodeObserverOwner(owner *GodotObject) GDExtensionClass {
+	inst := &AnimationNodeObserverImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *AnimationNodeObserverImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewAnimationNodeObserverWithGodotOwnerObject(owner *GodotObject) RefAnimationNodeObserver {
+	inst := &AnimationNodeObserverImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefAnimationNodeObserverGDExtensionIternalConstructor(inst)
+}
+
+type AnimationNodeObserverBlendSpaceImpl struct {
+	AnimationNodeObserverImpl
+}
+
+func NewGDExtensionClassFromAnimationNodeObserverBlendSpaceOwner(owner *GodotObject) GDExtensionClass {
+	inst := &AnimationNodeObserverBlendSpaceImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *AnimationNodeObserverBlendSpaceImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewAnimationNodeObserverBlendSpaceWithGodotOwnerObject(owner *GodotObject) RefAnimationNodeObserverBlendSpace {
+	inst := &AnimationNodeObserverBlendSpaceImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefAnimationNodeObserverBlendSpaceGDExtensionIternalConstructor(inst)
+}
+
+type AnimationNodeObserverOneShotImpl struct {
+	AnimationNodeObserverImpl
+}
+
+func NewGDExtensionClassFromAnimationNodeObserverOneShotOwner(owner *GodotObject) GDExtensionClass {
+	inst := &AnimationNodeObserverOneShotImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *AnimationNodeObserverOneShotImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewAnimationNodeObserverOneShotWithGodotOwnerObject(owner *GodotObject) RefAnimationNodeObserverOneShot {
+	inst := &AnimationNodeObserverOneShotImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefAnimationNodeObserverOneShotGDExtensionIternalConstructor(inst)
+}
+
+type AnimationNodeObserverTransitionImpl struct {
+	AnimationNodeObserverImpl
+}
+
+func NewGDExtensionClassFromAnimationNodeObserverTransitionOwner(owner *GodotObject) GDExtensionClass {
+	inst := &AnimationNodeObserverTransitionImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *AnimationNodeObserverTransitionImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewAnimationNodeObserverTransitionWithGodotOwnerObject(owner *GodotObject) RefAnimationNodeObserverTransition {
+	inst := &AnimationNodeObserverTransitionImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefAnimationNodeObserverTransitionGDExtensionIternalConstructor(inst)
+}
+
 type AnimationNodeOneShotImpl struct {
 	AnimationNodeSyncImpl
 }
@@ -28200,6 +28304,87 @@ func (cx *AnimationPlayerImpl) IsMovieQuitOnFinishEnabled() bool {
 	)
 	if fn == nil {
 		panic("could not find method function AnimationPlayer.is_movie_quit_on_finish_enabled (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetClearCacheOnStopEnabled implements AnimationPlayer.set_clear_cache_on_stop_enabled:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *AnimationPlayerImpl) SetClearCacheOnStopEnabled(
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("AnimationPlayer")
+	methodName := NewStringNameWithLatin1Chars("set_clear_cache_on_stop_enabled")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function AnimationPlayer.set_clear_cache_on_stop_enabled (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsClearCacheOnStopEnabled implements AnimationPlayer.is_clear_cache_on_stop_enabled:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *AnimationPlayerImpl) IsClearCacheOnStopEnabled() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("AnimationPlayer")
+	methodName := NewStringNameWithLatin1Chars("is_clear_cache_on_stop_enabled")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function AnimationPlayer.is_clear_cache_on_stop_enabled (36873697)")
 	}
 
 	var ret bool
@@ -57068,6 +57253,43 @@ func (cx *BaseButtonImpl) GetParentClassName() string {
 	return "Control"
 }
 
+/* Press implements BaseButton.press:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *BaseButtonImpl) Press() {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BaseButton")
+	methodName := NewStringNameWithLatin1Chars("press")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3218959716,
+	)
+	if fn == nil {
+		panic("could not find method function BaseButton.press (3218959716)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 /* SetPressed implements BaseButton.set_pressed:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -57094,6 +57316,47 @@ func (cx *BaseButtonImpl) SetPressed(
 	)
 	if fn == nil {
 		panic("could not find method function BaseButton.set_pressed (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&pressed))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetPressedNoSignal implements BaseButton.set_pressed_no_signal:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *BaseButtonImpl) SetPressedNoSignal(
+	pressed bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BaseButton")
+	methodName := NewStringNameWithLatin1Chars("set_pressed_no_signal")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function BaseButton.set_pressed_no_signal (2586408642)")
 	}
 
 	retPtr := (GDExtensionTypePtr)(nullptr)
@@ -57147,47 +57410,6 @@ func (cx *BaseButtonImpl) IsPressed() bool {
 	pinner.Pin(cArgs)
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
-}
-
-/* SetPressedNoSignal implements BaseButton.set_pressed_no_signal:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = , return_meta =
- */
-func (cx *BaseButtonImpl) SetPressedNoSignal(
-	pressed bool,
-) {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("BaseButton")
-	methodName := NewStringNameWithLatin1Chars("set_pressed_no_signal")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		2586408642,
-	)
-	if fn == nil {
-		panic("could not find method function BaseButton.set_pressed_no_signal (2586408642)")
-	}
-
-	retPtr := (GDExtensionTypePtr)(nullptr)
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 1
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&pressed))
-	pinner.Pin(argPtrSlice[0])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
 /* IsHovered implements BaseButton.is_hovered:
@@ -67031,6 +67253,592 @@ func (cx *BoneMapImpl) FindProfileBoneName(
 	return ret
 }
 
+type BoneSpaceAdjuster3DImpl struct {
+	SkeletonModifier3DImpl
+}
+
+func NewGDExtensionClassFromBoneSpaceAdjuster3DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &BoneSpaceAdjuster3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *BoneSpaceAdjuster3DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewBoneSpaceAdjuster3DWithGodotOwnerObject(owner *GodotObject) BoneSpaceAdjuster3D {
+	inst := &BoneSpaceAdjuster3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return inst
+}
+
+// section: methods
+func (cx *BoneSpaceAdjuster3DImpl) GetClassName() string {
+	return "BoneSpaceAdjuster3D"
+}
+
+func (cx *BoneSpaceAdjuster3DImpl) GetParentClassName() string {
+	return "SkeletonModifier3D"
+}
+
+/* SetUseBoneSkinScaleForAllBones implements BoneSpaceAdjuster3D.set_use_bone_skin_scale_for_all_bones:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *BoneSpaceAdjuster3DImpl) SetUseBoneSkinScaleForAllBones(
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("set_use_bone_skin_scale_for_all_bones")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.set_use_bone_skin_scale_for_all_bones (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* AreAllBonesUsingBoneSkinScale implements BoneSpaceAdjuster3D.are_all_bones_using_bone_skin_scale:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *BoneSpaceAdjuster3DImpl) AreAllBonesUsingBoneSkinScale() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("are_all_bones_using_bone_skin_scale")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.are_all_bones_using_bone_skin_scale (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetBoneName implements BoneSpaceAdjuster3D.set_bone_name:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *BoneSpaceAdjuster3DImpl) SetBoneName(
+	index int32,
+	bone_name StringName,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("set_bone_name")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3780747571,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.set_bone_name (3780747571)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&bone_name))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetBoneName implements BoneSpaceAdjuster3D.get_bone_name:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = StringName, return_meta =
+ */
+func (cx *BoneSpaceAdjuster3DImpl) GetBoneName(
+	index int32,
+) StringName {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("get_bone_name")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		659327637,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.get_bone_name (659327637)")
+	}
+
+	var ret StringName
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetBone implements BoneSpaceAdjuster3D.set_bone:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *BoneSpaceAdjuster3DImpl) SetBone(
+	index int32,
+	bone int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("set_bone")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3937882851,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.set_bone (3937882851)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&bone))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetBone implements BoneSpaceAdjuster3D.get_bone:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *BoneSpaceAdjuster3DImpl) GetBone(
+	index int32,
+) int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("get_bone")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		923996154,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.get_bone (923996154)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetUseBoneSkinScale implements BoneSpaceAdjuster3D.set_use_bone_skin_scale:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *BoneSpaceAdjuster3DImpl) SetUseBoneSkinScale(
+	index int32,
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("set_use_bone_skin_scale")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		300928843,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.set_use_bone_skin_scale (300928843)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsUsingBoneSkinScale implements BoneSpaceAdjuster3D.is_using_bone_skin_scale:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *BoneSpaceAdjuster3DImpl) IsUsingBoneSkinScale(
+	index int32,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("is_using_bone_skin_scale")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1116898809,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.is_using_bone_skin_scale (1116898809)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetBoneScale implements BoneSpaceAdjuster3D.set_bone_scale:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *BoneSpaceAdjuster3DImpl) SetBoneScale(
+	index int32,
+	scale Vector3,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("set_bone_scale")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1530502735,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.set_bone_scale (1530502735)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&scale))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetBoneScale implements BoneSpaceAdjuster3D.get_bone_scale:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector3, return_meta =
+ */
+func (cx *BoneSpaceAdjuster3DImpl) GetBoneScale(
+	index int32,
+) Vector3 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("get_bone_scale")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		711720468,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.get_bone_scale (711720468)")
+	}
+
+	var ret Vector3
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetSettingSize implements BoneSpaceAdjuster3D.set_setting_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *BoneSpaceAdjuster3DImpl) SetSettingSize(
+	size int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("set_setting_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.set_setting_size (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&size))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetSettingSize implements BoneSpaceAdjuster3D.get_setting_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *BoneSpaceAdjuster3DImpl) GetSettingSize() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("get_setting_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2455072627,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.get_setting_size (2455072627)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* ClearSetting implements BoneSpaceAdjuster3D.clear_setting:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *BoneSpaceAdjuster3DImpl) ClearSetting() {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoneSpaceAdjuster3D")
+	methodName := NewStringNameWithLatin1Chars("clear_setting")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3218959716,
+	)
+	if fn == nil {
+		panic("could not find method function BoneSpaceAdjuster3D.clear_setting (3218959716)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 type BoneTwistDisperser3DImpl struct {
 	SkeletonModifier3DImpl
 }
@@ -68781,6 +69589,87 @@ func (cx *BoxContainerImpl) IsVertical() bool {
 	)
 	if fn == nil {
 		panic("could not find method function BoxContainer.is_vertical (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetReverseSort implements BoxContainer.set_reverse_sort:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *BoxContainerImpl) SetReverseSort(
+	reverse_sort bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoxContainer")
+	methodName := NewStringNameWithLatin1Chars("set_reverse_sort")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function BoxContainer.set_reverse_sort (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&reverse_sort))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsReverseSort implements BoxContainer.is_reverse_sort:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *BoxContainerImpl) IsReverseSort() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("BoxContainer")
+	methodName := NewStringNameWithLatin1Chars("is_reverse_sort")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function BoxContainer.is_reverse_sort (36873697)")
 	}
 
 	var ret bool
@@ -105068,6 +105957,50 @@ func (cx *ClassDBImpl) IsClassEnabled(
 	return ret
 }
 
+/* IsClassExposed implements ClassDB.is_class_exposed:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *ClassDBImpl) IsClassExposed(
+	class StringName,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("ClassDB")
+	methodName := NewStringNameWithLatin1Chars("is_class_exposed")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2619796661,
+	)
+	if fn == nil {
+		panic("could not find method function ClassDB.is_class_exposed (2619796661)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&class))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 type CodeEditImpl struct {
 	TextEditImpl
 }
@@ -122950,6 +123883,50 @@ func (cx *ControlImpl) FindValidFocusNeighbor(
 	return resolveGoStructObjectReturn[Control](&ret)
 }
 
+/* PlayThemeSound implements Control.play_theme_sound:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *ControlImpl) PlayThemeSound(
+	stream RefAudioStream,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Control")
+	methodName := NewStringNameWithLatin1Chars("play_theme_sound")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2210767741,
+	)
+	if fn == nil {
+		panic("could not find method function Control.play_theme_sound (2210767741)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(stream)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 /* SetHSizeFlags implements Control.set_h_size_flags:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -124353,6 +125330,53 @@ func (cx *ControlImpl) AddThemeConstantOverride(
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
+/* AddThemeSoundOverride implements Control.add_theme_sound_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *ControlImpl) AddThemeSoundOverride(
+	name StringName,
+	audio RefAudioStream,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Control")
+	methodName := NewStringNameWithLatin1Chars("add_theme_sound_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3407455952,
+	)
+	if fn == nil {
+		panic("could not find method function Control.add_theme_sound_override (3407455952)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(audio)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 /* RemoveThemeIconOverride implements Control.remove_theme_icon_override:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -124584,6 +125608,47 @@ func (cx *ControlImpl) RemoveThemeConstantOverride(
 	)
 	if fn == nil {
 		panic("could not find method function Control.remove_theme_constant_override (3304788590)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* RemoveThemeSoundOverride implements Control.remove_theme_sound_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *ControlImpl) RemoveThemeSoundOverride(
+	name StringName,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Control")
+	methodName := NewStringNameWithLatin1Chars("remove_theme_sound_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3304788590,
+	)
+	if fn == nil {
+		panic("could not find method function Control.remove_theme_sound_override (3304788590)")
 	}
 
 	retPtr := (GDExtensionTypePtr)(nullptr)
@@ -124881,6 +125946,53 @@ func (cx *ControlImpl) GetThemeConstant(
 	return ret
 }
 
+/* GetThemeSound implements Control.get_theme_sound:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = AudioStream, return_meta =
+ */
+func (cx *ControlImpl) GetThemeSound(
+	name StringName,
+	theme_type StringName,
+) RefAudioStream {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Control")
+	methodName := NewStringNameWithLatin1Chars("get_theme_sound")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1579966710,
+	)
+	if fn == nil {
+		panic("could not find method function Control.get_theme_sound (1579966710)")
+	}
+
+	var ret AudioStreamImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&theme_type))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefAudioStreamGDExtensionReturnOwner(resolveGoStructObjectReturn[AudioStream](&ret))
+}
+
 /* HasThemeIconOverride implements Control.has_theme_icon_override:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = bool, return_meta =
@@ -125127,6 +126239,50 @@ func (cx *ControlImpl) HasThemeConstantOverride(
 	)
 	if fn == nil {
 		panic("could not find method function Control.has_theme_constant_override (2619796661)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* HasThemeSoundOverride implements Control.has_theme_sound_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *ControlImpl) HasThemeSoundOverride(
+	name StringName,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Control")
+	methodName := NewStringNameWithLatin1Chars("has_theme_sound_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2619796661,
+	)
+	if fn == nil {
+		panic("could not find method function Control.has_theme_sound_override (2619796661)")
 	}
 
 	var ret bool
@@ -125407,6 +126563,53 @@ func (cx *ControlImpl) HasThemeConstant(
 	)
 	if fn == nil {
 		panic("could not find method function Control.has_theme_constant (866386512)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&theme_type))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* HasThemeSound implements Control.has_theme_sound:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *ControlImpl) HasThemeSound(
+	name StringName,
+	theme_type StringName,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Control")
+	methodName := NewStringNameWithLatin1Chars("has_theme_sound")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		866386512,
+	)
+	if fn == nil {
+		panic("could not find method function Control.has_theme_sound (866386512)")
 	}
 
 	var ret bool
@@ -128852,6 +130055,94 @@ func (cx *ConvertTransformModifier3DImpl) GetReferenceRangeMax(
 	return ret
 }
 
+/* SetGlobal implements ConvertTransformModifier3D.set_global:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *ConvertTransformModifier3DImpl) SetGlobal(
+	index int32,
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("ConvertTransformModifier3D")
+	methodName := NewStringNameWithLatin1Chars("set_global")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		300928843,
+	)
+	if fn == nil {
+		panic("could not find method function ConvertTransformModifier3D.set_global (300928843)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsGlobal implements ConvertTransformModifier3D.is_global:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *ConvertTransformModifier3DImpl) IsGlobal(
+	index int32,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("ConvertTransformModifier3D")
+	methodName := NewStringNameWithLatin1Chars("is_global")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1116898809,
+	)
+	if fn == nil {
+		panic("could not find method function ConvertTransformModifier3D.is_global (1116898809)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* SetRelative implements ConvertTransformModifier3D.set_relative:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -130374,6 +131665,94 @@ func (cx *CopyTransformModifier3DImpl) IsAxisZInverted(
 	)
 	if fn == nil {
 		panic("could not find method function CopyTransformModifier3D.is_axis_z_inverted (1116898809)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetGlobal implements CopyTransformModifier3D.set_global:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *CopyTransformModifier3DImpl) SetGlobal(
+	index int32,
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("CopyTransformModifier3D")
+	methodName := NewStringNameWithLatin1Chars("set_global")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		300928843,
+	)
+	if fn == nil {
+		panic("could not find method function CopyTransformModifier3D.set_global (300928843)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsGlobal implements CopyTransformModifier3D.is_global:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *CopyTransformModifier3DImpl) IsGlobal(
+	index int32,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("CopyTransformModifier3D")
+	methodName := NewStringNameWithLatin1Chars("is_global")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1116898809,
+	)
+	if fn == nil {
+		panic("could not find method function CopyTransformModifier3D.is_global (1116898809)")
 	}
 
 	var ret bool
@@ -144722,7 +146101,9 @@ func (cx *DisplayServerImpl) ClipboardGetPrimary() String {
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = typedarray::Rect2, return_meta =
  */
-func (cx *DisplayServerImpl) GetDisplayCutouts() Rect2 {
+func (cx *DisplayServerImpl) GetDisplayCutouts(
+	screen int32,
+) Rect2 {
 	// Call-scoped pinner. The engine reads the pointer values handed to it below
 	// synchronously and keeps no reference to the Go cells behind them, so every
 	// pin made in this body is released when the call returns. Anything the
@@ -144738,10 +146119,10 @@ func (cx *DisplayServerImpl) GetDisplayCutouts() Rect2 {
 	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
 		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
 		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		3995934104,
+		1388654637,
 	)
 	if fn == nil {
-		panic("could not find method function DisplayServer.get_display_cutouts (3995934104)")
+		panic("could not find method function DisplayServer.get_display_cutouts (1388654637)")
 	}
 
 	var ret Rect2
@@ -144750,10 +146131,12 @@ func (cx *DisplayServerImpl) GetDisplayCutouts() Rect2 {
 	pinner.Pin(retPtr)
 	cOwner := cx.AsGDExtensionObjectPtr()
 	pinner.Pin(cOwner)
-	callArgCount := 0
+	callArgCount := 1
 	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&screen))
+	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
 }
@@ -144762,7 +146145,9 @@ func (cx *DisplayServerImpl) GetDisplayCutouts() Rect2 {
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = Rect2i, return_meta =
  */
-func (cx *DisplayServerImpl) GetDisplaySafeArea() Rect2i {
+func (cx *DisplayServerImpl) GetDisplaySafeArea(
+	screen int32,
+) Rect2i {
 	// Call-scoped pinner. The engine reads the pointer values handed to it below
 	// synchronously and keeps no reference to the Go cells behind them, so every
 	// pin made in this body is released when the call returns. Anything the
@@ -144778,10 +146163,10 @@ func (cx *DisplayServerImpl) GetDisplaySafeArea() Rect2i {
 	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
 		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
 		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		410525958,
+		2439012528,
 	)
 	if fn == nil {
-		panic("could not find method function DisplayServer.get_display_safe_area (410525958)")
+		panic("could not find method function DisplayServer.get_display_safe_area (2439012528)")
 	}
 
 	var ret Rect2i
@@ -144790,10 +146175,12 @@ func (cx *DisplayServerImpl) GetDisplaySafeArea() Rect2i {
 	pinner.Pin(retPtr)
 	cOwner := cx.AsGDExtensionObjectPtr()
 	pinner.Pin(cOwner)
-	callArgCount := 0
+	callArgCount := 1
 	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&screen))
+	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
 }
@@ -147538,6 +148925,50 @@ func (cx *DisplayServerImpl) WindowSetImePosition(
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&position))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&window_id))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* WindowSetImeRect implements DisplayServer.window_set_ime_rect:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *DisplayServerImpl) WindowSetImeRect(
+	rect Rect2i,
+	window_id int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("DisplayServer")
+	methodName := NewStringNameWithLatin1Chars("window_set_ime_rect")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2829673102,
+	)
+	if fn == nil {
+		panic("could not find method function DisplayServer.window_set_ime_rect (2829673102)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&rect))
 	pinner.Pin(argPtrSlice[0])
 	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&window_id))
 	pinner.Pin(argPtrSlice[1])
@@ -152173,6 +153604,103 @@ func (cx *DisplayServerImpl) CursorSetCustomImage(
 	pinner.Pin(argPtrSlice[1])
 	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&hotspot))
 	pinner.Pin(argPtrSlice[2])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SendToastNotification implements DisplayServer.send_toast_notification:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *DisplayServerImpl) SendToastNotification(
+	title String,
+	text String,
+	image RefTexture2D,
+	callback Callable,
+) int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("DisplayServer")
+	methodName := NewStringNameWithLatin1Chars("send_toast_notification")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3914862447,
+	)
+	if fn == nil {
+		panic("could not find method function DisplayServer.send_toast_notification (3914862447)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 4
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&title))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&text))
+	pinner.Pin(argPtrSlice[1])
+
+	var argObj_2 GDExtensionObjectPtr
+	argObj_2 = RefArgPtr(image)
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_2))
+	pinner.Pin(argPtrSlice[2])
+	argPtrSlice[3] = (GDExtensionConstTypePtr)(unsafe.Pointer(&callback))
+	pinner.Pin(argPtrSlice[3])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* HideToastNotification implements DisplayServer.hide_toast_notification:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *DisplayServerImpl) HideToastNotification(
+	id int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("DisplayServer")
+	methodName := NewStringNameWithLatin1Chars("hide_toast_notification")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function DisplayServer.hide_toast_notification (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
@@ -157595,6 +159123,87 @@ func (cx *EditorDockImpl) IsClosable() bool {
 	return ret
 }
 
+/* SetAllowSwitchScreen implements EditorDock.set_allow_switch_screen:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *EditorDockImpl) SetAllowSwitchScreen(
+	allow bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorDock")
+	methodName := NewStringNameWithLatin1Chars("set_allow_switch_screen")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function EditorDock.set_allow_switch_screen (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&allow))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsAllowSwitchScreen implements EditorDock.is_allow_switch_screen:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *EditorDockImpl) IsAllowSwitchScreen() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorDock")
+	methodName := NewStringNameWithLatin1Chars("is_allow_switch_screen")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function EditorDock.is_allow_switch_screen (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* SetIconName implements EditorDock.set_icon_name:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -160382,6 +161991,53 @@ func (cx *EditorExportPluginImpl) AddAppleEmbeddedPlatformCppCode(
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
+/* AddAppleEmbeddedPlatformSpmPackage implements EditorExportPlugin.add_apple_embedded_platform_spm_package:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *EditorExportPluginImpl) AddAppleEmbeddedPlatformSpmPackage(
+	url String,
+	version String,
+	products PackedStringArray,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorExportPlugin")
+	methodName := NewStringNameWithLatin1Chars("add_apple_embedded_platform_spm_package")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3533781844,
+	)
+	if fn == nil {
+		panic("could not find method function EditorExportPlugin.add_apple_embedded_platform_spm_package (3533781844)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 3
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&url))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&version))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&products))
+	pinner.Pin(argPtrSlice[2])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 /* AddIosProjectStaticLib implements EditorExportPlugin.add_ios_project_static_lib:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -161792,6 +163448,46 @@ func (cx *EditorExportPresetImpl) GetEncryptionKey() String {
 	}
 
 	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* ResolveEncryptionKey implements EditorExportPreset.resolve_encryption_key:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = PackedByteArray, return_meta =
+ */
+func (cx *EditorExportPresetImpl) ResolveEncryptionKey() PackedByteArray {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorExportPreset")
+	methodName := NewStringNameWithLatin1Chars("resolve_encryption_key")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2115431945,
+	)
+	if fn == nil {
+		panic("could not find method function EditorExportPreset.resolve_encryption_key (2115431945)")
+	}
+
+	var ret PackedByteArray
 	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
 
 	pinner.Pin(retPtr)
@@ -164202,6 +165898,87 @@ func (cx *EditorInspectorImpl) CreateDefaultInspector(
 	return resolveGoStructObjectReturn[EditorInspector](&ret)
 }
 
+/* SetPropertyClipboard implements EditorInspector.set_property_clipboard:
+ * is_vararg = false, is_static = true, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *EditorInspectorImpl) SetPropertyClipboard(
+	value Variant,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorInspector")
+	methodName := NewStringNameWithLatin1Chars("set_property_clipboard")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1114965689,
+	)
+	if fn == nil {
+		panic("could not find method function EditorInspector.set_property_clipboard (1114965689)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&value))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetPropertyClipboard implements EditorInspector.get_property_clipboard:
+ * is_vararg = false, is_static = true, is_virtual = false,
+ * return_type = Variant, return_meta =
+ */
+func (cx *EditorInspectorImpl) GetPropertyClipboard() Variant {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorInspector")
+	methodName := NewStringNameWithLatin1Chars("get_property_clipboard")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1460262497,
+	)
+	if fn == nil {
+		panic("could not find method function EditorInspector.get_property_clipboard (1460262497)")
+	}
+
+	var ret Variant
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 type EditorInspectorPluginImpl struct {
 	RefCountedImpl
 }
@@ -164417,6 +166194,46 @@ func (cx *EditorInterfaceImpl) GetClassName() string {
 
 func (cx *EditorInterfaceImpl) GetParentClassName() string {
 	return "Object"
+}
+
+/* IsExiting implements EditorInterface.is_exiting:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *EditorInterfaceImpl) IsExiting() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorInterface")
+	methodName := NewStringNameWithLatin1Chars("is_exiting")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function EditorInterface.is_exiting (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
 }
 
 /* RestartEditor implements EditorInterface.restart_editor:
@@ -164780,6 +166597,46 @@ func (cx *EditorInterfaceImpl) GetEditorUndoRedo() EditorUndoRedoManager {
 	return resolveGoStructObjectReturn[EditorUndoRedoManager](&ret)
 }
 
+/* GetScenePaint2D implements EditorInterface.get_scene_paint_2d:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = ScenePaint2DEditor, return_meta =
+ */
+func (cx *EditorInterfaceImpl) GetScenePaint2D() ScenePaint2DEditor {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorInterface")
+	methodName := NewStringNameWithLatin1Chars("get_scene_paint_2d")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4188778635,
+	)
+	if fn == nil {
+		panic("could not find method function EditorInterface.get_scene_paint_2d (4188778635)")
+	}
+
+	var ret ScenePaint2DEditorImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[ScenePaint2DEditor](&ret)
+}
+
 /* MakeMeshPreviews implements EditorInterface.make_mesh_previews:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = typedarray::Texture2D, return_meta =
@@ -164998,46 +166855,6 @@ func (cx *EditorInterfaceImpl) GetBaseControl() Control {
 	return resolveGoStructObjectReturn[Control](&ret)
 }
 
-/* GetEditorMainScreen implements EditorInterface.get_editor_main_screen:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = VBoxContainer, return_meta =
- */
-func (cx *EditorInterfaceImpl) GetEditorMainScreen() VBoxContainer {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("EditorInterface")
-	methodName := NewStringNameWithLatin1Chars("get_editor_main_screen")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		1706218421,
-	)
-	if fn == nil {
-		panic("could not find method function EditorInterface.get_editor_main_screen (1706218421)")
-	}
-
-	var ret VBoxContainerImpl
-	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
-
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 0
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-	return resolveGoStructObjectReturn[VBoxContainer](&ret)
-}
-
 /* GetScriptEditor implements EditorInterface.get_script_editor:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = ScriptEditor, return_meta =
@@ -165162,6 +166979,46 @@ func (cx *EditorInterfaceImpl) GetEditorViewport3D(
 	return resolveGoStructObjectReturn[SubViewport](&ret)
 }
 
+/* GetEditorMainScreen implements EditorInterface.get_editor_main_screen:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = VBoxContainer, return_meta =
+ */
+func (cx *EditorInterfaceImpl) GetEditorMainScreen() VBoxContainer {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorInterface")
+	methodName := NewStringNameWithLatin1Chars("get_editor_main_screen")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1706218421,
+	)
+	if fn == nil {
+		panic("could not find method function EditorInterface.get_editor_main_screen (1706218421)")
+	}
+
+	var ret VBoxContainerImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[VBoxContainer](&ret)
+}
+
 /* SetMainScreenEditor implements EditorInterface.set_main_screen_editor:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -165201,6 +167058,50 @@ func (cx *EditorInterfaceImpl) SetMainScreenEditor(
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetDockByName implements EditorInterface.get_dock_by_name:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = EditorDock, return_meta =
+ */
+func (cx *EditorInterfaceImpl) GetDockByName(
+	name String,
+) EditorDock {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorInterface")
+	methodName := NewStringNameWithLatin1Chars("get_dock_by_name")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2597074523,
+	)
+	if fn == nil {
+		panic("could not find method function EditorInterface.get_dock_by_name (2597074523)")
+	}
+
+	var ret EditorDockImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[EditorDock](&ret)
 }
 
 /* SetDistractionFreeMode implements EditorInterface.set_distraction_free_mode:
@@ -168036,6 +169937,46 @@ func (cx *EditorNode3DGizmoImpl) GetSubgizmoSelection() PackedInt32Array {
 	return ret
 }
 
+/* IsSelected implements EditorNode3DGizmo.is_selected:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *EditorNode3DGizmoImpl) IsSelected() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorNode3DGizmo")
+	methodName := NewStringNameWithLatin1Chars("is_selected")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function EditorNode3DGizmo.is_selected (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 type EditorNode3DGizmoPluginImpl struct {
 	ResourceImpl
 }
@@ -169876,188 +171817,6 @@ func (cx *EditorPluginImpl) RemoveImportPlugin(
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
-/* AddSceneFormatImporterPlugin implements EditorPlugin.add_scene_format_importer_plugin:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = , return_meta =
- */
-func (cx *EditorPluginImpl) AddSceneFormatImporterPlugin(
-	scene_format_importer RefEditorSceneFormatImporter,
-	first_priority bool,
-) {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("EditorPlugin")
-	methodName := NewStringNameWithLatin1Chars("add_scene_format_importer_plugin")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		2764104752,
-	)
-	if fn == nil {
-		panic("could not find method function EditorPlugin.add_scene_format_importer_plugin (2764104752)")
-	}
-
-	retPtr := (GDExtensionTypePtr)(nullptr)
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 2
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-
-	var argObj_0 GDExtensionObjectPtr
-	argObj_0 = RefArgPtr(scene_format_importer)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
-	pinner.Pin(argPtrSlice[0])
-	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&first_priority))
-	pinner.Pin(argPtrSlice[1])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-}
-
-/* RemoveSceneFormatImporterPlugin implements EditorPlugin.remove_scene_format_importer_plugin:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = , return_meta =
- */
-func (cx *EditorPluginImpl) RemoveSceneFormatImporterPlugin(
-	scene_format_importer RefEditorSceneFormatImporter,
-) {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("EditorPlugin")
-	methodName := NewStringNameWithLatin1Chars("remove_scene_format_importer_plugin")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		2637776123,
-	)
-	if fn == nil {
-		panic("could not find method function EditorPlugin.remove_scene_format_importer_plugin (2637776123)")
-	}
-
-	retPtr := (GDExtensionTypePtr)(nullptr)
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 1
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-
-	var argObj_0 GDExtensionObjectPtr
-	argObj_0 = RefArgPtr(scene_format_importer)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
-	pinner.Pin(argPtrSlice[0])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-}
-
-/* AddScenePostImportPlugin implements EditorPlugin.add_scene_post_import_plugin:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = , return_meta =
- */
-func (cx *EditorPluginImpl) AddScenePostImportPlugin(
-	scene_import_plugin RefEditorScenePostImportPlugin,
-	first_priority bool,
-) {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("EditorPlugin")
-	methodName := NewStringNameWithLatin1Chars("add_scene_post_import_plugin")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		3492436322,
-	)
-	if fn == nil {
-		panic("could not find method function EditorPlugin.add_scene_post_import_plugin (3492436322)")
-	}
-
-	retPtr := (GDExtensionTypePtr)(nullptr)
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 2
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-
-	var argObj_0 GDExtensionObjectPtr
-	argObj_0 = RefArgPtr(scene_import_plugin)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
-	pinner.Pin(argPtrSlice[0])
-	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&first_priority))
-	pinner.Pin(argPtrSlice[1])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-}
-
-/* RemoveScenePostImportPlugin implements EditorPlugin.remove_scene_post_import_plugin:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = , return_meta =
- */
-func (cx *EditorPluginImpl) RemoveScenePostImportPlugin(
-	scene_import_plugin RefEditorScenePostImportPlugin,
-) {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("EditorPlugin")
-	methodName := NewStringNameWithLatin1Chars("remove_scene_post_import_plugin")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		3045178206,
-	)
-	if fn == nil {
-		panic("could not find method function EditorPlugin.remove_scene_post_import_plugin (3045178206)")
-	}
-
-	retPtr := (GDExtensionTypePtr)(nullptr)
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 1
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-
-	var argObj_0 GDExtensionObjectPtr
-	argObj_0 = RefArgPtr(scene_import_plugin)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
-	pinner.Pin(argPtrSlice[0])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-}
-
 /* AddExportPlugin implements EditorPlugin.add_export_plugin:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -170229,94 +171988,6 @@ func (cx *EditorPluginImpl) RemoveExportPlatform(
 
 	var argObj_0 GDExtensionObjectPtr
 	argObj_0 = RefArgPtr(platform)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
-	pinner.Pin(argPtrSlice[0])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-}
-
-/* AddNode3DGizmoPlugin implements EditorPlugin.add_node_3d_gizmo_plugin:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = , return_meta =
- */
-func (cx *EditorPluginImpl) AddNode3DGizmoPlugin(
-	plugin RefEditorNode3DGizmoPlugin,
-) {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("EditorPlugin")
-	methodName := NewStringNameWithLatin1Chars("add_node_3d_gizmo_plugin")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		1541015022,
-	)
-	if fn == nil {
-		panic("could not find method function EditorPlugin.add_node_3d_gizmo_plugin (1541015022)")
-	}
-
-	retPtr := (GDExtensionTypePtr)(nullptr)
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 1
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-
-	var argObj_0 GDExtensionObjectPtr
-	argObj_0 = RefArgPtr(plugin)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
-	pinner.Pin(argPtrSlice[0])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-}
-
-/* RemoveNode3DGizmoPlugin implements EditorPlugin.remove_node_3d_gizmo_plugin:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = , return_meta =
- */
-func (cx *EditorPluginImpl) RemoveNode3DGizmoPlugin(
-	plugin RefEditorNode3DGizmoPlugin,
-) {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("EditorPlugin")
-	methodName := NewStringNameWithLatin1Chars("remove_node_3d_gizmo_plugin")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		1541015022,
-	)
-	if fn == nil {
-		panic("could not find method function EditorPlugin.remove_node_3d_gizmo_plugin (1541015022)")
-	}
-
-	retPtr := (GDExtensionTypePtr)(nullptr)
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 1
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-
-	var argObj_0 GDExtensionObjectPtr
-	argObj_0 = RefArgPtr(plugin)
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
@@ -170658,6 +172329,276 @@ func (cx *EditorPluginImpl) RemoveContextMenuPlugin(
 
 	var argObj_0 GDExtensionObjectPtr
 	argObj_0 = RefArgPtr(plugin)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* AddNode3DGizmoPlugin implements EditorPlugin.add_node_3d_gizmo_plugin:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *EditorPluginImpl) AddNode3DGizmoPlugin(
+	plugin RefEditorNode3DGizmoPlugin,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorPlugin")
+	methodName := NewStringNameWithLatin1Chars("add_node_3d_gizmo_plugin")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1541015022,
+	)
+	if fn == nil {
+		panic("could not find method function EditorPlugin.add_node_3d_gizmo_plugin (1541015022)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(plugin)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* RemoveNode3DGizmoPlugin implements EditorPlugin.remove_node_3d_gizmo_plugin:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *EditorPluginImpl) RemoveNode3DGizmoPlugin(
+	plugin RefEditorNode3DGizmoPlugin,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorPlugin")
+	methodName := NewStringNameWithLatin1Chars("remove_node_3d_gizmo_plugin")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1541015022,
+	)
+	if fn == nil {
+		panic("could not find method function EditorPlugin.remove_node_3d_gizmo_plugin (1541015022)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(plugin)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* AddSceneFormatImporterPlugin implements EditorPlugin.add_scene_format_importer_plugin:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *EditorPluginImpl) AddSceneFormatImporterPlugin(
+	scene_format_importer RefEditorSceneFormatImporter,
+	first_priority bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorPlugin")
+	methodName := NewStringNameWithLatin1Chars("add_scene_format_importer_plugin")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2764104752,
+	)
+	if fn == nil {
+		panic("could not find method function EditorPlugin.add_scene_format_importer_plugin (2764104752)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(scene_format_importer)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&first_priority))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* RemoveSceneFormatImporterPlugin implements EditorPlugin.remove_scene_format_importer_plugin:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *EditorPluginImpl) RemoveSceneFormatImporterPlugin(
+	scene_format_importer RefEditorSceneFormatImporter,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorPlugin")
+	methodName := NewStringNameWithLatin1Chars("remove_scene_format_importer_plugin")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2637776123,
+	)
+	if fn == nil {
+		panic("could not find method function EditorPlugin.remove_scene_format_importer_plugin (2637776123)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(scene_format_importer)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* AddScenePostImportPlugin implements EditorPlugin.add_scene_post_import_plugin:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *EditorPluginImpl) AddScenePostImportPlugin(
+	scene_import_plugin RefEditorScenePostImportPlugin,
+	first_priority bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorPlugin")
+	methodName := NewStringNameWithLatin1Chars("add_scene_post_import_plugin")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3492436322,
+	)
+	if fn == nil {
+		panic("could not find method function EditorPlugin.add_scene_post_import_plugin (3492436322)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(scene_import_plugin)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&first_priority))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* RemoveScenePostImportPlugin implements EditorPlugin.remove_scene_post_import_plugin:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *EditorPluginImpl) RemoveScenePostImportPlugin(
+	scene_import_plugin RefEditorScenePostImportPlugin,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("EditorPlugin")
+	methodName := NewStringNameWithLatin1Chars("remove_scene_post_import_plugin")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3045178206,
+	)
+	if fn == nil {
+		panic("could not find method function EditorPlugin.remove_scene_post_import_plugin (3045178206)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(scene_import_plugin)
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
@@ -194024,87 +195965,6 @@ func (cx *FileDialogImpl) SetCurrentPath(
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
-/* SetModeOverridesTitle implements FileDialog.set_mode_overrides_title:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = , return_meta =
- */
-func (cx *FileDialogImpl) SetModeOverridesTitle(
-	override bool,
-) {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("FileDialog")
-	methodName := NewStringNameWithLatin1Chars("set_mode_overrides_title")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		2586408642,
-	)
-	if fn == nil {
-		panic("could not find method function FileDialog.set_mode_overrides_title (2586408642)")
-	}
-
-	retPtr := (GDExtensionTypePtr)(nullptr)
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 1
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&override))
-	pinner.Pin(argPtrSlice[0])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-}
-
-/* IsModeOverridingTitle implements FileDialog.is_mode_overriding_title:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = bool, return_meta =
- */
-func (cx *FileDialogImpl) IsModeOverridingTitle() bool {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("FileDialog")
-	methodName := NewStringNameWithLatin1Chars("is_mode_overriding_title")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		36873697,
-	)
-	if fn == nil {
-		panic("could not find method function FileDialog.is_mode_overriding_title (36873697)")
-	}
-
-	var ret bool
-	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
-
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 0
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-	return ret
-}
-
 /* SetFileMode implements FileDialog.set_file_mode:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -195112,6 +196972,87 @@ func (cx *FileDialogImpl) Invalidate() {
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetModeOverridesTitle implements FileDialog.set_mode_overrides_title:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *FileDialogImpl) SetModeOverridesTitle(
+	override bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FileDialog")
+	methodName := NewStringNameWithLatin1Chars("set_mode_overrides_title")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function FileDialog.set_mode_overrides_title (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&override))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsModeOverridingTitle implements FileDialog.is_mode_overriding_title:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *FileDialogImpl) IsModeOverridingTitle() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FileDialog")
+	methodName := NewStringNameWithLatin1Chars("is_mode_overriding_title")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function FileDialog.is_mode_overriding_title (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
 }
 
 type FileSystemDockImpl struct {
@@ -197284,6 +199225,90 @@ func (cx *FoldableContainerImpl) AddTitleBarControl(
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetTitleBarControl implements FoldableContainer.get_title_bar_control:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Control, return_meta =
+ */
+func (cx *FoldableContainerImpl) GetTitleBarControl(
+	index int64,
+) Control {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FoldableContainer")
+	methodName := NewStringNameWithLatin1Chars("get_title_bar_control")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1065994134,
+	)
+	if fn == nil {
+		panic("could not find method function FoldableContainer.get_title_bar_control (1065994134)")
+	}
+
+	var ret ControlImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[Control](&ret)
+}
+
+/* GetTitleBarControlCount implements FoldableContainer.get_title_bar_control_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *FoldableContainerImpl) GetTitleBarControlCount() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FoldableContainer")
+	methodName := NewStringNameWithLatin1Chars("get_title_bar_control_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function FoldableContainer.get_title_bar_control_count (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
 }
 
 /* RemoveTitleBarControl implements FoldableContainer.remove_title_bar_control:
@@ -204931,6 +206956,1101 @@ func (cx *FramebufferCacheRDImpl) GetCacheMultipass(
 	return ret
 }
 
+type FuzzySearchImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromFuzzySearchOwner(owner *GodotObject) GDExtensionClass {
+	inst := &FuzzySearchImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *FuzzySearchImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewFuzzySearchWithGodotOwnerObject(owner *GodotObject) RefFuzzySearch {
+	inst := &FuzzySearchImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefFuzzySearchGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *FuzzySearchImpl) GetClassName() string {
+	return "FuzzySearch"
+}
+
+func (cx *FuzzySearchImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* SetStartOffset implements FuzzySearch.set_start_offset:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *FuzzySearchImpl) SetStartOffset(
+	start_offset int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("set_start_offset")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.set_start_offset (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&start_offset))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetStartOffset implements FuzzySearch.get_start_offset:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *FuzzySearchImpl) GetStartOffset() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("get_start_offset")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.get_start_offset (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaxResults implements FuzzySearch.set_max_results:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *FuzzySearchImpl) SetMaxResults(
+	max_results int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("set_max_results")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.set_max_results (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_results))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMaxResults implements FuzzySearch.get_max_results:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *FuzzySearchImpl) GetMaxResults() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("get_max_results")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.get_max_results (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaxMisses implements FuzzySearch.set_max_misses:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *FuzzySearchImpl) SetMaxMisses(
+	max_misses int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("set_max_misses")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.set_max_misses (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_misses))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMaxMisses implements FuzzySearch.get_max_misses:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *FuzzySearchImpl) GetMaxMisses() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("get_max_misses")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.get_max_misses (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetUseExactTokens implements FuzzySearch.set_use_exact_tokens:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *FuzzySearchImpl) SetUseExactTokens(
+	use_exact_tokens bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("set_use_exact_tokens")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.set_use_exact_tokens (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&use_exact_tokens))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetUseExactTokens implements FuzzySearch.get_use_exact_tokens:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *FuzzySearchImpl) GetUseExactTokens() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("get_use_exact_tokens")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.get_use_exact_tokens (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetCaseSensitive implements FuzzySearch.set_case_sensitive:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *FuzzySearchImpl) SetCaseSensitive(
+	case_sensitive bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("set_case_sensitive")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.set_case_sensitive (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&case_sensitive))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetCaseSensitive implements FuzzySearch.get_case_sensitive:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *FuzzySearchImpl) GetCaseSensitive() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("get_case_sensitive")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.get_case_sensitive (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetFilterLowScores implements FuzzySearch.set_filter_low_scores:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *FuzzySearchImpl) SetFilterLowScores(
+	filter_low_scores bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("set_filter_low_scores")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.set_filter_low_scores (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&filter_low_scores))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetFilterLowScores implements FuzzySearch.get_filter_low_scores:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *FuzzySearchImpl) GetFilterLowScores() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("get_filter_low_scores")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.get_filter_low_scores (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetFilterFactor implements FuzzySearch.set_filter_factor:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *FuzzySearchImpl) SetFilterFactor(
+	filter_factor float32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("set_filter_factor")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		373806689,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.set_filter_factor (373806689)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&filter_factor))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetFilterFactor implements FuzzySearch.get_filter_factor:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *FuzzySearchImpl) GetFilterFactor() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("get_filter_factor")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.get_filter_factor (1740695150)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetFilterCutoff implements FuzzySearch.set_filter_cutoff:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *FuzzySearchImpl) SetFilterCutoff(
+	filter_cutoff float32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("set_filter_cutoff")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		373806689,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.set_filter_cutoff (373806689)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&filter_cutoff))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetFilterCutoff implements FuzzySearch.get_filter_cutoff:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *FuzzySearchImpl) GetFilterCutoff() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("get_filter_cutoff")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.get_filter_cutoff (1740695150)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* Search implements FuzzySearch.search:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = FuzzySearchMatch, return_meta =
+ */
+func (cx *FuzzySearchImpl) Search(
+	query String,
+	target String,
+) RefFuzzySearchMatch {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("search")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1830672150,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.search (1830672150)")
+	}
+
+	var ret FuzzySearchMatchImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&query))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&target))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefFuzzySearchMatchGDExtensionReturnOwner(resolveGoStructObjectReturn[FuzzySearchMatch](&ret))
+}
+
+/* SearchAll implements FuzzySearch.search_all:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = typedarray::FuzzySearchMatch, return_meta =
+ */
+func (cx *FuzzySearchImpl) SearchAll(
+	query String,
+	targets PackedStringArray,
+) RefFuzzySearchMatch {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearch")
+	methodName := NewStringNameWithLatin1Chars("search_all")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4033994781,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearch.search_all (4033994781)")
+	}
+
+	var ret FuzzySearchMatchImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&query))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&targets))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefFuzzySearchMatchGDExtensionReturnOwner(resolveGoStructObjectReturn[FuzzySearchMatch](&ret))
+}
+
+type FuzzySearchMatchImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromFuzzySearchMatchOwner(owner *GodotObject) GDExtensionClass {
+	inst := &FuzzySearchMatchImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *FuzzySearchMatchImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewFuzzySearchMatchWithGodotOwnerObject(owner *GodotObject) RefFuzzySearchMatch {
+	inst := &FuzzySearchMatchImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefFuzzySearchMatchGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *FuzzySearchMatchImpl) GetClassName() string {
+	return "FuzzySearchMatch"
+}
+
+func (cx *FuzzySearchMatchImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* SetTarget implements FuzzySearchMatch.set_target:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *FuzzySearchMatchImpl) SetTarget(
+	target String,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearchMatch")
+	methodName := NewStringNameWithLatin1Chars("set_target")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		83702148,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearchMatch.set_target (83702148)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&target))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetTarget implements FuzzySearchMatch.get_target:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = String, return_meta =
+ */
+func (cx *FuzzySearchMatchImpl) GetTarget() String {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearchMatch")
+	methodName := NewStringNameWithLatin1Chars("get_target")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		201670096,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearchMatch.get_target (201670096)")
+	}
+
+	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetScore implements FuzzySearchMatch.set_score:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *FuzzySearchMatchImpl) SetScore(
+	score int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearchMatch")
+	methodName := NewStringNameWithLatin1Chars("set_score")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearchMatch.set_score (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&score))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetScore implements FuzzySearchMatch.get_score:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *FuzzySearchMatchImpl) GetScore() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearchMatch")
+	methodName := NewStringNameWithLatin1Chars("get_score")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearchMatch.get_score (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetOriginalIndex implements FuzzySearchMatch.set_original_index:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *FuzzySearchMatchImpl) SetOriginalIndex(
+	original_index int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearchMatch")
+	methodName := NewStringNameWithLatin1Chars("set_original_index")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearchMatch.set_original_index (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&original_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetOriginalIndex implements FuzzySearchMatch.get_original_index:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *FuzzySearchMatchImpl) GetOriginalIndex() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearchMatch")
+	methodName := NewStringNameWithLatin1Chars("get_original_index")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearchMatch.get_original_index (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetMatchedSubstrings implements FuzzySearchMatch.get_matched_substrings:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = typedarray::Vector2i, return_meta =
+ */
+func (cx *FuzzySearchMatchImpl) GetMatchedSubstrings() Vector2i {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("FuzzySearchMatch")
+	methodName := NewStringNameWithLatin1Chars("get_matched_substrings")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3995934104,
+	)
+	if fn == nil {
+		panic("could not find method function FuzzySearchMatch.get_matched_substrings (3995934104)")
+	}
+
+	var ret Vector2i
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 type GDExtensionImpl struct {
 	ResourceImpl
 }
@@ -206496,94 +209616,6 @@ func (cx *GDScriptTextDocumentImpl) References(
 	return ret
 }
 
-/* FoldingRange implements GDScriptTextDocument.foldingRange:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = Array, return_meta =
- */
-func (cx *GDScriptTextDocumentImpl) FoldingRange(
-	params Dictionary,
-) Array {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("GDScriptTextDocument")
-	methodName := NewStringNameWithLatin1Chars("foldingRange")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		3877611628,
-	)
-	if fn == nil {
-		panic("could not find method function GDScriptTextDocument.foldingRange (3877611628)")
-	}
-
-	var ret Array
-	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
-
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 1
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&params))
-	pinner.Pin(argPtrSlice[0])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-	return ret
-}
-
-/* CodeLens implements GDScriptTextDocument.codeLens:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = Array, return_meta =
- */
-func (cx *GDScriptTextDocumentImpl) CodeLens(
-	params Dictionary,
-) Array {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("GDScriptTextDocument")
-	methodName := NewStringNameWithLatin1Chars("codeLens")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		3877611628,
-	)
-	if fn == nil {
-		panic("could not find method function GDScriptTextDocument.codeLens (3877611628)")
-	}
-
-	var ret Array
-	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
-
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 1
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&params))
-	pinner.Pin(argPtrSlice[0])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-	return ret
-}
-
 /* DocumentLink implements GDScriptTextDocument.documentLink:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = Array, return_meta =
@@ -206610,50 +209642,6 @@ func (cx *GDScriptTextDocumentImpl) DocumentLink(
 	)
 	if fn == nil {
 		panic("could not find method function GDScriptTextDocument.documentLink (3877611628)")
-	}
-
-	var ret Array
-	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
-
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 1
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&params))
-	pinner.Pin(argPtrSlice[0])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-	return ret
-}
-
-/* ColorPresentation implements GDScriptTextDocument.colorPresentation:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = Array, return_meta =
- */
-func (cx *GDScriptTextDocumentImpl) ColorPresentation(
-	params Dictionary,
-) Array {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("GDScriptTextDocument")
-	methodName := NewStringNameWithLatin1Chars("colorPresentation")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		3877611628,
-	)
-	if fn == nil {
-		panic("could not find method function GDScriptTextDocument.colorPresentation (3877611628)")
 	}
 
 	var ret Array
@@ -229510,6 +232498,164 @@ func (cx *Generic6DOFJoint3DImpl) GetFlagZ(
 	return ret
 }
 
+/* SetAngularTargetRotation implements Generic6DOFJoint3D.set_angular_target_rotation:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Generic6DOFJoint3DImpl) SetAngularTargetRotation(
+	target_rotation Quaternion,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Generic6DOFJoint3D")
+	methodName := NewStringNameWithLatin1Chars("set_angular_target_rotation")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1727505552,
+	)
+	if fn == nil {
+		panic("could not find method function Generic6DOFJoint3D.set_angular_target_rotation (1727505552)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&target_rotation))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetAngularTargetRotation implements Generic6DOFJoint3D.get_angular_target_rotation:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Quaternion, return_meta =
+ */
+func (cx *Generic6DOFJoint3DImpl) GetAngularTargetRotation() Quaternion {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Generic6DOFJoint3D")
+	methodName := NewStringNameWithLatin1Chars("get_angular_target_rotation")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1222331677,
+	)
+	if fn == nil {
+		panic("could not find method function Generic6DOFJoint3D.get_angular_target_rotation (1222331677)")
+	}
+
+	var ret Quaternion
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* HasTargetRotation implements Generic6DOFJoint3D.has_target_rotation:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *Generic6DOFJoint3DImpl) HasTargetRotation() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Generic6DOFJoint3D")
+	methodName := NewStringNameWithLatin1Chars("has_target_rotation")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function Generic6DOFJoint3D.has_target_rotation (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* ClearAngularTargetRotation implements Generic6DOFJoint3D.clear_angular_target_rotation:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Generic6DOFJoint3DImpl) ClearAngularTargetRotation() {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Generic6DOFJoint3D")
+	methodName := NewStringNameWithLatin1Chars("clear_angular_target_rotation")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3218959716,
+	)
+	if fn == nil {
+		panic("could not find method function Generic6DOFJoint3D.clear_angular_target_rotation (3218959716)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 type Geometry2DImpl struct {
 	ObjectImpl
 }
@@ -243441,6 +246587,168 @@ func (cx *GridMapImpl) MakeBakedMeshes(
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
+/* SetDebugShowOctants implements GridMap.set_debug_show_octants:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *GridMapImpl) SetDebugShowOctants(
+	enable bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("GridMap")
+	methodName := NewStringNameWithLatin1Chars("set_debug_show_octants")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function GridMap.set_debug_show_octants (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enable))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetDebugShowOctants implements GridMap.get_debug_show_octants:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *GridMapImpl) GetDebugShowOctants() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("GridMap")
+	methodName := NewStringNameWithLatin1Chars("get_debug_show_octants")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function GridMap.get_debug_show_octants (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetDebugOctantColor implements GridMap.set_debug_octant_color:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *GridMapImpl) SetDebugOctantColor(
+	color Color,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("GridMap")
+	methodName := NewStringNameWithLatin1Chars("set_debug_octant_color")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2920490490,
+	)
+	if fn == nil {
+		panic("could not find method function GridMap.set_debug_octant_color (2920490490)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&color))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetDebugOctantColor implements GridMap.get_debug_octant_color:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Color, return_meta =
+ */
+func (cx *GridMapImpl) GetDebugOctantColor() Color {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("GridMap")
+	methodName := NewStringNameWithLatin1Chars("get_debug_octant_color")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3444240500,
+	)
+	if fn == nil {
+		panic("could not find method function GridMap.get_debug_octant_color (3444240500)")
+	}
+
+	var ret Color
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 type GridMapEditorPluginImpl struct {
 	EditorPluginImpl
 }
@@ -245940,6 +249248,168 @@ func (cx *HTTPRequestImpl) GetDownloadFile() String {
 	}
 
 	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetKeepPartialDownload implements HTTPRequest.set_keep_partial_download:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *HTTPRequestImpl) SetKeepPartialDownload(
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("HTTPRequest")
+	methodName := NewStringNameWithLatin1Chars("set_keep_partial_download")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function HTTPRequest.set_keep_partial_download (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsKeepingPartialDownload implements HTTPRequest.is_keeping_partial_download:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *HTTPRequestImpl) IsKeepingPartialDownload() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("HTTPRequest")
+	methodName := NewStringNameWithLatin1Chars("is_keeping_partial_download")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function HTTPRequest.is_keeping_partial_download (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetAppendToDownloadFile implements HTTPRequest.set_append_to_download_file:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *HTTPRequestImpl) SetAppendToDownloadFile(
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("HTTPRequest")
+	methodName := NewStringNameWithLatin1Chars("set_append_to_download_file")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function HTTPRequest.set_append_to_download_file (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsAppendingToDownloadFile implements HTTPRequest.is_appending_to_download_file:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *HTTPRequestImpl) IsAppendingToDownloadFile() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("HTTPRequest")
+	methodName := NewStringNameWithLatin1Chars("is_appending_to_download_file")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function HTTPRequest.is_appending_to_download_file (36873697)")
+	}
+
+	var ret bool
 	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
 
 	pinner.Pin(retPtr)
@@ -248498,6 +251968,8 @@ func (cx *ImageImpl) FlipY() {
  */
 func (cx *ImageImpl) GenerateMipmaps(
 	renormalize bool,
+	preserve_alpha_test_coverage bool,
+	alpha_test_threshold float32,
 ) Error {
 	// Call-scoped pinner. The engine reads the pointer values handed to it below
 	// synchronously and keeps no reference to the Go cells behind them, so every
@@ -248514,10 +251986,10 @@ func (cx *ImageImpl) GenerateMipmaps(
 	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
 		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
 		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		1633102583,
+		991832544,
 	)
 	if fn == nil {
-		panic("could not find method function Image.generate_mipmaps (1633102583)")
+		panic("could not find method function Image.generate_mipmaps (991832544)")
 	}
 
 	var ret Error
@@ -248526,12 +251998,16 @@ func (cx *ImageImpl) GenerateMipmaps(
 	pinner.Pin(retPtr)
 	cOwner := cx.AsGDExtensionObjectPtr()
 	pinner.Pin(cOwner)
-	callArgCount := 1
+	callArgCount := 3
 	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&renormalize))
 	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&preserve_alpha_test_coverage))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&alpha_test_threshold))
+	pinner.Pin(argPtrSlice[2])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
 }
@@ -249506,7 +252982,7 @@ func (cx *ImageImpl) DetectUsedChannels(
 func (cx *ImageImpl) Compress(
 	mode ImageCompressMode,
 	source ImageCompressSource,
-	astc_format ImageASTCFormat,
+	profile ImageCompressProfile,
 ) Error {
 	// Call-scoped pinner. The engine reads the pointer values handed to it below
 	// synchronously and keeps no reference to the Go cells behind them, so every
@@ -249523,10 +252999,10 @@ func (cx *ImageImpl) Compress(
 	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
 		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
 		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		2975424957,
+		3872125418,
 	)
 	if fn == nil {
-		panic("could not find method function Image.compress (2975424957)")
+		panic("could not find method function Image.compress (3872125418)")
 	}
 
 	var ret Error
@@ -249543,7 +253019,7 @@ func (cx *ImageImpl) Compress(
 	pinner.Pin(argPtrSlice[0])
 	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&source))
 	pinner.Pin(argPtrSlice[1])
-	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&astc_format))
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&profile))
 	pinner.Pin(argPtrSlice[2])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
@@ -249556,7 +253032,7 @@ func (cx *ImageImpl) Compress(
 func (cx *ImageImpl) CompressFromChannels(
 	mode ImageCompressMode,
 	channels ImageUsedChannels,
-	astc_format ImageASTCFormat,
+	profile ImageCompressProfile,
 ) Error {
 	// Call-scoped pinner. The engine reads the pointer values handed to it below
 	// synchronously and keeps no reference to the Go cells behind them, so every
@@ -249573,10 +253049,10 @@ func (cx *ImageImpl) CompressFromChannels(
 	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
 		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
 		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		4212890953,
+		2576825933,
 	)
 	if fn == nil {
-		panic("could not find method function Image.compress_from_channels (4212890953)")
+		panic("could not find method function Image.compress_from_channels (2576825933)")
 	}
 
 	var ret Error
@@ -249593,7 +253069,7 @@ func (cx *ImageImpl) CompressFromChannels(
 	pinner.Pin(argPtrSlice[0])
 	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&channels))
 	pinner.Pin(argPtrSlice[1])
-	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&astc_format))
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&profile))
 	pinner.Pin(argPtrSlice[2])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
@@ -255967,6 +259443,46 @@ func (cx *InputImpl) GetGyroscope() Vector3 {
 	return ret
 }
 
+/* GetDeviceOrientation implements Input.get_device_orientation:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Quaternion, return_meta =
+ */
+func (cx *InputImpl) GetDeviceOrientation() Quaternion {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Input")
+	methodName := NewStringNameWithLatin1Chars("get_device_orientation")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1222331677,
+	)
+	if fn == nil {
+		panic("could not find method function Input.get_device_orientation (1222331677)")
+	}
+
+	var ret Quaternion
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* GetJoyAccelerometer implements Input.get_joy_accelerometer:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = Vector3, return_meta =
@@ -256574,6 +260090,285 @@ func (cx *InputImpl) IsJoyMotionSensorsCalibrating(
 	return ret
 }
 
+/* SetJoyMotionSensorsAutoCalibrationEnabled implements Input.set_joy_motion_sensors_auto_calibration_enabled:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *InputImpl) SetJoyMotionSensorsAutoCalibrationEnabled(
+	device int32,
+	enable bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Input")
+	methodName := NewStringNameWithLatin1Chars("set_joy_motion_sensors_auto_calibration_enabled")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		300928843,
+	)
+	if fn == nil {
+		panic("could not find method function Input.set_joy_motion_sensors_auto_calibration_enabled (300928843)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&device))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enable))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsJoyMotionSensorsAutoCalibrationEnabled implements Input.is_joy_motion_sensors_auto_calibration_enabled:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *InputImpl) IsJoyMotionSensorsAutoCalibrationEnabled(
+	device int32,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Input")
+	methodName := NewStringNameWithLatin1Chars("is_joy_motion_sensors_auto_calibration_enabled")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1116898809,
+	)
+	if fn == nil {
+		panic("could not find method function Input.is_joy_motion_sensors_auto_calibration_enabled (1116898809)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&device))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetJoyTouchpadFingerPosition implements Input.get_joy_touchpad_finger_position:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector2, return_meta =
+ */
+func (cx *InputImpl) GetJoyTouchpadFingerPosition(
+	device int32,
+	finger int32,
+	touchpad int32,
+) Vector2 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Input")
+	methodName := NewStringNameWithLatin1Chars("get_joy_touchpad_finger_position")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4135671252,
+	)
+	if fn == nil {
+		panic("could not find method function Input.get_joy_touchpad_finger_position (4135671252)")
+	}
+
+	var ret Vector2
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 3
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&device))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&finger))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&touchpad))
+	pinner.Pin(argPtrSlice[2])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetJoyTouchpadFingerPressure implements Input.get_joy_touchpad_finger_pressure:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *InputImpl) GetJoyTouchpadFingerPressure(
+	device int32,
+	finger int32,
+	touchpad int32,
+) float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Input")
+	methodName := NewStringNameWithLatin1Chars("get_joy_touchpad_finger_pressure")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4212583121,
+	)
+	if fn == nil {
+		panic("could not find method function Input.get_joy_touchpad_finger_pressure (4212583121)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 3
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&device))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&finger))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&touchpad))
+	pinner.Pin(argPtrSlice[2])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetJoyTouchpadFingers implements Input.get_joy_touchpad_fingers:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = PackedInt32Array, return_meta =
+ */
+func (cx *InputImpl) GetJoyTouchpadFingers(
+	device int32,
+	touchpad int32,
+) PackedInt32Array {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Input")
+	methodName := NewStringNameWithLatin1Chars("get_joy_touchpad_fingers")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3923454890,
+	)
+	if fn == nil {
+		panic("could not find method function Input.get_joy_touchpad_fingers (3923454890)")
+	}
+
+	var ret PackedInt32Array
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&device))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&touchpad))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetJoyNumTouchpads implements Input.get_joy_num_touchpads:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *InputImpl) GetJoyNumTouchpads(
+	device int32,
+) int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Input")
+	methodName := NewStringNameWithLatin1Chars("get_joy_num_touchpads")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		923996154,
+	)
+	if fn == nil {
+		panic("could not find method function Input.get_joy_num_touchpads (923996154)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&device))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* SetGravity implements Input.set_gravity:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -256723,6 +260518,47 @@ func (cx *InputImpl) SetGyroscope(
 	)
 	if fn == nil {
 		panic("could not find method function Input.set_gyroscope (3460891852)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&value))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetDeviceOrientation implements Input.set_device_orientation:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *InputImpl) SetDeviceOrientation(
+	value Quaternion,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Input")
+	methodName := NewStringNameWithLatin1Chars("set_device_orientation")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1727505552,
+	)
+	if fn == nil {
+		panic("could not find method function Input.set_device_orientation (1727505552)")
 	}
 
 	retPtr := (GDExtensionTypePtr)(nullptr)
@@ -263366,6 +267202,87 @@ func (cx *InputEventScreenTouchImpl) IsDoubleTap() bool {
 	return ret
 }
 
+/* SetLongPress implements InputEventScreenTouch.set_long_press:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *InputEventScreenTouchImpl) SetLongPress(
+	long_press bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("InputEventScreenTouch")
+	methodName := NewStringNameWithLatin1Chars("set_long_press")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function InputEventScreenTouch.set_long_press (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&long_press))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsLongPress implements InputEventScreenTouch.is_long_press:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *InputEventScreenTouchImpl) IsLongPress() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("InputEventScreenTouch")
+	methodName := NewStringNameWithLatin1Chars("is_long_press")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function InputEventScreenTouch.is_long_press (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 type InputEventShortcutImpl struct {
 	InputEventImpl
 }
@@ -269485,6 +273402,100 @@ func (cx *IterateIK3DImpl) GetJointLimitationRotationOffset(
 	return ret
 }
 
+/* SetJointUseRestForLimitation implements IterateIK3D.set_joint_use_rest_for_limitation:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *IterateIK3DImpl) SetJointUseRestForLimitation(
+	index int32,
+	joint int32,
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("IterateIK3D")
+	methodName := NewStringNameWithLatin1Chars("set_joint_use_rest_for_limitation")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1383440665,
+	)
+	if fn == nil {
+		panic("could not find method function IterateIK3D.set_joint_use_rest_for_limitation (1383440665)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 3
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&joint))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[2])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsJointUsingRestForLimitation implements IterateIK3D.is_joint_using_rest_for_limitation:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *IterateIK3DImpl) IsJointUsingRestForLimitation(
+	index int32,
+	joint int32,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("IterateIK3D")
+	methodName := NewStringNameWithLatin1Chars("is_joint_using_rest_for_limitation")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2522259332,
+	)
+	if fn == nil {
+		panic("could not find method function IterateIK3D.is_joint_using_rest_for_limitation (2522259332)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&joint))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 type JNISingletonImpl struct {
 	ObjectImpl
 }
@@ -275579,6 +279590,289 @@ func (cx *LabelImpl) GetStructuredTextBidiOverrideOptions() Array {
 	}
 
 	var ret Array
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetResizeFontToFit implements Label.set_resize_font_to_fit:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *LabelImpl) SetResizeFontToFit(
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Label")
+	methodName := NewStringNameWithLatin1Chars("set_resize_font_to_fit")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function Label.set_resize_font_to_fit (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsResizeFontToFitEnabled implements Label.is_resize_font_to_fit_enabled:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *LabelImpl) IsResizeFontToFitEnabled() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Label")
+	methodName := NewStringNameWithLatin1Chars("is_resize_font_to_fit_enabled")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function Label.is_resize_font_to_fit_enabled (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMinimumFontSize implements Label.set_minimum_font_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *LabelImpl) SetMinimumFontSize(
+	size int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Label")
+	methodName := NewStringNameWithLatin1Chars("set_minimum_font_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function Label.set_minimum_font_size (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&size))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMinimumFontSize implements Label.get_minimum_font_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *LabelImpl) GetMinimumFontSize() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Label")
+	methodName := NewStringNameWithLatin1Chars("get_minimum_font_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function Label.get_minimum_font_size (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaximumFontSize implements Label.set_maximum_font_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *LabelImpl) SetMaximumFontSize(
+	size int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Label")
+	methodName := NewStringNameWithLatin1Chars("set_maximum_font_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function Label.set_maximum_font_size (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&size))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMaximumFontSize implements Label.get_maximum_font_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *LabelImpl) GetMaximumFontSize() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Label")
+	methodName := NewStringNameWithLatin1Chars("get_maximum_font_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function Label.get_maximum_font_size (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetRenderedFontSize implements Label.get_rendered_font_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *LabelImpl) GetRenderedFontSize() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Label")
+	methodName := NewStringNameWithLatin1Chars("get_rendered_font_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function Label.get_rendered_font_size (3905245786)")
+	}
+
+	var ret int32
 	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
 
 	pinner.Pin(retPtr)
@@ -282198,6 +286492,87 @@ func (cx *Light3DImpl) GetShadowCasterMask() uint32 {
 	return ret
 }
 
+/* SetAllowContactShadows implements Light3D.set_allow_contact_shadows:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Light3DImpl) SetAllowContactShadows(
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Light3D")
+	methodName := NewStringNameWithLatin1Chars("set_allow_contact_shadows")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function Light3D.set_allow_contact_shadows (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetAllowContactShadows implements Light3D.get_allow_contact_shadows:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *Light3DImpl) GetAllowContactShadows() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Light3D")
+	methodName := NewStringNameWithLatin1Chars("get_allow_contact_shadows")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function Light3D.get_allow_contact_shadows (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* SetBakeMode implements Light3D.set_bake_mode:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -284589,6 +288964,87 @@ func (cx *LightmapGIImpl) GetCameraAttributes() RefCameraAttributes {
 	pinner.Pin(cArgs)
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return NewRefCameraAttributesGDExtensionReturnOwner(resolveGoStructObjectReturn[CameraAttributes](&ret))
+}
+
+/* SetSpecularIntensity implements LightmapGI.set_specular_intensity:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *LightmapGIImpl) SetSpecularIntensity(
+	specular_intensity float32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("LightmapGI")
+	methodName := NewStringNameWithLatin1Chars("set_specular_intensity")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		373806689,
+	)
+	if fn == nil {
+		panic("could not find method function LightmapGI.set_specular_intensity (373806689)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&specular_intensity))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetSpecularIntensity implements LightmapGI.get_specular_intensity:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *LightmapGIImpl) GetSpecularIntensity() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("LightmapGI")
+	methodName := NewStringNameWithLatin1Chars("get_specular_intensity")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function LightmapGI.get_specular_intensity (1740695150)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
 }
 
 type LightmapGIDataImpl struct {
@@ -287338,6 +291794,32 @@ func (cx *Line2DImpl) GetAntialiased() bool {
 	pinner.Pin(cArgs)
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
+}
+
+type LineBase3DImpl struct {
+	GeometryInstance3DImpl
+}
+
+func NewGDExtensionClassFromLineBase3DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &LineBase3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *LineBase3DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewLineBase3DWithGodotOwnerObject(owner *GodotObject) LineBase3D {
+	inst := &LineBase3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return inst
 }
 
 type LineEditImpl struct {
@@ -293584,6 +298066,87 @@ func (cx *LookAtModifier3DImpl) IsLimitationSymmetry() bool {
 	return ret
 }
 
+/* SetUseRestForLimitation implements LookAtModifier3D.set_use_rest_for_limitation:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *LookAtModifier3DImpl) SetUseRestForLimitation(
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("LookAtModifier3D")
+	methodName := NewStringNameWithLatin1Chars("set_use_rest_for_limitation")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function LookAtModifier3D.set_use_rest_for_limitation (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsUsingRestForLimitation implements LookAtModifier3D.is_using_rest_for_limitation:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *LookAtModifier3DImpl) IsUsingRestForLimitation() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("LookAtModifier3D")
+	methodName := NewStringNameWithLatin1Chars("is_using_rest_for_limitation")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function LookAtModifier3D.is_using_rest_for_limitation (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* SetPrimaryLimitAngle implements LookAtModifier3D.set_primary_limit_angle:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -297359,6 +301922,90 @@ func (cx *MeshImpl) CreatePlaceholder() RefResource {
 	return NewRefResourceGDExtensionReturnOwner(resolveGoStructObjectReturn[Resource](&ret))
 }
 
+/* CreateOutline implements Mesh.create_outline:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Mesh, return_meta =
+ */
+func (cx *MeshImpl) CreateOutline(
+	margin float32,
+) RefMesh {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Mesh")
+	methodName := NewStringNameWithLatin1Chars("create_outline")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1208642001,
+	)
+	if fn == nil {
+		panic("could not find method function Mesh.create_outline (1208642001)")
+	}
+
+	var ret MeshImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&margin))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefMeshGDExtensionReturnOwner(resolveGoStructObjectReturn[Mesh](&ret))
+}
+
+/* GenerateTriangleMesh implements Mesh.generate_triangle_mesh:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = TriangleMesh, return_meta =
+ */
+func (cx *MeshImpl) GenerateTriangleMesh() RefTriangleMesh {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Mesh")
+	methodName := NewStringNameWithLatin1Chars("generate_triangle_mesh")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3476533166,
+	)
+	if fn == nil {
+		panic("could not find method function Mesh.generate_triangle_mesh (3476533166)")
+	}
+
+	var ret TriangleMeshImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefTriangleMeshGDExtensionReturnOwner(resolveGoStructObjectReturn[TriangleMesh](&ret))
+}
+
 /* CreateTrimeshShape implements Mesh.create_trimesh_shape:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = ConcavePolygonShape3D, return_meta =
@@ -297444,90 +302091,6 @@ func (cx *MeshImpl) CreateConvexShape(
 	pinner.Pin(argPtrSlice[1])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return NewRefConvexPolygonShape3DGDExtensionReturnOwner(resolveGoStructObjectReturn[ConvexPolygonShape3D](&ret))
-}
-
-/* CreateOutline implements Mesh.create_outline:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = Mesh, return_meta =
- */
-func (cx *MeshImpl) CreateOutline(
-	margin float32,
-) RefMesh {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("Mesh")
-	methodName := NewStringNameWithLatin1Chars("create_outline")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		1208642001,
-	)
-	if fn == nil {
-		panic("could not find method function Mesh.create_outline (1208642001)")
-	}
-
-	var ret MeshImpl
-	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
-
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 1
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&margin))
-	pinner.Pin(argPtrSlice[0])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-	return NewRefMeshGDExtensionReturnOwner(resolveGoStructObjectReturn[Mesh](&ret))
-}
-
-/* GenerateTriangleMesh implements Mesh.generate_triangle_mesh:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = TriangleMesh, return_meta =
- */
-func (cx *MeshImpl) GenerateTriangleMesh() RefTriangleMesh {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("Mesh")
-	methodName := NewStringNameWithLatin1Chars("generate_triangle_mesh")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		3476533166,
-	)
-	if fn == nil {
-		panic("could not find method function Mesh.generate_triangle_mesh (3476533166)")
-	}
-
-	var ret TriangleMeshImpl
-	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
-
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 0
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-	return NewRefTriangleMeshGDExtensionReturnOwner(resolveGoStructObjectReturn[TriangleMesh](&ret))
 }
 
 type MeshConvexDecompositionSettingsImpl struct {
@@ -301569,6 +306132,50 @@ func (cx *MeshLibraryImpl) SetItemName(
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
+/* SetItemCategory implements MeshLibrary.set_item_category:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *MeshLibraryImpl) SetItemCategory(
+	id int32,
+	category StringName,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("MeshLibrary")
+	methodName := NewStringNameWithLatin1Chars("set_item_category")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3780747571,
+	)
+	if fn == nil {
+		panic("could not find method function MeshLibrary.set_item_category (3780747571)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&category))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 /* SetItemMesh implements MeshLibrary.set_item_mesh:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -301959,6 +306566,50 @@ func (cx *MeshLibraryImpl) GetItemName(
 	}
 
 	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetItemCategory implements MeshLibrary.get_item_category:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = StringName, return_meta =
+ */
+func (cx *MeshLibraryImpl) GetItemCategory(
+	id int32,
+) StringName {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("MeshLibrary")
+	methodName := NewStringNameWithLatin1Chars("get_item_category")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		659327637,
+	)
+	if fn == nil {
+		panic("could not find method function MeshLibrary.get_item_category (659327637)")
+	}
+
+	var ret StringName
 	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
 
 	pinner.Pin(retPtr)
@@ -310703,6 +315354,53 @@ func (cx *NativeMenuImpl) IsItemChecked(
 	return ret
 }
 
+/* IsItemIndeterminate implements NativeMenu.is_item_indeterminate:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *NativeMenuImpl) IsItemIndeterminate(
+	rid RID,
+	idx int32,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("NativeMenu")
+	methodName := NewStringNameWithLatin1Chars("is_item_indeterminate")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3120086654,
+	)
+	if fn == nil {
+		panic("could not find method function NativeMenu.is_item_indeterminate (3120086654)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&rid))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&idx))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* IsItemCheckable implements NativeMenu.is_item_checkable:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = bool, return_meta =
@@ -311451,6 +316149,53 @@ func (cx *NativeMenuImpl) SetItemChecked(
 	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&idx))
 	pinner.Pin(argPtrSlice[1])
 	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&checked))
+	pinner.Pin(argPtrSlice[2])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetItemIndeterminate implements NativeMenu.set_item_indeterminate:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *NativeMenuImpl) SetItemIndeterminate(
+	rid RID,
+	idx int32,
+	indeterminate bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("NativeMenu")
+	methodName := NewStringNameWithLatin1Chars("set_item_indeterminate")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2658558584,
+	)
+	if fn == nil {
+		panic("could not find method function NativeMenu.set_item_indeterminate (2658558584)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 3
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&rid))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&idx))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&indeterminate))
 	pinner.Pin(argPtrSlice[2])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
@@ -361469,6 +366214,46 @@ func (cx *OSImpl) GetLocale() String {
 	return ret
 }
 
+/* GetPreferredLocales implements OS.get_preferred_locales:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = PackedStringArray, return_meta =
+ */
+func (cx *OSImpl) GetPreferredLocales() PackedStringArray {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OS")
+	methodName := NewStringNameWithLatin1Chars("get_preferred_locales")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1139954409,
+	)
+	if fn == nil {
+		panic("could not find method function OS.get_preferred_locales (1139954409)")
+	}
+
+	var ret PackedStringArray
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* GetLocaleLanguage implements OS.get_locale_language:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = String, return_meta =
@@ -366821,6 +371606,46 @@ func (cx *OpenXRAPIExtensionImpl) GetViewCount() uint32 {
 	)
 	if fn == nil {
 		panic("could not find method function OpenXRAPIExtension.get_view_count (3905245786)")
+	}
+
+	var ret uint32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetPrimaryViewCount implements OpenXRAPIExtension.get_primary_view_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = uint32
+ */
+func (cx *OpenXRAPIExtensionImpl) GetPrimaryViewCount() uint32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRAPIExtension")
+	methodName := NewStringNameWithLatin1Chars("get_primary_view_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRAPIExtension.get_primary_view_count (3905245786)")
 	}
 
 	var ret uint32
@@ -374029,6 +378854,121 @@ func NewOpenXRExtensionWrapperExtensionWithGodotOwnerObject(owner *GodotObject) 
 	return inst
 }
 
+type OpenXRFoveatedInsetViewportImpl struct {
+	SubViewportImpl
+}
+
+func NewGDExtensionClassFromOpenXRFoveatedInsetViewportOwner(owner *GodotObject) GDExtensionClass {
+	inst := &OpenXRFoveatedInsetViewportImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *OpenXRFoveatedInsetViewportImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewOpenXRFoveatedInsetViewportWithGodotOwnerObject(owner *GodotObject) OpenXRFoveatedInsetViewport {
+	inst := &OpenXRFoveatedInsetViewportImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return inst
+}
+
+// section: methods
+func (cx *OpenXRFoveatedInsetViewportImpl) GetClassName() string {
+	return "OpenXRFoveatedInsetViewport"
+}
+
+func (cx *OpenXRFoveatedInsetViewportImpl) GetParentClassName() string {
+	return "SubViewport"
+}
+
+/* GetXrOrigin3D implements OpenXRFoveatedInsetViewport.get_xr_origin3d:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = XROrigin3D, return_meta =
+ */
+func (cx *OpenXRFoveatedInsetViewportImpl) GetXrOrigin3D() XROrigin3D {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRFoveatedInsetViewport")
+	methodName := NewStringNameWithLatin1Chars("get_xr_origin3d")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		505038244,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRFoveatedInsetViewport.get_xr_origin3d (505038244)")
+	}
+
+	var ret XROrigin3DImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[XROrigin3D](&ret)
+}
+
+/* GetXrCamera3D implements OpenXRFoveatedInsetViewport.get_xr_camera3d:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = XRCamera3D, return_meta =
+ */
+func (cx *OpenXRFoveatedInsetViewportImpl) GetXrCamera3D() XRCamera3D {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRFoveatedInsetViewport")
+	methodName := NewStringNameWithLatin1Chars("get_xr_camera3d")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1715292258,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRFoveatedInsetViewport.get_xr_camera3d (1715292258)")
+	}
+
+	var ret XRCamera3DImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[XRCamera3D](&ret)
+}
+
 type OpenXRFrameSynthesisExtensionImpl struct {
 	OpenXRExtensionWrapperImpl
 }
@@ -377066,6 +382006,46 @@ func (cx *OpenXRInterfaceImpl) IsUserPresent() bool {
 	return ret
 }
 
+/* GetActiveViewConfiguration implements OpenXRInterface.get_active_view_configuration:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::OpenXRInterface.ViewConfiguration, return_meta =
+ */
+func (cx *OpenXRInterfaceImpl) GetActiveViewConfiguration() OpenXRInterfaceViewConfiguration {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRInterface")
+	methodName := NewStringNameWithLatin1Chars("get_active_view_configuration")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905272016,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRInterface.get_active_view_configuration (3905272016)")
+	}
+
+	var ret OpenXRInterfaceViewConfiguration
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* GetDisplayRefreshRate implements OpenXRInterface.get_display_refresh_rate:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = float, return_meta = float
@@ -377145,6 +382125,46 @@ func (cx *OpenXRInterfaceImpl) SetDisplayRefreshRate(
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&refresh_rate))
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetRecommendedTargetSize implements OpenXRInterface.get_recommended_target_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector2, return_meta =
+ */
+func (cx *OpenXRInterfaceImpl) GetRecommendedTargetSize() Vector2 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRInterface")
+	methodName := NewStringNameWithLatin1Chars("get_recommended_target_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3341600327,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRInterface.get_recommended_target_size (3341600327)")
+	}
+
+	var ret Vector2
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
 }
 
 /* GetRenderTargetSizeMultiplier implements OpenXRInterface.get_render_target_size_multiplier:
@@ -379205,6 +384225,86 @@ func (cx *OpenXRPlaneTrackerImpl) GetMeshOffset() Transform3D {
 	}
 
 	var ret Transform3D
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetVertices implements OpenXRPlaneTracker.get_vertices:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = PackedVector2Array, return_meta =
+ */
+func (cx *OpenXRPlaneTrackerImpl) GetVertices() PackedVector2Array {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRPlaneTracker")
+	methodName := NewStringNameWithLatin1Chars("get_vertices")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2961356807,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRPlaneTracker.get_vertices (2961356807)")
+	}
+
+	var ret PackedVector2Array
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetIndices implements OpenXRPlaneTracker.get_indices:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = PackedInt32Array, return_meta =
+ */
+func (cx *OpenXRPlaneTrackerImpl) GetIndices() PackedInt32Array {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRPlaneTracker")
+	methodName := NewStringNameWithLatin1Chars("get_indices")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1930428628,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRPlaneTracker.get_indices (1930428628)")
+	}
+
+	var ret PackedInt32Array
 	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
 
 	pinner.Pin(retPtr)
@@ -383162,6 +388262,559 @@ func (cx *OpenXRSpatialComponentPolygon2DListImpl) GetVertices(
 	return ret
 }
 
+type OpenXRSpatialContainerExtensionImpl struct {
+	OpenXRExtensionWrapperImpl
+}
+
+func NewGDExtensionClassFromOpenXRSpatialContainerExtensionOwner(owner *GodotObject) GDExtensionClass {
+	inst := &OpenXRSpatialContainerExtensionImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *OpenXRSpatialContainerExtensionImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewOpenXRSpatialContainerExtensionWithGodotOwnerObject(owner *GodotObject) OpenXRSpatialContainerExtension {
+	inst := &OpenXRSpatialContainerExtensionImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return inst
+}
+
+// section: methods
+func (cx *OpenXRSpatialContainerExtensionImpl) GetClassName() string {
+	return "OpenXRSpatialContainerExtension"
+}
+
+func (cx *OpenXRSpatialContainerExtensionImpl) GetParentClassName() string {
+	return "OpenXRExtensionWrapper"
+}
+
+/* IsEnabled implements OpenXRSpatialContainerExtension.is_enabled:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *OpenXRSpatialContainerExtensionImpl) IsEnabled() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialContainerExtension")
+	methodName := NewStringNameWithLatin1Chars("is_enabled")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialContainerExtension.is_enabled (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* IsSpatialContainerActive implements OpenXRSpatialContainerExtension.is_spatial_container_active:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *OpenXRSpatialContainerExtensionImpl) IsSpatialContainerActive() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialContainerExtension")
+	methodName := NewStringNameWithLatin1Chars("is_spatial_container_active")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialContainerExtension.is_spatial_container_active (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetSupportedBoundsModes implements OpenXRSpatialContainerExtension.get_supported_bounds_modes:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Array, return_meta =
+ */
+func (cx *OpenXRSpatialContainerExtensionImpl) GetSupportedBoundsModes() Array {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialContainerExtension")
+	methodName := NewStringNameWithLatin1Chars("get_supported_bounds_modes")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2915620761,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialContainerExtension.get_supported_bounds_modes (2915620761)")
+	}
+
+	var ret Array
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetSpatialContainerState implements OpenXRSpatialContainerExtension.get_spatial_container_state:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = OpenXRSpatialContainerState, return_meta =
+ */
+func (cx *OpenXRSpatialContainerExtensionImpl) GetSpatialContainerState() RefOpenXRSpatialContainerState {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialContainerExtension")
+	methodName := NewStringNameWithLatin1Chars("get_spatial_container_state")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		212870561,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialContainerExtension.get_spatial_container_state (212870561)")
+	}
+
+	var ret OpenXRSpatialContainerStateImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefOpenXRSpatialContainerStateGDExtensionReturnOwner(resolveGoStructObjectReturn[OpenXRSpatialContainerState](&ret))
+}
+
+/* GetSpatialContainerBounds implements OpenXRSpatialContainerExtension.get_spatial_container_bounds:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector3, return_meta =
+ */
+func (cx *OpenXRSpatialContainerExtensionImpl) GetSpatialContainerBounds() Vector3 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialContainerExtension")
+	methodName := NewStringNameWithLatin1Chars("get_spatial_container_bounds")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3783033775,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialContainerExtension.get_spatial_container_bounds (3783033775)")
+	}
+
+	var ret Vector3
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* RequestSpatialContainerBoundsMode implements OpenXRSpatialContainerExtension.request_spatial_container_bounds_mode:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *OpenXRSpatialContainerExtensionImpl) RequestSpatialContainerBoundsMode(
+	bounds_mode OpenXRSpatialContainerStateBoundsMode,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialContainerExtension")
+	methodName := NewStringNameWithLatin1Chars("request_spatial_container_bounds_mode")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1261129373,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialContainerExtension.request_spatial_container_bounds_mode (1261129373)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&bounds_mode))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* RequestSpatialContainerVisible implements OpenXRSpatialContainerExtension.request_spatial_container_visible:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *OpenXRSpatialContainerExtensionImpl) RequestSpatialContainerVisible(
+	visible bool,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialContainerExtension")
+	methodName := NewStringNameWithLatin1Chars("request_spatial_container_visible")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2703660260,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialContainerExtension.request_spatial_container_visible (2703660260)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&visible))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type OpenXRSpatialContainerSelfRenderingExtensionImpl struct {
+	OpenXRExtensionWrapperImpl
+}
+
+func NewGDExtensionClassFromOpenXRSpatialContainerSelfRenderingExtensionOwner(owner *GodotObject) GDExtensionClass {
+	inst := &OpenXRSpatialContainerSelfRenderingExtensionImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *OpenXRSpatialContainerSelfRenderingExtensionImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewOpenXRSpatialContainerSelfRenderingExtensionWithGodotOwnerObject(owner *GodotObject) OpenXRSpatialContainerSelfRenderingExtension {
+	inst := &OpenXRSpatialContainerSelfRenderingExtensionImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return inst
+}
+
+// section: methods
+func (cx *OpenXRSpatialContainerSelfRenderingExtensionImpl) GetClassName() string {
+	return "OpenXRSpatialContainerSelfRenderingExtension"
+}
+
+func (cx *OpenXRSpatialContainerSelfRenderingExtensionImpl) GetParentClassName() string {
+	return "OpenXRExtensionWrapper"
+}
+
+/* IsEnabled implements OpenXRSpatialContainerSelfRenderingExtension.is_enabled:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *OpenXRSpatialContainerSelfRenderingExtensionImpl) IsEnabled() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialContainerSelfRenderingExtension")
+	methodName := NewStringNameWithLatin1Chars("is_enabled")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialContainerSelfRenderingExtension.is_enabled (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type OpenXRSpatialContainerStateImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromOpenXRSpatialContainerStateOwner(owner *GodotObject) GDExtensionClass {
+	inst := &OpenXRSpatialContainerStateImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *OpenXRSpatialContainerStateImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewOpenXRSpatialContainerStateWithGodotOwnerObject(owner *GodotObject) RefOpenXRSpatialContainerState {
+	inst := &OpenXRSpatialContainerStateImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefOpenXRSpatialContainerStateGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *OpenXRSpatialContainerStateImpl) GetClassName() string {
+	return "OpenXRSpatialContainerState"
+}
+
+func (cx *OpenXRSpatialContainerStateImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetBoundsMode implements OpenXRSpatialContainerState.get_bounds_mode:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::OpenXRSpatialContainerState.BoundsMode, return_meta =
+ */
+func (cx *OpenXRSpatialContainerStateImpl) GetBoundsMode() OpenXRSpatialContainerStateBoundsMode {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialContainerState")
+	methodName := NewStringNameWithLatin1Chars("get_bounds_mode")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1708123309,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialContainerState.get_bounds_mode (1708123309)")
+	}
+
+	var ret OpenXRSpatialContainerStateBoundsMode
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* IsInteractable implements OpenXRSpatialContainerState.is_interactable:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *OpenXRSpatialContainerStateImpl) IsInteractable() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialContainerState")
+	methodName := NewStringNameWithLatin1Chars("is_interactable")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialContainerState.is_interactable (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* IsVisible implements OpenXRSpatialContainerState.is_visible:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *OpenXRSpatialContainerStateImpl) IsVisible() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialContainerState")
+	methodName := NewStringNameWithLatin1Chars("is_visible")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialContainerState.is_visible (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 type OpenXRSpatialContextPersistenceConfigImpl struct {
 	OpenXRStructureBaseImpl
 }
@@ -383453,6 +389106,7 @@ func (cx *OpenXRSpatialEntityExtensionImpl) CreateSpatialContext(
 	capability_configurations RefOpenXRSpatialCapabilityConfigurationBaseHeader,
 	next RefOpenXRStructureBase,
 	user_callback Callable,
+	failed_callback Callable,
 ) RefOpenXRFutureResult {
 	// Call-scoped pinner. The engine reads the pointer values handed to it below
 	// synchronously and keeps no reference to the Go cells behind them, so every
@@ -383469,10 +389123,10 @@ func (cx *OpenXRSpatialEntityExtensionImpl) CreateSpatialContext(
 	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
 		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
 		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		1874506473,
+		1586751596,
 	)
 	if fn == nil {
-		panic("could not find method function OpenXRSpatialEntityExtension.create_spatial_context (1874506473)")
+		panic("could not find method function OpenXRSpatialEntityExtension.create_spatial_context (1586751596)")
 	}
 
 	var ret OpenXRFutureResultImpl
@@ -383481,7 +389135,7 @@ func (cx *OpenXRSpatialEntityExtensionImpl) CreateSpatialContext(
 	pinner.Pin(retPtr)
 	cOwner := cx.AsGDExtensionObjectPtr()
 	pinner.Pin(cOwner)
-	callArgCount := 3
+	callArgCount := 4
 	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
@@ -383497,6 +389151,8 @@ func (cx *OpenXRSpatialEntityExtensionImpl) CreateSpatialContext(
 	pinner.Pin(argPtrSlice[1])
 	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&user_callback))
 	pinner.Pin(argPtrSlice[2])
+	argPtrSlice[3] = (GDExtensionConstTypePtr)(unsafe.Pointer(&failed_callback))
+	pinner.Pin(argPtrSlice[3])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return NewRefOpenXRFutureResultGDExtensionReturnOwner(resolveGoStructObjectReturn[OpenXRFutureResult](&ret))
 }
@@ -385310,6 +390966,131 @@ func (cx *OpenXRSpatialMarkerTrackingCapabilityImpl) DoEntityUpdate(
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
+/* GetBuiltInTrackingState implements OpenXRSpatialMarkerTrackingCapability.get_built_in_tracking_state:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::OpenXRSpatialEntityExtension.TrackingState, return_meta =
+ */
+func (cx *OpenXRSpatialMarkerTrackingCapabilityImpl) GetBuiltInTrackingState() OpenXRSpatialEntityExtensionTrackingState {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialMarkerTrackingCapability")
+	methodName := NewStringNameWithLatin1Chars("get_built_in_tracking_state")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		434811308,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialMarkerTrackingCapability.get_built_in_tracking_state (434811308)")
+	}
+
+	var ret OpenXRSpatialEntityExtensionTrackingState
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* StartBuiltInTracking implements OpenXRSpatialMarkerTrackingCapability.start_built_in_tracking:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *OpenXRSpatialMarkerTrackingCapabilityImpl) StartBuiltInTracking(
+	marker_types OpenXRSpatialMarkerTrackingCapabilityMarkerTypeFlags,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialMarkerTrackingCapability")
+	methodName := NewStringNameWithLatin1Chars("start_built_in_tracking")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4090240782,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialMarkerTrackingCapability.start_built_in_tracking (4090240782)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&marker_types))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* StopBuiltInTracking implements OpenXRSpatialMarkerTrackingCapability.stop_built_in_tracking:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *OpenXRSpatialMarkerTrackingCapabilityImpl) StopBuiltInTracking(
+	clear_trackers bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialMarkerTrackingCapability")
+	methodName := NewStringNameWithLatin1Chars("stop_built_in_tracking")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3216645846,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialMarkerTrackingCapability.stop_built_in_tracking (3216645846)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&clear_trackers))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 type OpenXRSpatialPlaneTrackingCapabilityImpl struct {
 	OpenXRExtensionWrapperImpl
 }
@@ -385448,6 +391229,127 @@ func (cx *OpenXRSpatialPlaneTrackingCapabilityImpl) StartEntityDiscovery(
 	pinner.Pin(argPtrSlice[4])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return NewRefOpenXRFutureResultGDExtensionReturnOwner(resolveGoStructObjectReturn[OpenXRFutureResult](&ret))
+}
+
+/* GetBuiltInTrackingState implements OpenXRSpatialPlaneTrackingCapability.get_built_in_tracking_state:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::OpenXRSpatialEntityExtension.TrackingState, return_meta =
+ */
+func (cx *OpenXRSpatialPlaneTrackingCapabilityImpl) GetBuiltInTrackingState() OpenXRSpatialEntityExtensionTrackingState {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialPlaneTrackingCapability")
+	methodName := NewStringNameWithLatin1Chars("get_built_in_tracking_state")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		434811308,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialPlaneTrackingCapability.get_built_in_tracking_state (434811308)")
+	}
+
+	var ret OpenXRSpatialEntityExtensionTrackingState
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* StartBuiltInTracking implements OpenXRSpatialPlaneTrackingCapability.start_built_in_tracking:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *OpenXRSpatialPlaneTrackingCapabilityImpl) StartBuiltInTracking() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialPlaneTrackingCapability")
+	methodName := NewStringNameWithLatin1Chars("start_built_in_tracking")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2240911060,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialPlaneTrackingCapability.start_built_in_tracking (2240911060)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* StopBuiltInTracking implements OpenXRSpatialPlaneTrackingCapability.stop_built_in_tracking:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *OpenXRSpatialPlaneTrackingCapabilityImpl) StopBuiltInTracking(
+	clear_trackers bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRSpatialPlaneTrackingCapability")
+	methodName := NewStringNameWithLatin1Chars("stop_built_in_tracking")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3216645846,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRSpatialPlaneTrackingCapability.stop_built_in_tracking (3216645846)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&clear_trackers))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
 type OpenXRSpatialQueryResultDataImpl struct {
@@ -385646,6 +391548,50 @@ func (cx *OpenXRStructureBaseImpl) GetClassName() string {
 
 func (cx *OpenXRStructureBaseImpl) GetParentClassName() string {
 	return "RefCounted"
+}
+
+/* GetHeader implements OpenXRStructureBase.get_header:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = uint64
+ */
+func (cx *OpenXRStructureBaseImpl) GetHeader(
+	next uint64,
+) uint64 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("OpenXRStructureBase")
+	methodName := NewStringNameWithLatin1Chars("get_header")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3744713108,
+	)
+	if fn == nil {
+		panic("could not find method function OpenXRStructureBase.get_header (3744713108)")
+	}
+
+	var ret uint64
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&next))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
 }
 
 /* GetStructureType implements OpenXRStructureBase.get_structure_type:
@@ -399530,6 +405476,46 @@ func (cx *PhysicalBone3DImpl) GetJointType() PhysicalBone3DJointType {
 	return ret
 }
 
+/* GetJointRid implements PhysicalBone3D.get_joint_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *PhysicalBone3DImpl) GetJointRid() RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicalBone3D")
+	methodName := NewStringNameWithLatin1Chars("get_joint_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2944877500,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicalBone3D.get_joint_rid (2944877500)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* SetJointOffset implements PhysicalBone3D.set_joint_offset:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -402751,6 +408737,724 @@ func (cx *PhysicsBody3DImpl) RemoveCollisionExceptionWith(
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+type PhysicsCastMotionResult2DImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromPhysicsCastMotionResult2DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &PhysicsCastMotionResult2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *PhysicsCastMotionResult2DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewPhysicsCastMotionResult2DWithGodotOwnerObject(owner *GodotObject) RefPhysicsCastMotionResult2D {
+	inst := &PhysicsCastMotionResult2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefPhysicsCastMotionResult2DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *PhysicsCastMotionResult2DImpl) GetClassName() string {
+	return "PhysicsCastMotionResult2D"
+}
+
+func (cx *PhysicsCastMotionResult2DImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetSafeFraction implements PhysicsCastMotionResult2D.get_safe_fraction:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *PhysicsCastMotionResult2DImpl) GetSafeFraction() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCastMotionResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_safe_fraction")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCastMotionResult2D.get_safe_fraction (1740695150)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetUnsafeFraction implements PhysicsCastMotionResult2D.get_unsafe_fraction:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *PhysicsCastMotionResult2DImpl) GetUnsafeFraction() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCastMotionResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_unsafe_fraction")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCastMotionResult2D.get_unsafe_fraction (1740695150)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type PhysicsCastMotionResult3DImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromPhysicsCastMotionResult3DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &PhysicsCastMotionResult3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *PhysicsCastMotionResult3DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewPhysicsCastMotionResult3DWithGodotOwnerObject(owner *GodotObject) RefPhysicsCastMotionResult3D {
+	inst := &PhysicsCastMotionResult3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefPhysicsCastMotionResult3DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *PhysicsCastMotionResult3DImpl) GetClassName() string {
+	return "PhysicsCastMotionResult3D"
+}
+
+func (cx *PhysicsCastMotionResult3DImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetSafeFraction implements PhysicsCastMotionResult3D.get_safe_fraction:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *PhysicsCastMotionResult3DImpl) GetSafeFraction() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCastMotionResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_safe_fraction")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCastMotionResult3D.get_safe_fraction (1740695150)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetUnsafeFraction implements PhysicsCastMotionResult3D.get_unsafe_fraction:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *PhysicsCastMotionResult3DImpl) GetUnsafeFraction() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCastMotionResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_unsafe_fraction")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCastMotionResult3D.get_unsafe_fraction (1740695150)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type PhysicsCollideShapeResult2DImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromPhysicsCollideShapeResult2DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &PhysicsCollideShapeResult2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *PhysicsCollideShapeResult2DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewPhysicsCollideShapeResult2DWithGodotOwnerObject(owner *GodotObject) RefPhysicsCollideShapeResult2D {
+	inst := &PhysicsCollideShapeResult2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefPhysicsCollideShapeResult2DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *PhysicsCollideShapeResult2DImpl) GetClassName() string {
+	return "PhysicsCollideShapeResult2D"
+}
+
+func (cx *PhysicsCollideShapeResult2DImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetMaxCollisions implements PhysicsCollideShapeResult2D.get_max_collisions:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsCollideShapeResult2DImpl) GetMaxCollisions() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCollideShapeResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_max_collisions")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCollideShapeResult2D.get_max_collisions (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaxCollisions implements PhysicsCollideShapeResult2D.set_max_collisions:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *PhysicsCollideShapeResult2DImpl) SetMaxCollisions(
+	max_collisions int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCollideShapeResult2D")
+	methodName := NewStringNameWithLatin1Chars("set_max_collisions")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCollideShapeResult2D.set_max_collisions (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_collisions))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetCollisionCount implements PhysicsCollideShapeResult2D.get_collision_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsCollideShapeResult2DImpl) GetCollisionCount() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCollideShapeResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collision_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCollideShapeResult2D.get_collision_count (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetPointOnQueriedShape implements PhysicsCollideShapeResult2D.get_point_on_queried_shape:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector2, return_meta =
+ */
+func (cx *PhysicsCollideShapeResult2DImpl) GetPointOnQueriedShape(
+	collision_index int32,
+) Vector2 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCollideShapeResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_point_on_queried_shape")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2299179447,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCollideShapeResult2D.get_point_on_queried_shape (2299179447)")
+	}
+
+	var ret Vector2
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&collision_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetPointOnCollidingShape implements PhysicsCollideShapeResult2D.get_point_on_colliding_shape:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector2, return_meta =
+ */
+func (cx *PhysicsCollideShapeResult2DImpl) GetPointOnCollidingShape(
+	collision_index int32,
+) Vector2 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCollideShapeResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_point_on_colliding_shape")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2299179447,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCollideShapeResult2D.get_point_on_colliding_shape (2299179447)")
+	}
+
+	var ret Vector2
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&collision_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type PhysicsCollideShapeResult3DImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromPhysicsCollideShapeResult3DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &PhysicsCollideShapeResult3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *PhysicsCollideShapeResult3DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewPhysicsCollideShapeResult3DWithGodotOwnerObject(owner *GodotObject) RefPhysicsCollideShapeResult3D {
+	inst := &PhysicsCollideShapeResult3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefPhysicsCollideShapeResult3DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *PhysicsCollideShapeResult3DImpl) GetClassName() string {
+	return "PhysicsCollideShapeResult3D"
+}
+
+func (cx *PhysicsCollideShapeResult3DImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetMaxCollisions implements PhysicsCollideShapeResult3D.get_max_collisions:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsCollideShapeResult3DImpl) GetMaxCollisions() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCollideShapeResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_max_collisions")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCollideShapeResult3D.get_max_collisions (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaxCollisions implements PhysicsCollideShapeResult3D.set_max_collisions:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *PhysicsCollideShapeResult3DImpl) SetMaxCollisions(
+	max_collisions int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCollideShapeResult3D")
+	methodName := NewStringNameWithLatin1Chars("set_max_collisions")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCollideShapeResult3D.set_max_collisions (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_collisions))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetCollisionCount implements PhysicsCollideShapeResult3D.get_collision_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsCollideShapeResult3DImpl) GetCollisionCount() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCollideShapeResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collision_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCollideShapeResult3D.get_collision_count (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetPointOnQueriedShape implements PhysicsCollideShapeResult3D.get_point_on_queried_shape:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector3, return_meta =
+ */
+func (cx *PhysicsCollideShapeResult3DImpl) GetPointOnQueriedShape(
+	collision_index int32,
+) Vector3 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCollideShapeResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_point_on_queried_shape")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		711720468,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCollideShapeResult3D.get_point_on_queried_shape (711720468)")
+	}
+
+	var ret Vector3
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&collision_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetPointOnCollidingShape implements PhysicsCollideShapeResult3D.get_point_on_colliding_shape:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector3, return_meta =
+ */
+func (cx *PhysicsCollideShapeResult3DImpl) GetPointOnCollidingShape(
+	collision_index int32,
+) Vector3 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsCollideShapeResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_point_on_colliding_shape")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		711720468,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsCollideShapeResult3D.get_point_on_colliding_shape (711720468)")
+	}
+
+	var ret Vector3
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&collision_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
 }
 
 type PhysicsDirectBodyState2DImpl struct {
@@ -406990,6 +413694,53 @@ func (cx *PhysicsDirectSpaceState2DImpl) GetParentClassName() string {
 	return "Object"
 }
 
+/* IntersectRay implements PhysicsDirectSpaceState2D.intersect_ray:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Dictionary, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState2DImpl) IntersectRay(
+	parameters RefPhysicsRayQueryParameters2D,
+) Dictionary {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState2D")
+	methodName := NewStringNameWithLatin1Chars("intersect_ray")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1590275562,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState2D.intersect_ray (1590275562)")
+	}
+
+	var ret Dictionary
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* IntersectPoint implements PhysicsDirectSpaceState2D.intersect_point:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = typedarray::Dictionary, return_meta =
@@ -407036,53 +413787,6 @@ func (cx *PhysicsDirectSpaceState2DImpl) IntersectPoint(
 	pinner.Pin(argPtrSlice[0])
 	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_results))
 	pinner.Pin(argPtrSlice[1])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-	return ret
-}
-
-/* IntersectRay implements PhysicsDirectSpaceState2D.intersect_ray:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = Dictionary, return_meta =
- */
-func (cx *PhysicsDirectSpaceState2DImpl) IntersectRay(
-	parameters RefPhysicsRayQueryParameters2D,
-) Dictionary {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("PhysicsDirectSpaceState2D")
-	methodName := NewStringNameWithLatin1Chars("intersect_ray")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		1590275562,
-	)
-	if fn == nil {
-		panic("could not find method function PhysicsDirectSpaceState2D.intersect_ray (1590275562)")
-	}
-
-	var ret Dictionary
-	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
-
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 1
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-
-	var argObj_0 GDExtensionObjectPtr
-	argObj_0 = RefArgPtr(parameters)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
-	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
 }
@@ -407281,6 +413985,324 @@ func (cx *PhysicsDirectSpaceState2DImpl) GetRestInfo(
 	return ret
 }
 
+/* IntersectRayInto implements PhysicsDirectSpaceState2D.intersect_ray_into:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState2DImpl) IntersectRayInto(
+	parameters RefPhysicsRayQueryParameters2D,
+	result RefPhysicsIntersectRayResult2D,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState2D")
+	methodName := NewStringNameWithLatin1Chars("intersect_ray_into")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2480877099,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState2D.intersect_ray_into (2480877099)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(result)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* IntersectPointInto implements PhysicsDirectSpaceState2D.intersect_point_into:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState2DImpl) IntersectPointInto(
+	parameters RefPhysicsPointQueryParameters2D,
+	result RefPhysicsIntersectPointResult2D,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState2D")
+	methodName := NewStringNameWithLatin1Chars("intersect_point_into")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2338147429,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState2D.intersect_point_into (2338147429)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(result)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* IntersectShapeInto implements PhysicsDirectSpaceState2D.intersect_shape_into:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState2DImpl) IntersectShapeInto(
+	parameters RefPhysicsShapeQueryParameters2D,
+	result RefPhysicsIntersectShapeResult2D,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState2D")
+	methodName := NewStringNameWithLatin1Chars("intersect_shape_into")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1052395953,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState2D.intersect_shape_into (1052395953)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(result)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* CastMotionInto implements PhysicsDirectSpaceState2D.cast_motion_into:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState2DImpl) CastMotionInto(
+	parameters RefPhysicsShapeQueryParameters2D,
+	result RefPhysicsCastMotionResult2D,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState2D")
+	methodName := NewStringNameWithLatin1Chars("cast_motion_into")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1136743640,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState2D.cast_motion_into (1136743640)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(result)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* CollideShapeInto implements PhysicsDirectSpaceState2D.collide_shape_into:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState2DImpl) CollideShapeInto(
+	parameters RefPhysicsShapeQueryParameters2D,
+	result RefPhysicsCollideShapeResult2D,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState2D")
+	methodName := NewStringNameWithLatin1Chars("collide_shape_into")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2406737026,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState2D.collide_shape_into (2406737026)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(result)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetRestInfoInto implements PhysicsDirectSpaceState2D.get_rest_info_into:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState2DImpl) GetRestInfoInto(
+	parameters RefPhysicsShapeQueryParameters2D,
+	result RefPhysicsGetRestInfoResult2D,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState2D")
+	methodName := NewStringNameWithLatin1Chars("get_rest_info_into")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		328042613,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState2D.get_rest_info_into (328042613)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(result)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 type PhysicsDirectSpaceState2DExtensionImpl struct {
 	PhysicsDirectSpaceState2DImpl
 }
@@ -407395,6 +414417,53 @@ func (cx *PhysicsDirectSpaceState3DImpl) GetParentClassName() string {
 	return "Object"
 }
 
+/* IntersectRay implements PhysicsDirectSpaceState3D.intersect_ray:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Dictionary, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState3DImpl) IntersectRay(
+	parameters RefPhysicsRayQueryParameters3D,
+) Dictionary {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState3D")
+	methodName := NewStringNameWithLatin1Chars("intersect_ray")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3957970750,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState3D.intersect_ray (3957970750)")
+	}
+
+	var ret Dictionary
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* IntersectPoint implements PhysicsDirectSpaceState3D.intersect_point:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = typedarray::Dictionary, return_meta =
@@ -407441,53 +414510,6 @@ func (cx *PhysicsDirectSpaceState3DImpl) IntersectPoint(
 	pinner.Pin(argPtrSlice[0])
 	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_results))
 	pinner.Pin(argPtrSlice[1])
-	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
-	return ret
-}
-
-/* IntersectRay implements PhysicsDirectSpaceState3D.intersect_ray:
- * is_vararg = false, is_static = false, is_virtual = false,
- * return_type = Dictionary, return_meta =
- */
-func (cx *PhysicsDirectSpaceState3DImpl) IntersectRay(
-	parameters RefPhysicsRayQueryParameters3D,
-) Dictionary {
-	// Call-scoped pinner. The engine reads the pointer values handed to it below
-	// synchronously and keeps no reference to the Go cells behind them, so every
-	// pin made in this body is released when the call returns. Anything the
-	// engine retains past the call is pinned at registration time on the package
-	// pinner, never here. Registered first, so LIFO runs it last, after the
-	// variant Destroy()s.
-	var pinner runtime.Pinner
-	defer pinner.Unpin()
-
-	className := getCachedClassName("PhysicsDirectSpaceState3D")
-	methodName := NewStringNameWithLatin1Chars("intersect_ray")
-	defer methodName.Destroy()
-	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
-		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		3957970750,
-	)
-	if fn == nil {
-		panic("could not find method function PhysicsDirectSpaceState3D.intersect_ray (3957970750)")
-	}
-
-	var ret Dictionary
-	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
-
-	pinner.Pin(retPtr)
-	cOwner := cx.AsGDExtensionObjectPtr()
-	pinner.Pin(cOwner)
-	callArgCount := 1
-	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
-	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
-	pinner.Pin(cArgs)
-
-	var argObj_0 GDExtensionObjectPtr
-	argObj_0 = RefArgPtr(parameters)
-	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
-	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
 }
@@ -407686,6 +414708,324 @@ func (cx *PhysicsDirectSpaceState3DImpl) GetRestInfo(
 	return ret
 }
 
+/* IntersectRayInto implements PhysicsDirectSpaceState3D.intersect_ray_into:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState3DImpl) IntersectRayInto(
+	parameters RefPhysicsRayQueryParameters3D,
+	result RefPhysicsIntersectRayResult3D,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState3D")
+	methodName := NewStringNameWithLatin1Chars("intersect_ray_into")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1101524092,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState3D.intersect_ray_into (1101524092)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(result)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* IntersectPointInto implements PhysicsDirectSpaceState3D.intersect_point_into:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState3DImpl) IntersectPointInto(
+	parameters RefPhysicsPointQueryParameters3D,
+	result RefPhysicsIntersectPointResult3D,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState3D")
+	methodName := NewStringNameWithLatin1Chars("intersect_point_into")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4224456912,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState3D.intersect_point_into (4224456912)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(result)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* IntersectShapeInto implements PhysicsDirectSpaceState3D.intersect_shape_into:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState3DImpl) IntersectShapeInto(
+	parameters RefPhysicsShapeQueryParameters3D,
+	result RefPhysicsIntersectShapeResult3D,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState3D")
+	methodName := NewStringNameWithLatin1Chars("intersect_shape_into")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2386936143,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState3D.intersect_shape_into (2386936143)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(result)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* CastMotionInto implements PhysicsDirectSpaceState3D.cast_motion_into:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState3DImpl) CastMotionInto(
+	parameters RefPhysicsShapeQueryParameters3D,
+	result RefPhysicsCastMotionResult3D,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState3D")
+	methodName := NewStringNameWithLatin1Chars("cast_motion_into")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1750186052,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState3D.cast_motion_into (1750186052)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(result)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* CollideShapeInto implements PhysicsDirectSpaceState3D.collide_shape_into:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState3DImpl) CollideShapeInto(
+	parameters RefPhysicsShapeQueryParameters3D,
+	result RefPhysicsCollideShapeResult3D,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState3D")
+	methodName := NewStringNameWithLatin1Chars("collide_shape_into")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		117908487,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState3D.collide_shape_into (117908487)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(result)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetRestInfoInto implements PhysicsDirectSpaceState3D.get_rest_info_into:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PhysicsDirectSpaceState3DImpl) GetRestInfoInto(
+	parameters RefPhysicsShapeQueryParameters3D,
+	result RefPhysicsGetRestInfoResult3D,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsDirectSpaceState3D")
+	methodName := NewStringNameWithLatin1Chars("get_rest_info_into")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		383425697,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsDirectSpaceState3D.get_rest_info_into (383425697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(parameters)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(result)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 type PhysicsDirectSpaceState3DExtensionImpl struct {
 	PhysicsDirectSpaceState3DImpl
 }
@@ -407760,6 +415100,2474 @@ func (cx *PhysicsDirectSpaceState3DExtensionImpl) IsBodyExcludedFromQuery(
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&body))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type PhysicsGetRestInfoResult2DImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromPhysicsGetRestInfoResult2DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &PhysicsGetRestInfoResult2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *PhysicsGetRestInfoResult2DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewPhysicsGetRestInfoResult2DWithGodotOwnerObject(owner *GodotObject) RefPhysicsGetRestInfoResult2D {
+	inst := &PhysicsGetRestInfoResult2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefPhysicsGetRestInfoResult2DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *PhysicsGetRestInfoResult2DImpl) GetClassName() string {
+	return "PhysicsGetRestInfoResult2D"
+}
+
+func (cx *PhysicsGetRestInfoResult2DImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetPoint implements PhysicsGetRestInfoResult2D.get_point:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector2, return_meta =
+ */
+func (cx *PhysicsGetRestInfoResult2DImpl) GetPoint() Vector2 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsGetRestInfoResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_point")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3341600327,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsGetRestInfoResult2D.get_point (3341600327)")
+	}
+
+	var ret Vector2
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetNormal implements PhysicsGetRestInfoResult2D.get_normal:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector2, return_meta =
+ */
+func (cx *PhysicsGetRestInfoResult2DImpl) GetNormal() Vector2 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsGetRestInfoResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_normal")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3341600327,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsGetRestInfoResult2D.get_normal (3341600327)")
+	}
+
+	var ret Vector2
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderRid implements PhysicsGetRestInfoResult2D.get_collider_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *PhysicsGetRestInfoResult2DImpl) GetColliderRid() RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsGetRestInfoResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2944877500,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsGetRestInfoResult2D.get_collider_rid (2944877500)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderId implements PhysicsGetRestInfoResult2D.get_collider_id:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = uint64
+ */
+func (cx *PhysicsGetRestInfoResult2DImpl) GetColliderId() uint64 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsGetRestInfoResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_id")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsGetRestInfoResult2D.get_collider_id (3905245786)")
+	}
+
+	var ret uint64
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderShape implements PhysicsGetRestInfoResult2D.get_collider_shape:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsGetRestInfoResult2DImpl) GetColliderShape() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsGetRestInfoResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_shape")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsGetRestInfoResult2D.get_collider_shape (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderVelocity implements PhysicsGetRestInfoResult2D.get_collider_velocity:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector2, return_meta =
+ */
+func (cx *PhysicsGetRestInfoResult2DImpl) GetColliderVelocity() Vector2 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsGetRestInfoResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_velocity")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3341600327,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsGetRestInfoResult2D.get_collider_velocity (3341600327)")
+	}
+
+	var ret Vector2
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type PhysicsGetRestInfoResult3DImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromPhysicsGetRestInfoResult3DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &PhysicsGetRestInfoResult3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *PhysicsGetRestInfoResult3DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewPhysicsGetRestInfoResult3DWithGodotOwnerObject(owner *GodotObject) RefPhysicsGetRestInfoResult3D {
+	inst := &PhysicsGetRestInfoResult3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefPhysicsGetRestInfoResult3DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *PhysicsGetRestInfoResult3DImpl) GetClassName() string {
+	return "PhysicsGetRestInfoResult3D"
+}
+
+func (cx *PhysicsGetRestInfoResult3DImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetPoint implements PhysicsGetRestInfoResult3D.get_point:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector3, return_meta =
+ */
+func (cx *PhysicsGetRestInfoResult3DImpl) GetPoint() Vector3 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsGetRestInfoResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_point")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3360562783,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsGetRestInfoResult3D.get_point (3360562783)")
+	}
+
+	var ret Vector3
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetNormal implements PhysicsGetRestInfoResult3D.get_normal:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector3, return_meta =
+ */
+func (cx *PhysicsGetRestInfoResult3DImpl) GetNormal() Vector3 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsGetRestInfoResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_normal")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3360562783,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsGetRestInfoResult3D.get_normal (3360562783)")
+	}
+
+	var ret Vector3
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderRid implements PhysicsGetRestInfoResult3D.get_collider_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *PhysicsGetRestInfoResult3DImpl) GetColliderRid() RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsGetRestInfoResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2944877500,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsGetRestInfoResult3D.get_collider_rid (2944877500)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderId implements PhysicsGetRestInfoResult3D.get_collider_id:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = uint64
+ */
+func (cx *PhysicsGetRestInfoResult3DImpl) GetColliderId() uint64 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsGetRestInfoResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_id")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsGetRestInfoResult3D.get_collider_id (3905245786)")
+	}
+
+	var ret uint64
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderShape implements PhysicsGetRestInfoResult3D.get_collider_shape:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsGetRestInfoResult3DImpl) GetColliderShape() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsGetRestInfoResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_shape")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsGetRestInfoResult3D.get_collider_shape (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderVelocity implements PhysicsGetRestInfoResult3D.get_collider_velocity:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector3, return_meta =
+ */
+func (cx *PhysicsGetRestInfoResult3DImpl) GetColliderVelocity() Vector3 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsGetRestInfoResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_velocity")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3360562783,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsGetRestInfoResult3D.get_collider_velocity (3360562783)")
+	}
+
+	var ret Vector3
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type PhysicsIntersectPointResult2DImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromPhysicsIntersectPointResult2DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &PhysicsIntersectPointResult2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *PhysicsIntersectPointResult2DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewPhysicsIntersectPointResult2DWithGodotOwnerObject(owner *GodotObject) RefPhysicsIntersectPointResult2D {
+	inst := &PhysicsIntersectPointResult2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefPhysicsIntersectPointResult2DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *PhysicsIntersectPointResult2DImpl) GetClassName() string {
+	return "PhysicsIntersectPointResult2D"
+}
+
+func (cx *PhysicsIntersectPointResult2DImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetMaxIntersections implements PhysicsIntersectPointResult2D.get_max_intersections:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectPointResult2DImpl) GetMaxIntersections() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_max_intersections")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult2D.get_max_intersections (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaxIntersections implements PhysicsIntersectPointResult2D.set_max_intersections:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *PhysicsIntersectPointResult2DImpl) SetMaxIntersections(
+	max_intersections int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult2D")
+	methodName := NewStringNameWithLatin1Chars("set_max_intersections")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult2D.set_max_intersections (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_intersections))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetIntersectionCount implements PhysicsIntersectPointResult2D.get_intersection_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectPointResult2DImpl) GetIntersectionCount() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_intersection_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult2D.get_intersection_count (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderId implements PhysicsIntersectPointResult2D.get_collider_id:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = uint64
+ */
+func (cx *PhysicsIntersectPointResult2DImpl) GetColliderId(
+	intersection_index int32,
+) uint64 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_id")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		923996154,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult2D.get_collider_id (923996154)")
+	}
+
+	var ret uint64
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderRid implements PhysicsIntersectPointResult2D.get_collider_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *PhysicsIntersectPointResult2DImpl) GetColliderRid(
+	intersection_index int32,
+) RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		495598643,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult2D.get_collider_rid (495598643)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetCollider implements PhysicsIntersectPointResult2D.get_collider:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Object, return_meta =
+ */
+func (cx *PhysicsIntersectPointResult2DImpl) GetCollider(
+	intersection_index int32,
+) Object {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3332903315,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult2D.get_collider (3332903315)")
+	}
+
+	var ret ObjectImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[Object](&ret)
+}
+
+/* GetColliderShape implements PhysicsIntersectPointResult2D.get_collider_shape:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectPointResult2DImpl) GetColliderShape(
+	intersection_index int32,
+) int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_shape")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		923996154,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult2D.get_collider_shape (923996154)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type PhysicsIntersectPointResult3DImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromPhysicsIntersectPointResult3DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &PhysicsIntersectPointResult3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *PhysicsIntersectPointResult3DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewPhysicsIntersectPointResult3DWithGodotOwnerObject(owner *GodotObject) RefPhysicsIntersectPointResult3D {
+	inst := &PhysicsIntersectPointResult3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefPhysicsIntersectPointResult3DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *PhysicsIntersectPointResult3DImpl) GetClassName() string {
+	return "PhysicsIntersectPointResult3D"
+}
+
+func (cx *PhysicsIntersectPointResult3DImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetMaxIntersections implements PhysicsIntersectPointResult3D.get_max_intersections:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectPointResult3DImpl) GetMaxIntersections() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_max_intersections")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult3D.get_max_intersections (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaxIntersections implements PhysicsIntersectPointResult3D.set_max_intersections:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *PhysicsIntersectPointResult3DImpl) SetMaxIntersections(
+	max_intersections int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult3D")
+	methodName := NewStringNameWithLatin1Chars("set_max_intersections")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult3D.set_max_intersections (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_intersections))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetIntersectionCount implements PhysicsIntersectPointResult3D.get_intersection_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectPointResult3DImpl) GetIntersectionCount() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_intersection_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult3D.get_intersection_count (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderId implements PhysicsIntersectPointResult3D.get_collider_id:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = uint64
+ */
+func (cx *PhysicsIntersectPointResult3DImpl) GetColliderId(
+	intersection_index int32,
+) uint64 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_id")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		923996154,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult3D.get_collider_id (923996154)")
+	}
+
+	var ret uint64
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderRid implements PhysicsIntersectPointResult3D.get_collider_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *PhysicsIntersectPointResult3DImpl) GetColliderRid(
+	intersection_index int32,
+) RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		495598643,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult3D.get_collider_rid (495598643)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetCollider implements PhysicsIntersectPointResult3D.get_collider:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Object, return_meta =
+ */
+func (cx *PhysicsIntersectPointResult3DImpl) GetCollider(
+	intersection_index int32,
+) Object {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3332903315,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult3D.get_collider (3332903315)")
+	}
+
+	var ret ObjectImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[Object](&ret)
+}
+
+/* GetColliderShape implements PhysicsIntersectPointResult3D.get_collider_shape:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectPointResult3DImpl) GetColliderShape(
+	intersection_index int32,
+) int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectPointResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_shape")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		923996154,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectPointResult3D.get_collider_shape (923996154)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type PhysicsIntersectRayResult2DImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromPhysicsIntersectRayResult2DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &PhysicsIntersectRayResult2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *PhysicsIntersectRayResult2DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewPhysicsIntersectRayResult2DWithGodotOwnerObject(owner *GodotObject) RefPhysicsIntersectRayResult2D {
+	inst := &PhysicsIntersectRayResult2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefPhysicsIntersectRayResult2DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *PhysicsIntersectRayResult2DImpl) GetClassName() string {
+	return "PhysicsIntersectRayResult2D"
+}
+
+func (cx *PhysicsIntersectRayResult2DImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetPosition implements PhysicsIntersectRayResult2D.get_position:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector2, return_meta =
+ */
+func (cx *PhysicsIntersectRayResult2DImpl) GetPosition() Vector2 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_position")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3341600327,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult2D.get_position (3341600327)")
+	}
+
+	var ret Vector2
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetNormal implements PhysicsIntersectRayResult2D.get_normal:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector2, return_meta =
+ */
+func (cx *PhysicsIntersectRayResult2DImpl) GetNormal() Vector2 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_normal")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3341600327,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult2D.get_normal (3341600327)")
+	}
+
+	var ret Vector2
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderRid implements PhysicsIntersectRayResult2D.get_collider_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *PhysicsIntersectRayResult2DImpl) GetColliderRid() RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2944877500,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult2D.get_collider_rid (2944877500)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderId implements PhysicsIntersectRayResult2D.get_collider_id:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = uint64
+ */
+func (cx *PhysicsIntersectRayResult2DImpl) GetColliderId() uint64 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_id")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult2D.get_collider_id (3905245786)")
+	}
+
+	var ret uint64
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetCollider implements PhysicsIntersectRayResult2D.get_collider:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Object, return_meta =
+ */
+func (cx *PhysicsIntersectRayResult2DImpl) GetCollider() Object {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1981248198,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult2D.get_collider (1981248198)")
+	}
+
+	var ret ObjectImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[Object](&ret)
+}
+
+/* GetColliderShape implements PhysicsIntersectRayResult2D.get_collider_shape:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectRayResult2DImpl) GetColliderShape() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_shape")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult2D.get_collider_shape (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type PhysicsIntersectRayResult3DImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromPhysicsIntersectRayResult3DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &PhysicsIntersectRayResult3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *PhysicsIntersectRayResult3DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewPhysicsIntersectRayResult3DWithGodotOwnerObject(owner *GodotObject) RefPhysicsIntersectRayResult3D {
+	inst := &PhysicsIntersectRayResult3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefPhysicsIntersectRayResult3DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *PhysicsIntersectRayResult3DImpl) GetClassName() string {
+	return "PhysicsIntersectRayResult3D"
+}
+
+func (cx *PhysicsIntersectRayResult3DImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetPosition implements PhysicsIntersectRayResult3D.get_position:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector3, return_meta =
+ */
+func (cx *PhysicsIntersectRayResult3DImpl) GetPosition() Vector3 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_position")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3360562783,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult3D.get_position (3360562783)")
+	}
+
+	var ret Vector3
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetNormal implements PhysicsIntersectRayResult3D.get_normal:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector3, return_meta =
+ */
+func (cx *PhysicsIntersectRayResult3DImpl) GetNormal() Vector3 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_normal")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3360562783,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult3D.get_normal (3360562783)")
+	}
+
+	var ret Vector3
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderRid implements PhysicsIntersectRayResult3D.get_collider_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *PhysicsIntersectRayResult3DImpl) GetColliderRid() RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2944877500,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult3D.get_collider_rid (2944877500)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderId implements PhysicsIntersectRayResult3D.get_collider_id:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = uint64
+ */
+func (cx *PhysicsIntersectRayResult3DImpl) GetColliderId() uint64 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_id")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult3D.get_collider_id (3905245786)")
+	}
+
+	var ret uint64
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetCollider implements PhysicsIntersectRayResult3D.get_collider:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Object, return_meta =
+ */
+func (cx *PhysicsIntersectRayResult3DImpl) GetCollider() Object {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1981248198,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult3D.get_collider (1981248198)")
+	}
+
+	var ret ObjectImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[Object](&ret)
+}
+
+/* GetColliderShape implements PhysicsIntersectRayResult3D.get_collider_shape:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectRayResult3DImpl) GetColliderShape() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_shape")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult3D.get_collider_shape (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderFaceIndex implements PhysicsIntersectRayResult3D.get_collider_face_index:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectRayResult3DImpl) GetColliderFaceIndex() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectRayResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_face_index")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectRayResult3D.get_collider_face_index (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type PhysicsIntersectShapeResult2DImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromPhysicsIntersectShapeResult2DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &PhysicsIntersectShapeResult2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *PhysicsIntersectShapeResult2DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewPhysicsIntersectShapeResult2DWithGodotOwnerObject(owner *GodotObject) RefPhysicsIntersectShapeResult2D {
+	inst := &PhysicsIntersectShapeResult2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefPhysicsIntersectShapeResult2DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *PhysicsIntersectShapeResult2DImpl) GetClassName() string {
+	return "PhysicsIntersectShapeResult2D"
+}
+
+func (cx *PhysicsIntersectShapeResult2DImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetMaxIntersections implements PhysicsIntersectShapeResult2D.get_max_intersections:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectShapeResult2DImpl) GetMaxIntersections() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_max_intersections")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult2D.get_max_intersections (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaxIntersections implements PhysicsIntersectShapeResult2D.set_max_intersections:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *PhysicsIntersectShapeResult2DImpl) SetMaxIntersections(
+	max_intersections int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult2D")
+	methodName := NewStringNameWithLatin1Chars("set_max_intersections")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult2D.set_max_intersections (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_intersections))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetIntersectionCount implements PhysicsIntersectShapeResult2D.get_intersection_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectShapeResult2DImpl) GetIntersectionCount() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_intersection_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult2D.get_intersection_count (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderId implements PhysicsIntersectShapeResult2D.get_collider_id:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = uint64
+ */
+func (cx *PhysicsIntersectShapeResult2DImpl) GetColliderId(
+	intersection_index int32,
+) uint64 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_id")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		923996154,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult2D.get_collider_id (923996154)")
+	}
+
+	var ret uint64
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderRid implements PhysicsIntersectShapeResult2D.get_collider_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *PhysicsIntersectShapeResult2DImpl) GetColliderRid(
+	intersection_index int32,
+) RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		495598643,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult2D.get_collider_rid (495598643)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetCollider implements PhysicsIntersectShapeResult2D.get_collider:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Object, return_meta =
+ */
+func (cx *PhysicsIntersectShapeResult2DImpl) GetCollider(
+	intersection_index int32,
+) Object {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3332903315,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult2D.get_collider (3332903315)")
+	}
+
+	var ret ObjectImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[Object](&ret)
+}
+
+/* GetColliderShape implements PhysicsIntersectShapeResult2D.get_collider_shape:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectShapeResult2DImpl) GetColliderShape(
+	intersection_index int32,
+) int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult2D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_shape")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		923996154,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult2D.get_collider_shape (923996154)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type PhysicsIntersectShapeResult3DImpl struct {
+	RefCountedImpl
+}
+
+func NewGDExtensionClassFromPhysicsIntersectShapeResult3DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &PhysicsIntersectShapeResult3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *PhysicsIntersectShapeResult3DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewPhysicsIntersectShapeResult3DWithGodotOwnerObject(owner *GodotObject) RefPhysicsIntersectShapeResult3D {
+	inst := &PhysicsIntersectShapeResult3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefPhysicsIntersectShapeResult3DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *PhysicsIntersectShapeResult3DImpl) GetClassName() string {
+	return "PhysicsIntersectShapeResult3D"
+}
+
+func (cx *PhysicsIntersectShapeResult3DImpl) GetParentClassName() string {
+	return "RefCounted"
+}
+
+/* GetMaxIntersections implements PhysicsIntersectShapeResult3D.get_max_intersections:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectShapeResult3DImpl) GetMaxIntersections() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_max_intersections")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult3D.get_max_intersections (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaxIntersections implements PhysicsIntersectShapeResult3D.set_max_intersections:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *PhysicsIntersectShapeResult3DImpl) SetMaxIntersections(
+	max_intersections int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult3D")
+	methodName := NewStringNameWithLatin1Chars("set_max_intersections")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult3D.set_max_intersections (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_intersections))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetIntersectionCount implements PhysicsIntersectShapeResult3D.get_intersection_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectShapeResult3DImpl) GetIntersectionCount() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_intersection_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult3D.get_intersection_count (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderId implements PhysicsIntersectShapeResult3D.get_collider_id:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = uint64
+ */
+func (cx *PhysicsIntersectShapeResult3DImpl) GetColliderId(
+	intersection_index int32,
+) uint64 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_id")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		923996154,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult3D.get_collider_id (923996154)")
+	}
+
+	var ret uint64
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetColliderRid implements PhysicsIntersectShapeResult3D.get_collider_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *PhysicsIntersectShapeResult3DImpl) GetColliderRid(
+	intersection_index int32,
+) RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		495598643,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult3D.get_collider_rid (495598643)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetCollider implements PhysicsIntersectShapeResult3D.get_collider:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Object, return_meta =
+ */
+func (cx *PhysicsIntersectShapeResult3DImpl) GetCollider(
+	intersection_index int32,
+) Object {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3332903315,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult3D.get_collider (3332903315)")
+	}
+
+	var ret ObjectImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[Object](&ret)
+}
+
+/* GetColliderShape implements PhysicsIntersectShapeResult3D.get_collider_shape:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *PhysicsIntersectShapeResult3DImpl) GetColliderShape(
+	intersection_index int32,
+) int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsIntersectShapeResult3D")
+	methodName := NewStringNameWithLatin1Chars("get_collider_shape")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		923996154,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsIntersectShapeResult3D.get_collider_shape (923996154)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&intersection_index))
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
@@ -423827,6 +433635,94 @@ func (cx *PhysicsServer3DImpl) Generic6DofJointGetFlag(
 	return ret
 }
 
+/* Generic6DofJointSetAngularTargetRotation implements PhysicsServer3D.generic_6dof_joint_set_angular_target_rotation:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *PhysicsServer3DImpl) Generic6DofJointSetAngularTargetRotation(
+	joint RID,
+	target_rotation Quaternion,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsServer3D")
+	methodName := NewStringNameWithLatin1Chars("generic_6dof_joint_set_angular_target_rotation")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		514574805,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsServer3D.generic_6dof_joint_set_angular_target_rotation (514574805)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&joint))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&target_rotation))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* Generic6DofJointGetAngularTargetRotation implements PhysicsServer3D.generic_6dof_joint_get_angular_target_rotation:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Quaternion, return_meta =
+ */
+func (cx *PhysicsServer3DImpl) Generic6DofJointGetAngularTargetRotation(
+	joint RID,
+) Quaternion {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PhysicsServer3D")
+	methodName := NewStringNameWithLatin1Chars("generic_6dof_joint_get_angular_target_rotation")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3909263396,
+	)
+	if fn == nil {
+		panic("could not find method function PhysicsServer3D.generic_6dof_joint_get_angular_target_rotation (3909263396)")
+	}
+
+	var ret Quaternion
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&joint))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* FreeRid implements PhysicsServer3D.free_rid:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -433745,6 +443641,50 @@ func (cx *PopupMenuImpl) SetItemChecked(
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
+/* SetItemIndeterminate implements PopupMenu.set_item_indeterminate:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *PopupMenuImpl) SetItemIndeterminate(
+	index int32,
+	indeterminate bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PopupMenu")
+	methodName := NewStringNameWithLatin1Chars("set_item_indeterminate")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		300928843,
+	)
+	if fn == nil {
+		panic("could not find method function PopupMenu.set_item_indeterminate (300928843)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&indeterminate))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 /* SetItemId implements PopupMenu.set_item_id:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -434874,6 +444814,50 @@ func (cx *PopupMenuImpl) IsItemChecked(
 	)
 	if fn == nil {
 		panic("could not find method function PopupMenu.is_item_checked (1116898809)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&index))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* IsItemIndeterminate implements PopupMenu.is_item_indeterminate:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *PopupMenuImpl) IsItemIndeterminate(
+	index int32,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("PopupMenu")
+	methodName := NewStringNameWithLatin1Chars("is_item_indeterminate")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1116898809,
+	)
+	if fn == nil {
+		panic("could not find method function PopupMenu.is_item_indeterminate (1116898809)")
 	}
 
 	var ret bool
@@ -463393,6 +473377,7 @@ func (cx *RenderingDeviceImpl) TextureCreateSharedFromSlice(
 	mipmap uint32,
 	mipmaps uint32,
 	slice_type RenderingDeviceTextureSliceType,
+	layers uint32,
 ) RID {
 	// Call-scoped pinner. The engine reads the pointer values handed to it below
 	// synchronously and keeps no reference to the Go cells behind them, so every
@@ -463409,10 +473394,10 @@ func (cx *RenderingDeviceImpl) TextureCreateSharedFromSlice(
 	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
 		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
 		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		1808971279,
+		1274035419,
 	)
 	if fn == nil {
-		panic("could not find method function RenderingDevice.texture_create_shared_from_slice (1808971279)")
+		panic("could not find method function RenderingDevice.texture_create_shared_from_slice (1274035419)")
 	}
 
 	var ret RID
@@ -463421,7 +473406,7 @@ func (cx *RenderingDeviceImpl) TextureCreateSharedFromSlice(
 	pinner.Pin(retPtr)
 	cOwner := cx.AsGDExtensionObjectPtr()
 	pinner.Pin(cOwner)
-	callArgCount := 6
+	callArgCount := 7
 	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
@@ -463440,6 +473425,8 @@ func (cx *RenderingDeviceImpl) TextureCreateSharedFromSlice(
 	pinner.Pin(argPtrSlice[4])
 	argPtrSlice[5] = (GDExtensionConstTypePtr)(unsafe.Pointer(&slice_type))
 	pinner.Pin(argPtrSlice[5])
+	argPtrSlice[6] = (GDExtensionConstTypePtr)(unsafe.Pointer(&layers))
+	pinner.Pin(argPtrSlice[6])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
 }
@@ -464101,6 +474088,53 @@ func (cx *RenderingDeviceImpl) TextureGetFormat(
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return NewRefRDTextureFormatGDExtensionReturnOwner(resolveGoStructObjectReturn[RDTextureFormat](&ret))
+}
+
+/* TextureGetNearestSupportedSamples implements RenderingDevice.texture_get_nearest_supported_samples:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::RenderingDevice.TextureSamples, return_meta =
+ */
+func (cx *RenderingDeviceImpl) TextureGetNearestSupportedSamples(
+	format RefRDTextureFormat,
+) RenderingDeviceTextureSamples {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RenderingDevice")
+	methodName := NewStringNameWithLatin1Chars("texture_get_nearest_supported_samples")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1603719724,
+	)
+	if fn == nil {
+		panic("could not find method function RenderingDevice.texture_get_nearest_supported_samples (1603719724)")
+	}
+
+	var ret RenderingDeviceTextureSamples
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(format)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
 }
 
 /* TextureGetNativeHandle implements RenderingDevice.texture_get_native_handle:
@@ -470554,6 +480588,50 @@ func (cx *RenderingServerImpl) TextureReplace(
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
+/* TextureReplaceCompatible implements RenderingServer.texture_replace_compatible:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *RenderingServerImpl) TextureReplaceCompatible(
+	texture RID,
+	by_texture RID,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RenderingServer")
+	methodName := NewStringNameWithLatin1Chars("texture_replace_compatible")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		395945892,
+	)
+	if fn == nil {
+		panic("could not find method function RenderingServer.texture_replace_compatible (395945892)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&texture))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&by_texture))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 /* TextureSetSizeOverride implements RenderingServer.texture_set_size_override:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -472844,6 +482922,194 @@ func (cx *RenderingServerImpl) MeshSurfaceUpdateIndexRegion(
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
+/* MeshSurfaceGetVertexBufferRdRid implements RenderingServer.mesh_surface_get_vertex_buffer_rd_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *RenderingServerImpl) MeshSurfaceGetVertexBufferRdRid(
+	mesh RID,
+	surface int32,
+) RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RenderingServer")
+	methodName := NewStringNameWithLatin1Chars("mesh_surface_get_vertex_buffer_rd_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1066463050,
+	)
+	if fn == nil {
+		panic("could not find method function RenderingServer.mesh_surface_get_vertex_buffer_rd_rid (1066463050)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&mesh))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&surface))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* MeshSurfaceGetAttributeBufferRdRid implements RenderingServer.mesh_surface_get_attribute_buffer_rd_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *RenderingServerImpl) MeshSurfaceGetAttributeBufferRdRid(
+	mesh RID,
+	surface int32,
+) RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RenderingServer")
+	methodName := NewStringNameWithLatin1Chars("mesh_surface_get_attribute_buffer_rd_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1066463050,
+	)
+	if fn == nil {
+		panic("could not find method function RenderingServer.mesh_surface_get_attribute_buffer_rd_rid (1066463050)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&mesh))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&surface))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* MeshSurfaceGetSkinBufferRdRid implements RenderingServer.mesh_surface_get_skin_buffer_rd_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *RenderingServerImpl) MeshSurfaceGetSkinBufferRdRid(
+	mesh RID,
+	surface int32,
+) RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RenderingServer")
+	methodName := NewStringNameWithLatin1Chars("mesh_surface_get_skin_buffer_rd_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1066463050,
+	)
+	if fn == nil {
+		panic("could not find method function RenderingServer.mesh_surface_get_skin_buffer_rd_rid (1066463050)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&mesh))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&surface))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* MeshSurfaceGetIndexBufferRdRid implements RenderingServer.mesh_surface_get_index_buffer_rd_rid:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = RID, return_meta =
+ */
+func (cx *RenderingServerImpl) MeshSurfaceGetIndexBufferRdRid(
+	mesh RID,
+	surface int32,
+) RID {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RenderingServer")
+	methodName := NewStringNameWithLatin1Chars("mesh_surface_get_index_buffer_rd_rid")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1066463050,
+	)
+	if fn == nil {
+		panic("could not find method function RenderingServer.mesh_surface_get_index_buffer_rd_rid (1066463050)")
+	}
+
+	var ret RID
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&mesh))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&surface))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* MeshSetShadowMesh implements RenderingServer.mesh_set_shadow_mesh:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -475123,6 +485389,50 @@ func (cx *RenderingServerImpl) LightSetMaxSdfgiCascade(
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&light))
 	pinner.Pin(argPtrSlice[0])
 	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&cascade))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* LightSetAllowContactShadows implements RenderingServer.light_set_allow_contact_shadows:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *RenderingServerImpl) LightSetAllowContactShadows(
+	light RID,
+	enable bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RenderingServer")
+	methodName := NewStringNameWithLatin1Chars("light_set_allow_contact_shadows")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1265174801,
+	)
+	if fn == nil {
+		panic("could not find method function RenderingServer.light_set_allow_contact_shadows (1265174801)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&light))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enable))
 	pinner.Pin(argPtrSlice[1])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
@@ -480861,6 +491171,53 @@ func (cx *RenderingServerImpl) CameraSetFrustum(
 	pinner.Pin(argPtrSlice[3])
 	argPtrSlice[4] = (GDExtensionConstTypePtr)(unsafe.Pointer(&z_far))
 	pinner.Pin(argPtrSlice[4])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* CameraSetXrProjections implements RenderingServer.camera_set_xr_projections:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *RenderingServerImpl) CameraSetXrProjections(
+	camera RID,
+	projections Projection,
+	offsets Transform3D,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RenderingServer")
+	methodName := NewStringNameWithLatin1Chars("camera_set_xr_projections")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1352140595,
+	)
+	if fn == nil {
+		panic("could not find method function RenderingServer.camera_set_xr_projections (1352140595)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 3
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&camera))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&projections))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&offsets))
+	pinner.Pin(argPtrSlice[2])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
@@ -495330,6 +505687,32 @@ func NewResourceImporterShaderFileWithGodotOwnerObject(owner *GodotObject) RefRe
 	return NewRefResourceImporterShaderFileGDExtensionIternalConstructor(inst)
 }
 
+type ResourceImporterStreamedTextureImpl struct {
+	ResourceImporterImpl
+}
+
+func NewGDExtensionClassFromResourceImporterStreamedTextureOwner(owner *GodotObject) GDExtensionClass {
+	inst := &ResourceImporterStreamedTextureImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *ResourceImporterStreamedTextureImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewResourceImporterStreamedTextureWithGodotOwnerObject(owner *GodotObject) RefResourceImporterStreamedTexture {
+	inst := &ResourceImporterStreamedTextureImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefResourceImporterStreamedTextureGDExtensionIternalConstructor(inst)
+}
+
 type ResourceImporterTextureImpl struct {
 	ResourceImporterImpl
 }
@@ -496021,6 +506404,50 @@ func (cx *ResourceLoaderImpl) GetResourceUid(
 	}
 
 	var ret int64
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&path))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetResourceType implements ResourceLoader.get_resource_type:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = String, return_meta =
+ */
+func (cx *ResourceLoaderImpl) GetResourceType(
+	path String,
+) String {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("ResourceLoader")
+	methodName := NewStringNameWithLatin1Chars("get_resource_type")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1703090593,
+	)
+	if fn == nil {
+		panic("could not find method function ResourceLoader.get_resource_type (1703090593)")
+	}
+
+	var ret String
 	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
 
 	pinner.Pin(retPtr)
@@ -497368,6 +507795,87 @@ func (cx *RetargetModifier3DImpl) GetProfile() RefSkeletonProfile {
 	pinner.Pin(cArgs)
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return NewRefSkeletonProfileGDExtensionReturnOwner(resolveGoStructObjectReturn[SkeletonProfile](&ret))
+}
+
+/* SetCopyBoneSkinScale implements RetargetModifier3D.set_copy_bone_skin_scale:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *RetargetModifier3DImpl) SetCopyBoneSkinScale(
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RetargetModifier3D")
+	methodName := NewStringNameWithLatin1Chars("set_copy_bone_skin_scale")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function RetargetModifier3D.set_copy_bone_skin_scale (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsCopyingBoneSkinScale implements RetargetModifier3D.is_copying_bone_skin_scale:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *RetargetModifier3DImpl) IsCopyingBoneSkinScale() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RetargetModifier3D")
+	methodName := NewStringNameWithLatin1Chars("is_copying_bone_skin_scale")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function RetargetModifier3D.is_copying_bone_skin_scale (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
 }
 
 /* SetUseGlobalPose implements RetargetModifier3D.set_use_global_pose:
@@ -501846,6 +512354,289 @@ func (cx *RichTextLabelImpl) IsFitContentEnabled() bool {
 	return ret
 }
 
+/* SetResizeFontToFit implements RichTextLabel.set_resize_font_to_fit:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *RichTextLabelImpl) SetResizeFontToFit(
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RichTextLabel")
+	methodName := NewStringNameWithLatin1Chars("set_resize_font_to_fit")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function RichTextLabel.set_resize_font_to_fit (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsResizeFontToFitEnabled implements RichTextLabel.is_resize_font_to_fit_enabled:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *RichTextLabelImpl) IsResizeFontToFitEnabled() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RichTextLabel")
+	methodName := NewStringNameWithLatin1Chars("is_resize_font_to_fit_enabled")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function RichTextLabel.is_resize_font_to_fit_enabled (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMinimumFontSize implements RichTextLabel.set_minimum_font_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *RichTextLabelImpl) SetMinimumFontSize(
+	size int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RichTextLabel")
+	methodName := NewStringNameWithLatin1Chars("set_minimum_font_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function RichTextLabel.set_minimum_font_size (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&size))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMinimumFontSize implements RichTextLabel.get_minimum_font_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *RichTextLabelImpl) GetMinimumFontSize() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RichTextLabel")
+	methodName := NewStringNameWithLatin1Chars("get_minimum_font_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function RichTextLabel.get_minimum_font_size (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaximumFontSize implements RichTextLabel.set_maximum_font_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *RichTextLabelImpl) SetMaximumFontSize(
+	size int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RichTextLabel")
+	methodName := NewStringNameWithLatin1Chars("set_maximum_font_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function RichTextLabel.set_maximum_font_size (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&size))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMaximumFontSize implements RichTextLabel.get_maximum_font_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *RichTextLabelImpl) GetMaximumFontSize() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RichTextLabel")
+	methodName := NewStringNameWithLatin1Chars("get_maximum_font_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function RichTextLabel.get_maximum_font_size (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetRenderedFontSize implements RichTextLabel.get_rendered_font_size:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *RichTextLabelImpl) GetRenderedFontSize() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RichTextLabel")
+	methodName := NewStringNameWithLatin1Chars("get_rendered_font_size")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function RichTextLabel.get_rendered_font_size (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* SetSelectionEnabled implements RichTextLabel.set_selection_enabled:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -504125,6 +514916,87 @@ func (cx *RichTextLabelImpl) MenuOption(
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
+/* GetResourceAccessFlags implements RichTextLabel.get_resource_access_flags:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bitfield::RichTextLabel.ResourceAccessFlag, return_meta =
+ */
+func (cx *RichTextLabelImpl) GetResourceAccessFlags() RichTextLabelResourceAccessFlag {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RichTextLabel")
+	methodName := NewStringNameWithLatin1Chars("get_resource_access_flags")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2228477831,
+	)
+	if fn == nil {
+		panic("could not find method function RichTextLabel.get_resource_access_flags (2228477831)")
+	}
+
+	var ret RichTextLabelResourceAccessFlag
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetResourceAccessFlags implements RichTextLabel.set_resource_access_flags:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *RichTextLabelImpl) SetResourceAccessFlags(
+	flags RichTextLabelResourceAccessFlag,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RichTextLabel")
+	methodName := NewStringNameWithLatin1Chars("set_resource_access_flags")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4127961739,
+	)
+	if fn == nil {
+		panic("could not find method function RichTextLabel.set_resource_access_flags (4127961739)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&flags))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 type RigidBody2DImpl struct {
 	PhysicsBody2DImpl
 }
@@ -505495,6 +516367,94 @@ func (cx *RigidBody2DImpl) GetContinuousCollisionDetectionMode() RigidBody2DCCDM
 	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetVelocityAtLocalPosition implements RigidBody2D.get_velocity_at_local_position:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector2, return_meta =
+ */
+func (cx *RigidBody2DImpl) GetVelocityAtLocalPosition(
+	local_position Vector2,
+) Vector2 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RigidBody2D")
+	methodName := NewStringNameWithLatin1Chars("get_velocity_at_local_position")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2656412154,
+	)
+	if fn == nil {
+		panic("could not find method function RigidBody2D.get_velocity_at_local_position (2656412154)")
+	}
+
+	var ret Vector2
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&local_position))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetVelocityAtPosition implements RigidBody2D.get_velocity_at_position:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector2, return_meta =
+ */
+func (cx *RigidBody2DImpl) GetVelocityAtPosition(
+	global_point Vector2,
+) Vector2 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RigidBody2D")
+	methodName := NewStringNameWithLatin1Chars("get_velocity_at_position")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2656412154,
+	)
+	if fn == nil {
+		panic("could not find method function RigidBody2D.get_velocity_at_position (2656412154)")
+	}
+
+	var ret Vector2
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&global_point))
+	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
 }
@@ -507939,6 +518899,94 @@ func (cx *RigidBody3DImpl) IsUsingContinuousCollisionDetection() bool {
 	return ret
 }
 
+/* GetVelocityAtLocalPosition implements RigidBody3D.get_velocity_at_local_position:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector3, return_meta =
+ */
+func (cx *RigidBody3DImpl) GetVelocityAtLocalPosition(
+	local_position Vector3,
+) Vector3 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RigidBody3D")
+	methodName := NewStringNameWithLatin1Chars("get_velocity_at_local_position")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		192990374,
+	)
+	if fn == nil {
+		panic("could not find method function RigidBody3D.get_velocity_at_local_position (192990374)")
+	}
+
+	var ret Vector3
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&local_position))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetVelocityAtPosition implements RigidBody3D.get_velocity_at_position:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector3, return_meta =
+ */
+func (cx *RigidBody3DImpl) GetVelocityAtPosition(
+	global_point Vector3,
+) Vector3 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("RigidBody3D")
+	methodName := NewStringNameWithLatin1Chars("get_velocity_at_position")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		192990374,
+	)
+	if fn == nil {
+		panic("could not find method function RigidBody3D.get_velocity_at_position (192990374)")
+	}
+
+	var ret Vector3
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&global_point))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* SetAxisVelocity implements RigidBody3D.set_axis_velocity:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -510348,6 +521396,216 @@ func (cx *SceneMultiplayerImpl) SetMaxDeltaPacketSize(
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&size))
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+type ScenePaint2DEditorImpl struct {
+	ControlImpl
+}
+
+func NewGDExtensionClassFromScenePaint2DEditorOwner(owner *GodotObject) GDExtensionClass {
+	inst := &ScenePaint2DEditorImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *ScenePaint2DEditorImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewScenePaint2DEditorWithGodotOwnerObject(owner *GodotObject) ScenePaint2DEditor {
+	inst := &ScenePaint2DEditorImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return inst
+}
+
+// section: methods
+func (cx *ScenePaint2DEditorImpl) GetClassName() string {
+	return "ScenePaint2DEditor"
+}
+
+func (cx *ScenePaint2DEditorImpl) GetParentClassName() string {
+	return "Control"
+}
+
+/* RegisterSceneProvider implements ScenePaint2DEditor.register_scene_provider:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *ScenePaint2DEditorImpl) RegisterSceneProvider(
+	control Control,
+	callback Callable,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("ScenePaint2DEditor")
+	methodName := NewStringNameWithLatin1Chars("register_scene_provider")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2575427985,
+	)
+	if fn == nil {
+		panic("could not find method function ScenePaint2DEditor.register_scene_provider (2575427985)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = ObjectArgPtr(control)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&callback))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* UnregisterSceneProvider implements ScenePaint2DEditor.unregister_scene_provider:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *ScenePaint2DEditorImpl) UnregisterSceneProvider(
+	control Control,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("ScenePaint2DEditor")
+	methodName := NewStringNameWithLatin1Chars("unregister_scene_provider")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1496901182,
+	)
+	if fn == nil {
+		panic("could not find method function ScenePaint2DEditor.unregister_scene_provider (1496901182)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = ObjectArgPtr(control)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetPaintedScene implements ScenePaint2DEditor.set_painted_scene:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *ScenePaint2DEditorImpl) SetPaintedScene(
+	scene Node2D,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("ScenePaint2DEditor")
+	methodName := NewStringNameWithLatin1Chars("set_painted_scene")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2735608809,
+	)
+	if fn == nil {
+		panic("could not find method function ScenePaint2DEditor.set_painted_scene (2735608809)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = ObjectArgPtr(scene)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetPaintedScene implements ScenePaint2DEditor.get_painted_scene:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Node2D, return_meta =
+ */
+func (cx *ScenePaint2DEditorImpl) GetPaintedScene() Node2D {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("ScenePaint2DEditor")
+	methodName := NewStringNameWithLatin1Chars("get_painted_scene")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3536679914,
+	)
+	if fn == nil {
+		panic("could not find method function ScenePaint2DEditor.get_painted_scene (3536679914)")
+	}
+
+	var ret Node2DImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return resolveGoStructObjectReturn[Node2D](&ret)
 }
 
 type SceneReplicationConfigImpl struct {
@@ -515805,7 +527063,7 @@ func (cx *ScriptCreateDialogImpl) Config(
 }
 
 type ScriptEditorImpl struct {
-	PanelContainerImpl
+	EditorDockImpl
 }
 
 func NewGDExtensionClassFromScriptEditorOwner(owner *GodotObject) GDExtensionClass {
@@ -515836,7 +527094,7 @@ func (cx *ScriptEditorImpl) GetClassName() string {
 }
 
 func (cx *ScriptEditorImpl) GetParentClassName() string {
-	return "PanelContainer"
+	return "EditorDock"
 }
 
 /* GetCurrentEditor implements ScriptEditor.get_current_editor:
@@ -519026,6 +530284,47 @@ func (cx *ShaderImpl) GetShaderUniformList(
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
+}
+
+/* SetIncludePath implements Shader.set_include_path:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *ShaderImpl) SetIncludePath(
+	path String,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Shader")
+	methodName := NewStringNameWithLatin1Chars("set_include_path")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		83702148,
+	)
+	if fn == nil {
+		panic("could not find method function Shader.set_include_path (83702148)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&path))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
 /* InspectNativeShaderCode implements Shader.inspect_native_shader_code:
@@ -525399,12 +536698,101 @@ func (cx *Skeleton3DImpl) GetBonePoseScale(
 	return ret
 }
 
+/* SetBoneSkinScale implements Skeleton3D.set_bone_skin_scale:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Skeleton3DImpl) SetBoneSkinScale(
+	bone_idx int32,
+	skin_scale Vector3,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Skeleton3D")
+	methodName := NewStringNameWithLatin1Chars("set_bone_skin_scale")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1530502735,
+	)
+	if fn == nil {
+		panic("could not find method function Skeleton3D.set_bone_skin_scale (1530502735)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&bone_idx))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&skin_scale))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetBoneSkinScale implements Skeleton3D.get_bone_skin_scale:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector3, return_meta =
+ */
+func (cx *Skeleton3DImpl) GetBoneSkinScale(
+	bone_idx int32,
+) Vector3 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Skeleton3D")
+	methodName := NewStringNameWithLatin1Chars("get_bone_skin_scale")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		711720468,
+	)
+	if fn == nil {
+		panic("could not find method function Skeleton3D.get_bone_skin_scale (711720468)")
+	}
+
+	var ret Vector3
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&bone_idx))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* ResetBonePose implements Skeleton3D.reset_bone_pose:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
  */
 func (cx *Skeleton3DImpl) ResetBonePose(
 	bone_idx int32,
+	reset_bone_skin_scale bool,
 ) {
 	// Call-scoped pinner. The engine reads the pointer values handed to it below
 	// synchronously and keeps no reference to the Go cells behind them, so every
@@ -525421,22 +536809,24 @@ func (cx *Skeleton3DImpl) ResetBonePose(
 	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
 		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
 		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		1286410249,
+		4023243586,
 	)
 	if fn == nil {
-		panic("could not find method function Skeleton3D.reset_bone_pose (1286410249)")
+		panic("could not find method function Skeleton3D.reset_bone_pose (4023243586)")
 	}
 
 	retPtr := (GDExtensionTypePtr)(nullptr)
 	pinner.Pin(retPtr)
 	cOwner := cx.AsGDExtensionObjectPtr()
 	pinner.Pin(cOwner)
-	callArgCount := 1
+	callArgCount := 2
 	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&bone_idx))
 	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&reset_bone_skin_scale))
+	pinner.Pin(argPtrSlice[1])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
@@ -525444,7 +536834,9 @@ func (cx *Skeleton3DImpl) ResetBonePose(
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
  */
-func (cx *Skeleton3DImpl) ResetBonePoses() {
+func (cx *Skeleton3DImpl) ResetBonePoses(
+	reset_bone_skin_scale bool,
+) {
 	// Call-scoped pinner. The engine reads the pointer values handed to it below
 	// synchronously and keeps no reference to the Go cells behind them, so every
 	// pin made in this body is released when the call returns. Anything the
@@ -525460,20 +536852,22 @@ func (cx *Skeleton3DImpl) ResetBonePoses() {
 	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
 		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
 		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
-		3218959716,
+		107499316,
 	)
 	if fn == nil {
-		panic("could not find method function Skeleton3D.reset_bone_poses (3218959716)")
+		panic("could not find method function Skeleton3D.reset_bone_poses (107499316)")
 	}
 
 	retPtr := (GDExtensionTypePtr)(nullptr)
 	pinner.Pin(retPtr)
 	cOwner := cx.AsGDExtensionObjectPtr()
 	pinner.Pin(cOwner)
-	callArgCount := 0
+	callArgCount := 1
 	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&reset_bone_skin_scale))
+	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
@@ -538081,6 +549475,46 @@ func (cx *SoftBody3DImpl) IsPointPinned(
 	return ret
 }
 
+/* GetPointCount implements SoftBody3D.get_point_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *SoftBody3DImpl) GetPointCount() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("SoftBody3D")
+	methodName := NewStringNameWithLatin1Chars("get_point_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function SoftBody3D.get_point_count (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* SetRayPickable implements SoftBody3D.set_ray_pickable:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -538937,6 +550371,249 @@ func (cx *SpinBoxImpl) GetHorizontalAlignment() HorizontalAlignment {
 	}
 
 	var ret HorizontalAlignment
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetFormat implements SpinBox.set_format:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *SpinBoxImpl) SetFormat(
+	format String,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("SpinBox")
+	methodName := NewStringNameWithLatin1Chars("set_format")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		83702148,
+	)
+	if fn == nil {
+		panic("could not find method function SpinBox.set_format (83702148)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&format))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetFormat implements SpinBox.get_format:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = String, return_meta =
+ */
+func (cx *SpinBoxImpl) GetFormat() String {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("SpinBox")
+	methodName := NewStringNameWithLatin1Chars("get_format")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		201670096,
+	)
+	if fn == nil {
+		panic("could not find method function SpinBox.get_format (201670096)")
+	}
+
+	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetPluralFormat implements SpinBox.set_plural_format:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *SpinBoxImpl) SetPluralFormat(
+	format String,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("SpinBox")
+	methodName := NewStringNameWithLatin1Chars("set_plural_format")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		83702148,
+	)
+	if fn == nil {
+		panic("could not find method function SpinBox.set_plural_format (83702148)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&format))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetPluralFormat implements SpinBox.get_plural_format:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = String, return_meta =
+ */
+func (cx *SpinBoxImpl) GetPluralFormat() String {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("SpinBox")
+	methodName := NewStringNameWithLatin1Chars("get_plural_format")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		201670096,
+	)
+	if fn == nil {
+		panic("could not find method function SpinBox.get_plural_format (201670096)")
+	}
+
+	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetFormatAutoTranslateMode implements SpinBox.set_format_auto_translate_mode:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *SpinBoxImpl) SetFormatAutoTranslateMode(
+	mode NodeAutoTranslateMode,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("SpinBox")
+	methodName := NewStringNameWithLatin1Chars("set_format_auto_translate_mode")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		776149714,
+	)
+	if fn == nil {
+		panic("could not find method function SpinBox.set_format_auto_translate_mode (776149714)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&mode))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetFormatAutoTranslateMode implements SpinBox.get_format_auto_translate_mode:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::Node.AutoTranslateMode, return_meta =
+ */
+func (cx *SpinBoxImpl) GetFormatAutoTranslateMode() NodeAutoTranslateMode {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("SpinBox")
+	methodName := NewStringNameWithLatin1Chars("get_format_auto_translate_mode")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2498906432,
+	)
+	if fn == nil {
+		panic("could not find method function SpinBox.get_format_auto_translate_mode (2498906432)")
+	}
+
+	var ret NodeAutoTranslateMode
 	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
 
 	pinner.Pin(retPtr)
@@ -554364,6 +566041,287 @@ func (cx *StreamPeerUDSImpl) GetConnectedPath() String {
 	return ret
 }
 
+type StreamedTexture2DImpl struct {
+	Texture2DImpl
+}
+
+func NewGDExtensionClassFromStreamedTexture2DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &StreamedTexture2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *StreamedTexture2DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewStreamedTexture2DWithGodotOwnerObject(owner *GodotObject) RefStreamedTexture2D {
+	inst := &StreamedTexture2DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefStreamedTexture2DGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *StreamedTexture2DImpl) GetClassName() string {
+	return "StreamedTexture2D"
+}
+
+func (cx *StreamedTexture2DImpl) GetParentClassName() string {
+	return "Texture2D"
+}
+
+/* Load implements StreamedTexture2D.load:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::Error, return_meta =
+ */
+func (cx *StreamedTexture2DImpl) Load(
+	path String,
+) Error {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("StreamedTexture2D")
+	methodName := NewStringNameWithLatin1Chars("load")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		166001499,
+	)
+	if fn == nil {
+		panic("could not find method function StreamedTexture2D.load (166001499)")
+	}
+
+	var ret Error
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&path))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetLoadPath implements StreamedTexture2D.get_load_path:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = String, return_meta =
+ */
+func (cx *StreamedTexture2DImpl) GetLoadPath() String {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("StreamedTexture2D")
+	methodName := NewStringNameWithLatin1Chars("get_load_path")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		201670096,
+	)
+	if fn == nil {
+		panic("could not find method function StreamedTexture2D.get_load_path (201670096)")
+	}
+
+	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaxLodOverride implements StreamedTexture2D.set_max_lod_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *StreamedTexture2DImpl) SetMaxLodOverride(
+	max_lod int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("StreamedTexture2D")
+	methodName := NewStringNameWithLatin1Chars("set_max_lod_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function StreamedTexture2D.set_max_lod_override (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_lod))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMaxLodOverride implements StreamedTexture2D.get_max_lod_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *StreamedTexture2DImpl) GetMaxLodOverride() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("StreamedTexture2D")
+	methodName := NewStringNameWithLatin1Chars("get_max_lod_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function StreamedTexture2D.get_max_lod_override (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMinLodOverride implements StreamedTexture2D.set_min_lod_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *StreamedTexture2DImpl) SetMinLodOverride(
+	min_lod int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("StreamedTexture2D")
+	methodName := NewStringNameWithLatin1Chars("set_min_lod_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function StreamedTexture2D.set_min_lod_override (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&min_lod))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMinLodOverride implements StreamedTexture2D.get_min_lod_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *StreamedTexture2DImpl) GetMinLodOverride() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("StreamedTexture2D")
+	methodName := NewStringNameWithLatin1Chars("get_min_lod_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function StreamedTexture2D.get_min_lod_override (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 type StyleBoxImpl struct {
 	ResourceImpl
 }
@@ -563223,6 +575181,87 @@ func (cx *TabBarImpl) GetTabAlignment() TabBarAlignmentMode {
 	return ret
 }
 
+/* SetTabSizing implements TabBar.set_tab_sizing:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *TabBarImpl) SetTabSizing(
+	tab_sizing TabBarSizingMode,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TabBar")
+	methodName := NewStringNameWithLatin1Chars("set_tab_sizing")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3891044528,
+	)
+	if fn == nil {
+		panic("could not find method function TabBar.set_tab_sizing (3891044528)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&tab_sizing))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetTabSizing implements TabBar.get_tab_sizing:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::TabBar.SizingMode, return_meta =
+ */
+func (cx *TabBarImpl) GetTabSizing() TabBarSizingMode {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TabBar")
+	methodName := NewStringNameWithLatin1Chars("get_tab_sizing")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2145546792,
+	)
+	if fn == nil {
+		panic("could not find method function TabBar.get_tab_sizing (2145546792)")
+	}
+
+	var ret TabBarSizingMode
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* SetClipTabs implements TabBar.set_clip_tabs:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -564828,6 +576867,87 @@ func (cx *TabContainerImpl) GetTabAlignment() TabBarAlignmentMode {
 	}
 
 	var ret TabBarAlignmentMode
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetTabSizing implements TabContainer.set_tab_sizing:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *TabContainerImpl) SetTabSizing(
+	tab_sizing TabBarSizingMode,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TabContainer")
+	methodName := NewStringNameWithLatin1Chars("set_tab_sizing")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3891044528,
+	)
+	if fn == nil {
+		panic("could not find method function TabContainer.set_tab_sizing (3891044528)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&tab_sizing))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetTabSizing implements TabContainer.get_tab_sizing:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::TabBar.SizingMode, return_meta =
+ */
+func (cx *TabContainerImpl) GetTabSizing() TabBarSizingMode {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TabContainer")
+	methodName := NewStringNameWithLatin1Chars("get_tab_sizing")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2145546792,
+	)
+	if fn == nil {
+		panic("could not find method function TabContainer.get_tab_sizing (2145546792)")
+	}
+
+	var ret TabBarSizingMode
 	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
 
 	pinner.Pin(retPtr)
@@ -573189,6 +585309,87 @@ func (cx *TextEditImpl) DeleteSelection(
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&caret_index))
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetSelectionHandleEnabled implements TextEdit.set_selection_handle_enabled:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *TextEditImpl) SetSelectionHandleEnabled(
+	enable bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TextEdit")
+	methodName := NewStringNameWithLatin1Chars("set_selection_handle_enabled")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function TextEdit.set_selection_handle_enabled (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enable))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsSelectionHandleEnabled implements TextEdit.is_selection_handle_enabled:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *TextEditImpl) IsSelectionHandleEnabled() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TextEdit")
+	methodName := NewStringNameWithLatin1Chars("is_selection_handle_enabled")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function TextEdit.is_selection_handle_enabled (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
 }
 
 /* SetLineWrappingMode implements TextEdit.set_line_wrapping_mode:
@@ -583071,6 +595272,46 @@ func (cx *TextServerImpl) GetName() String {
 	)
 	if fn == nil {
 		panic("could not find method function TextServer.get_name (201670096)")
+	}
+
+	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetShortName implements TextServer.get_short_name:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = String, return_meta =
+ */
+func (cx *TextServerImpl) GetShortName() String {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TextServer")
+	methodName := NewStringNameWithLatin1Chars("get_short_name")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		201670096,
+	)
+	if fn == nil {
+		panic("could not find method function TextServer.get_short_name (201670096)")
 	}
 
 	var ret String
@@ -598807,6 +611048,361 @@ func (cx *TextureRectImpl) GetStretchMode() TextureRectStretchMode {
 	return ret
 }
 
+type TextureStreamingImpl struct {
+	ObjectImpl
+}
+
+func NewGDExtensionClassFromTextureStreamingOwner(owner *GodotObject) GDExtensionClass {
+	inst := &TextureStreamingImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *TextureStreamingImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewTextureStreamingWithGodotOwnerObject(owner *GodotObject) TextureStreaming {
+	inst := &TextureStreamingImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return inst
+}
+
+// section: methods
+func (cx *TextureStreamingImpl) GetClassName() string {
+	return "TextureStreaming"
+}
+
+func (cx *TextureStreamingImpl) GetParentClassName() string {
+	return "Object"
+}
+
+/* GetMinLodOverride implements TextureStreaming.get_min_lod_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *TextureStreamingImpl) GetMinLodOverride() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TextureStreaming")
+	methodName := NewStringNameWithLatin1Chars("get_min_lod_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function TextureStreaming.get_min_lod_override (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMinLodOverride implements TextureStreaming.set_min_lod_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *TextureStreamingImpl) SetMinLodOverride(
+	min_lod int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TextureStreaming")
+	methodName := NewStringNameWithLatin1Chars("set_min_lod_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function TextureStreaming.set_min_lod_override (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&min_lod))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMaxLodOverride implements TextureStreaming.get_max_lod_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *TextureStreamingImpl) GetMaxLodOverride() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TextureStreaming")
+	methodName := NewStringNameWithLatin1Chars("get_max_lod_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function TextureStreaming.get_max_lod_override (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaxLodOverride implements TextureStreaming.set_max_lod_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *TextureStreamingImpl) SetMaxLodOverride(
+	max_lod int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TextureStreaming")
+	methodName := NewStringNameWithLatin1Chars("set_max_lod_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function TextureStreaming.set_max_lod_override (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_lod))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMemoryBudgetMbOverride implements TextureStreaming.get_memory_budget_mb_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = uint32
+ */
+func (cx *TextureStreamingImpl) GetMemoryBudgetMbOverride() uint32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TextureStreaming")
+	methodName := NewStringNameWithLatin1Chars("get_memory_budget_mb_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function TextureStreaming.get_memory_budget_mb_override (3905245786)")
+	}
+
+	var ret uint32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMemoryBudgetMbOverride implements TextureStreaming.set_memory_budget_mb_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *TextureStreamingImpl) SetMemoryBudgetMbOverride(
+	mb uint32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TextureStreaming")
+	methodName := NewStringNameWithLatin1Chars("set_memory_budget_mb_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function TextureStreaming.set_memory_budget_mb_override (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&mb))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMemoryBudgetBytesUsed implements TextureStreaming.get_memory_budget_bytes_used:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = uint64
+ */
+func (cx *TextureStreamingImpl) GetMemoryBudgetBytesUsed() uint64 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TextureStreaming")
+	methodName := NewStringNameWithLatin1Chars("get_memory_budget_bytes_used")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2455072627,
+	)
+	if fn == nil {
+		panic("could not find method function TextureStreaming.get_memory_budget_bytes_used (2455072627)")
+	}
+
+	var ret uint64
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* FlushTextureStreaming implements TextureStreaming.flush_texture_streaming:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *TextureStreamingImpl) FlushTextureStreaming() {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("TextureStreaming")
+	methodName := NewStringNameWithLatin1Chars("flush_texture_streaming")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3218959716,
+	)
+	if fn == nil {
+		panic("could not find method function TextureStreaming.flush_texture_streaming (3218959716)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 type ThemeImpl struct {
 	ResourceImpl
 }
@@ -600747,6 +613343,325 @@ func (cx *ThemeImpl) GetConstantTypeList() PackedStringArray {
 	return ret
 }
 
+/* SetSound implements Theme.set_sound:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *ThemeImpl) SetSound(
+	name StringName,
+	theme_type StringName,
+	sound RefAudioStream,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Theme")
+	methodName := NewStringNameWithLatin1Chars("set_sound")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2577918927,
+	)
+	if fn == nil {
+		panic("could not find method function Theme.set_sound (2577918927)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 3
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&theme_type))
+	pinner.Pin(argPtrSlice[1])
+
+	var argObj_2 GDExtensionObjectPtr
+	argObj_2 = RefArgPtr(sound)
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_2))
+	pinner.Pin(argPtrSlice[2])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetSound implements Theme.get_sound:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = AudioStream, return_meta =
+ */
+func (cx *ThemeImpl) GetSound(
+	name StringName,
+	theme_type StringName,
+) RefAudioStream {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Theme")
+	methodName := NewStringNameWithLatin1Chars("get_sound")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1175136407,
+	)
+	if fn == nil {
+		panic("could not find method function Theme.get_sound (1175136407)")
+	}
+
+	var ret AudioStreamImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&theme_type))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefAudioStreamGDExtensionReturnOwner(resolveGoStructObjectReturn[AudioStream](&ret))
+}
+
+/* HasSound implements Theme.has_sound:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *ThemeImpl) HasSound(
+	name StringName,
+	theme_type StringName,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Theme")
+	methodName := NewStringNameWithLatin1Chars("has_sound")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		471820014,
+	)
+	if fn == nil {
+		panic("could not find method function Theme.has_sound (471820014)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&theme_type))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* RenameSound implements Theme.rename_sound:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *ThemeImpl) RenameSound(
+	old_name StringName,
+	name StringName,
+	theme_type StringName,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Theme")
+	methodName := NewStringNameWithLatin1Chars("rename_sound")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		642128662,
+	)
+	if fn == nil {
+		panic("could not find method function Theme.rename_sound (642128662)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 3
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&old_name))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&theme_type))
+	pinner.Pin(argPtrSlice[2])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* ClearSound implements Theme.clear_sound:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *ThemeImpl) ClearSound(
+	name StringName,
+	theme_type StringName,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Theme")
+	methodName := NewStringNameWithLatin1Chars("clear_sound")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3740211285,
+	)
+	if fn == nil {
+		panic("could not find method function Theme.clear_sound (3740211285)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&theme_type))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetSoundList implements Theme.get_sound_list:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = PackedStringArray, return_meta =
+ */
+func (cx *ThemeImpl) GetSoundList(
+	theme_type String,
+) PackedStringArray {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Theme")
+	methodName := NewStringNameWithLatin1Chars("get_sound_list")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4291131558,
+	)
+	if fn == nil {
+		panic("could not find method function Theme.get_sound_list (4291131558)")
+	}
+
+	var ret PackedStringArray
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&theme_type))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetSoundTypeList implements Theme.get_sound_type_list:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = PackedStringArray, return_meta =
+ */
+func (cx *ThemeImpl) GetSoundTypeList() PackedStringArray {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Theme")
+	methodName := NewStringNameWithLatin1Chars("get_sound_type_list")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1139954409,
+	)
+	if fn == nil {
+		panic("could not find method function Theme.get_sound_type_list (1139954409)")
+	}
+
+	var ret PackedStringArray
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* SetDefaultBaseScale implements Theme.set_default_base_scale:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -602445,6 +615360,90 @@ func (cx *ThemeDBImpl) GetFallbackStylebox() RefStyleBox {
 	pinner.Pin(cArgs)
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return NewRefStyleBoxGDExtensionReturnOwner(resolveGoStructObjectReturn[StyleBox](&ret))
+}
+
+/* SetFallbackSound implements ThemeDB.set_fallback_sound:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *ThemeDBImpl) SetFallbackSound(
+	audio RefAudioStream,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("ThemeDB")
+	methodName := NewStringNameWithLatin1Chars("set_fallback_sound")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2210767741,
+	)
+	if fn == nil {
+		panic("could not find method function ThemeDB.set_fallback_sound (2210767741)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(audio)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetFallbackSound implements ThemeDB.get_fallback_sound:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = AudioStream, return_meta =
+ */
+func (cx *ThemeDBImpl) GetFallbackSound() RefAudioStream {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("ThemeDB")
+	methodName := NewStringNameWithLatin1Chars("get_fallback_sound")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1183832186,
+	)
+	if fn == nil {
+		panic("could not find method function ThemeDB.get_fallback_sound (1183832186)")
+	}
+
+	var ret AudioStreamImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefAudioStreamGDExtensionReturnOwner(resolveGoStructObjectReturn[AudioStream](&ret))
 }
 
 type ThreadImpl struct {
@@ -620132,6 +633131,1342 @@ func (cx *TouchScreenButtonImpl) IsPressed() bool {
 	}
 
 	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+type Trail3DImpl struct {
+	LineBase3DImpl
+}
+
+func NewGDExtensionClassFromTrail3DOwner(owner *GodotObject) GDExtensionClass {
+	inst := &Trail3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *Trail3DImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewTrail3DWithGodotOwnerObject(owner *GodotObject) Trail3D {
+	inst := &Trail3DImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return inst
+}
+
+// section: methods
+func (cx *Trail3DImpl) GetClassName() string {
+	return "Trail3D"
+}
+
+func (cx *Trail3DImpl) GetParentClassName() string {
+	return "LineBase3D"
+}
+
+/* SetWidth implements Trail3D.set_width:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetWidth(
+	width float32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_width")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		373806689,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_width (373806689)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&width))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetWidth implements Trail3D.get_width:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *Trail3DImpl) GetWidth() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_width")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_width (1740695150)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetWidthCurve implements Trail3D.set_width_curve:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetWidthCurve(
+	curve RefCurve,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_width_curve")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		270443179,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_width_curve (270443179)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(curve)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetWidthCurve implements Trail3D.get_width_curve:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Curve, return_meta =
+ */
+func (cx *Trail3DImpl) GetWidthCurve() RefCurve {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_width_curve")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2460114913,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_width_curve (2460114913)")
+	}
+
+	var ret CurveImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefCurveGDExtensionReturnOwner(resolveGoStructObjectReturn[Curve](&ret))
+}
+
+/* SetEmitting implements Trail3D.set_emitting:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetEmitting(
+	emitting bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_emitting")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_emitting (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&emitting))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsEmitting implements Trail3D.is_emitting:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *Trail3DImpl) IsEmitting() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("is_emitting")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.is_emitting (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetColor implements Trail3D.set_color:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetColor(
+	color Color,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_color")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2920490490,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_color (2920490490)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&color))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetColor implements Trail3D.get_color:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Color, return_meta =
+ */
+func (cx *Trail3DImpl) GetColor() Color {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_color")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3444240500,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_color (3444240500)")
+	}
+
+	var ret Color
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetColorGradient implements Trail3D.set_color_gradient:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetColorGradient(
+	gradient RefGradient,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_color_gradient")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2756054477,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_color_gradient (2756054477)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(gradient)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetColorGradient implements Trail3D.get_color_gradient:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Gradient, return_meta =
+ */
+func (cx *Trail3DImpl) GetColorGradient() RefGradient {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_color_gradient")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		132272999,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_color_gradient (132272999)")
+	}
+
+	var ret GradientImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefGradientGDExtensionReturnOwner(resolveGoStructObjectReturn[Gradient](&ret))
+}
+
+/* SetMaterialMode implements Trail3D.set_material_mode:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetMaterialMode(
+	material_mode LineBase3DMaterialMode,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_material_mode")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		838352442,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_material_mode (838352442)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&material_mode))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMaterialMode implements Trail3D.get_material_mode:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::LineBase3D.MaterialMode, return_meta =
+ */
+func (cx *Trail3DImpl) GetMaterialMode() LineBase3DMaterialMode {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_material_mode")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3506372543,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_material_mode (3506372543)")
+	}
+
+	var ret LineBase3DMaterialMode
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaterial implements Trail3D.set_material:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetMaterial(
+	material RefShaderMaterial,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_material")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1356176850,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_material (1356176850)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(material)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMaterial implements Trail3D.get_material:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = ShaderMaterial, return_meta =
+ */
+func (cx *Trail3DImpl) GetMaterial() RefShaderMaterial {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_material")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		953001827,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_material (953001827)")
+	}
+
+	var ret ShaderMaterialImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefShaderMaterialGDExtensionReturnOwner(resolveGoStructObjectReturn[ShaderMaterial](&ret))
+}
+
+/* SetMeshAlignment implements Trail3D.set_mesh_alignment:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetMeshAlignment(
+	alignment LineBase3DMeshAlignment,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_mesh_alignment")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1728914772,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_mesh_alignment (1728914772)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&alignment))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMeshAlignment implements Trail3D.get_mesh_alignment:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::LineBase3D.MeshAlignment, return_meta =
+ */
+func (cx *Trail3DImpl) GetMeshAlignment() LineBase3DMeshAlignment {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_mesh_alignment")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1842977196,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_mesh_alignment (1842977196)")
+	}
+
+	var ret LineBase3DMeshAlignment
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetTilingMultiplier implements Trail3D.set_tiling_multiplier:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetTilingMultiplier(
+	tiling_multiplier float32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_tiling_multiplier")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		373806689,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_tiling_multiplier (373806689)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&tiling_multiplier))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetTilingMultiplier implements Trail3D.get_tiling_multiplier:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *Trail3DImpl) GetTilingMultiplier() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_tiling_multiplier")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_tiling_multiplier (1740695150)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetTilingMode implements Trail3D.set_tiling_mode:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetTilingMode(
+	tiling_mode LineBase3DTilingMode,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_tiling_mode")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3386846958,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_tiling_mode (3386846958)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&tiling_mode))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetTilingMode implements Trail3D.get_tiling_mode:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::LineBase3D.TilingMode, return_meta =
+ */
+func (cx *Trail3DImpl) GetTilingMode() LineBase3DTilingMode {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_tiling_mode")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		73744199,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_tiling_mode (73744199)")
+	}
+
+	var ret LineBase3DTilingMode
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* Clear implements Trail3D.clear:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) Clear() {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("clear")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3218959716,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.clear (3218959716)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetMinSectionLength implements Trail3D.set_min_section_length:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetMinSectionLength(
+	min_section_length float32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_min_section_length")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		373806689,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_min_section_length (373806689)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&min_section_length))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMinSectionLength implements Trail3D.get_min_section_length:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *Trail3DImpl) GetMinSectionLength() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_min_section_length")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_min_section_length (1740695150)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetLimitMode implements Trail3D.set_limit_mode:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetLimitMode(
+	limit_mode Trail3DLimitMode,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_limit_mode")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4181898111,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_limit_mode (4181898111)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&limit_mode))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetLimitMode implements Trail3D.get_limit_mode:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::Trail3D.LimitMode, return_meta =
+ */
+func (cx *Trail3DImpl) GetLimitMode() Trail3DLimitMode {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_limit_mode")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2679766905,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_limit_mode (2679766905)")
+	}
+
+	var ret Trail3DLimitMode
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetLifetime implements Trail3D.set_lifetime:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetLifetime(
+	lifetime float32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_lifetime")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		373806689,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_lifetime (373806689)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&lifetime))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetLifetime implements Trail3D.get_lifetime:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *Trail3DImpl) GetLifetime() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_lifetime")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_lifetime (1740695150)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetMaxLength implements Trail3D.set_max_length:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetMaxLength(
+	max_length float32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_max_length")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		373806689,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_max_length (373806689)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&max_length))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetMaxLength implements Trail3D.get_max_length:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *Trail3DImpl) GetMaxLength() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_max_length")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_max_length (1740695150)")
+	}
+
+	var ret float32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* SetPinUv implements Trail3D.set_pin_uv:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *Trail3DImpl) SetPinUv(
+	pin_uv bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("set_pin_uv")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.set_pin_uv (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&pin_uv))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetPinUv implements Trail3D.get_pin_uv:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *Trail3DImpl) GetPinUv() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_pin_uv")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_pin_uv (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetCurrentLength implements Trail3D.get_current_length:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = float, return_meta = float
+ */
+func (cx *Trail3DImpl) GetCurrentLength() float32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Trail3D")
+	methodName := NewStringNameWithLatin1Chars("get_current_length")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1740695150,
+	)
+	if fn == nil {
+		panic("could not find method function Trail3D.get_current_length (1740695150)")
+	}
+
+	var ret float32
 	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
 
 	pinner.Pin(retPtr)
@@ -650739,6 +665074,1637 @@ func (cx *VisualShaderImpl) GetGraphOffset() Vector2 {
 	return ret
 }
 
+type VisualShaderGroupImpl struct {
+	ResourceImpl
+}
+
+func NewGDExtensionClassFromVisualShaderGroupOwner(owner *GodotObject) GDExtensionClass {
+	inst := &VisualShaderGroupImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *VisualShaderGroupImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewVisualShaderGroupWithGodotOwnerObject(owner *GodotObject) RefVisualShaderGroup {
+	inst := &VisualShaderGroupImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefVisualShaderGroupGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *VisualShaderGroupImpl) GetClassName() string {
+	return "VisualShaderGroup"
+}
+
+func (cx *VisualShaderGroupImpl) GetParentClassName() string {
+	return "Resource"
+}
+
+/* SetGroupName implements VisualShaderGroup.set_group_name:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) SetGroupName(
+	name String,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("set_group_name")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		83702148,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.set_group_name (83702148)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetGroupName implements VisualShaderGroup.get_group_name:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = String, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) GetGroupName() String {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("get_group_name")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		201670096,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.get_group_name (201670096)")
+	}
+
+	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* InsertInputPort implements VisualShaderGroup.insert_input_port:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = String, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) InsertInputPort(
+	id int32,
+	typeName VisualShaderNodePortType,
+	name String,
+) String {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("insert_input_port")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3880595796,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.insert_input_port (3880595796)")
+	}
+
+	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 3
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&typeName))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[2])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* RemoveInputPort implements VisualShaderGroup.remove_input_port:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) RemoveInputPort(
+	id int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("remove_input_port")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.remove_input_port (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* MoveInputPort implements VisualShaderGroup.move_input_port:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) MoveInputPort(
+	from int32,
+	to int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("move_input_port")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3937882851,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.move_input_port (3937882851)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&from))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&to))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetInputPortName implements VisualShaderGroup.set_input_port_name:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) SetInputPortName(
+	id int32,
+	name String,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("set_input_port_name")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		501894301,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.set_input_port_name (501894301)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetInputPortType implements VisualShaderGroup.set_input_port_type:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) SetInputPortType(
+	id int32,
+	typeName VisualShaderNodePortType,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("set_input_port_type")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1959648900,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.set_input_port_type (1959648900)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&typeName))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetInputPortCount implements VisualShaderGroup.set_input_port_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) SetInputPortCount(
+	count int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("set_input_port_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.set_input_port_count (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&count))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetInputPortCount implements VisualShaderGroup.get_input_port_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *VisualShaderGroupImpl) GetInputPortCount() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("get_input_port_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.get_input_port_count (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetInputPortName implements VisualShaderGroup.get_input_port_name:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = String, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) GetInputPortName(
+	id int32,
+) String {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("get_input_port_name")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		844755477,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.get_input_port_name (844755477)")
+	}
+
+	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetInputPortType implements VisualShaderGroup.get_input_port_type:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::VisualShaderNode.PortType, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) GetInputPortType(
+	id int32,
+) VisualShaderNodePortType {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("get_input_port_type")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4102573379,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.get_input_port_type (4102573379)")
+	}
+
+	var ret VisualShaderNodePortType
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* InsertOutputPort implements VisualShaderGroup.insert_output_port:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = String, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) InsertOutputPort(
+	id int32,
+	typeName VisualShaderNodePortType,
+	name String,
+) String {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("insert_output_port")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3880595796,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.insert_output_port (3880595796)")
+	}
+
+	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 3
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&typeName))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[2])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* RemoveOutputPort implements VisualShaderGroup.remove_output_port:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) RemoveOutputPort(
+	id int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("remove_output_port")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.remove_output_port (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* MoveOutputPort implements VisualShaderGroup.move_output_port:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) MoveOutputPort(
+	from int32,
+	to int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("move_output_port")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3937882851,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.move_output_port (3937882851)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&from))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&to))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetOutputPortName implements VisualShaderGroup.set_output_port_name:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) SetOutputPortName(
+	id int32,
+	name String,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("set_output_port_name")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		501894301,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.set_output_port_name (501894301)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetOutputPortType implements VisualShaderGroup.set_output_port_type:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) SetOutputPortType(
+	id int32,
+	typeName VisualShaderNodePortType,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("set_output_port_type")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1959648900,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.set_output_port_type (1959648900)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&typeName))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetOutputPortCount implements VisualShaderGroup.set_output_port_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) SetOutputPortCount(
+	count int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("set_output_port_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.set_output_port_count (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&count))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetOutputPortCount implements VisualShaderGroup.get_output_port_count:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *VisualShaderGroupImpl) GetOutputPortCount() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("get_output_port_count")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.get_output_port_count (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetOutputPortName implements VisualShaderGroup.get_output_port_name:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = String, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) GetOutputPortName(
+	id int32,
+) String {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("get_output_port_name")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		844755477,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.get_output_port_name (844755477)")
+	}
+
+	var ret String
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetOutputPortType implements VisualShaderGroup.get_output_port_type:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::VisualShaderNode.PortType, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) GetOutputPortType(
+	id int32,
+) VisualShaderNodePortType {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("get_output_port_type")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4102573379,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.get_output_port_type (4102573379)")
+	}
+
+	var ret VisualShaderNodePortType
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* AddNode implements VisualShaderGroup.add_node:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) AddNode(
+	node RefVisualShaderNode,
+	position Vector2,
+	id int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("add_node")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3625527446,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.add_node (3625527446)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 3
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(node)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&position))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[2])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetNode implements VisualShaderGroup.get_node:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = VisualShaderNode, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) GetNode(
+	id int32,
+) RefVisualShaderNode {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("get_node")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1177927464,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.get_node (1177927464)")
+	}
+
+	var ret VisualShaderNodeImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefVisualShaderNodeGDExtensionReturnOwner(resolveGoStructObjectReturn[VisualShaderNode](&ret))
+}
+
+/* SetNodePosition implements VisualShaderGroup.set_node_position:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) SetNodePosition(
+	id int32,
+	position Vector2,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("set_node_position")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		163021252,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.set_node_position (163021252)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&position))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetNodePosition implements VisualShaderGroup.get_node_position:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = Vector2, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) GetNodePosition(
+	id int32,
+) Vector2 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("get_node_position")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2299179447,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.get_node_position (2299179447)")
+	}
+
+	var ret Vector2
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetNodeList implements VisualShaderGroup.get_node_list:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = PackedInt32Array, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) GetNodeList() PackedInt32Array {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("get_node_list")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1930428628,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.get_node_list (1930428628)")
+	}
+
+	var ret PackedInt32Array
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetValidNodeId implements VisualShaderGroup.get_valid_node_id:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = int, return_meta = int32
+ */
+func (cx *VisualShaderGroupImpl) GetValidNodeId() int32 {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("get_valid_node_id")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3905245786,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.get_valid_node_id (3905245786)")
+	}
+
+	var ret int32
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* RemoveNode implements VisualShaderGroup.remove_node:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) RemoveNode(
+	id int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("remove_node")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.remove_node (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* ReplaceNode implements VisualShaderGroup.replace_node:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) ReplaceNode(
+	id int32,
+	new_class StringName,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("replace_node")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3780747571,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.replace_node (3780747571)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&new_class))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsNodeConnection implements VisualShaderGroup.is_node_connection:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) IsNodeConnection(
+	from_node int32,
+	from_port int32,
+	to_node int32,
+	to_port int32,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("is_node_connection")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1701679529,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.is_node_connection (1701679529)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 4
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&from_node))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&from_port))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&to_node))
+	pinner.Pin(argPtrSlice[2])
+	argPtrSlice[3] = (GDExtensionConstTypePtr)(unsafe.Pointer(&to_port))
+	pinner.Pin(argPtrSlice[3])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* CanConnectNodes implements VisualShaderGroup.can_connect_nodes:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) CanConnectNodes(
+	from_node int32,
+	from_port int32,
+	to_node int32,
+	to_port int32,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("can_connect_nodes")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1701679529,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.can_connect_nodes (1701679529)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 4
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&from_node))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&from_port))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&to_node))
+	pinner.Pin(argPtrSlice[2])
+	argPtrSlice[3] = (GDExtensionConstTypePtr)(unsafe.Pointer(&to_port))
+	pinner.Pin(argPtrSlice[3])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* ConnectNodes implements VisualShaderGroup.connect_nodes:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = enum::Error, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) ConnectNodes(
+	from_node int32,
+	from_port int32,
+	to_node int32,
+	to_port int32,
+) Error {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("connect_nodes")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3684568301,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.connect_nodes (3684568301)")
+	}
+
+	var ret Error
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 4
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&from_node))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&from_port))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&to_node))
+	pinner.Pin(argPtrSlice[2])
+	argPtrSlice[3] = (GDExtensionConstTypePtr)(unsafe.Pointer(&to_port))
+	pinner.Pin(argPtrSlice[3])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* DisconnectNodes implements VisualShaderGroup.disconnect_nodes:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) DisconnectNodes(
+	from_node int32,
+	from_port int32,
+	to_node int32,
+	to_port int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("disconnect_nodes")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4275841770,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.disconnect_nodes (4275841770)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 4
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&from_node))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&from_port))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&to_node))
+	pinner.Pin(argPtrSlice[2])
+	argPtrSlice[3] = (GDExtensionConstTypePtr)(unsafe.Pointer(&to_port))
+	pinner.Pin(argPtrSlice[3])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* ConnectNodesForced implements VisualShaderGroup.connect_nodes_forced:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) ConnectNodesForced(
+	from_node int32,
+	from_port int32,
+	to_node int32,
+	to_port int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("connect_nodes_forced")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		4275841770,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.connect_nodes_forced (4275841770)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 4
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&from_node))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&from_port))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&to_node))
+	pinner.Pin(argPtrSlice[2])
+	argPtrSlice[3] = (GDExtensionConstTypePtr)(unsafe.Pointer(&to_port))
+	pinner.Pin(argPtrSlice[3])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetNodeConnections implements VisualShaderGroup.get_node_connections:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = typedarray::Dictionary, return_meta =
+ */
+func (cx *VisualShaderGroupImpl) GetNodeConnections() Dictionary {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("get_node_connections")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3995934104,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.get_node_connections (3995934104)")
+	}
+
+	var ret Dictionary
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* AttachNodeToFrame implements VisualShaderGroup.attach_node_to_frame:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) AttachNodeToFrame(
+	id int32,
+	frame int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("attach_node_to_frame")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3937882851,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.attach_node_to_frame (3937882851)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&frame))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* DetachNodeFromFrame implements VisualShaderGroup.detach_node_from_frame:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderGroupImpl) DetachNodeFromFrame(
+	id int32,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderGroup")
+	methodName := NewStringNameWithLatin1Chars("detach_node_from_frame")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1286410249,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderGroup.detach_node_from_frame (1286410249)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&id))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 type VisualShaderNodeImpl struct {
 	ResourceImpl
 }
@@ -655386,6 +671352,125 @@ func NewVisualShaderNodeGlobalExpressionWithGodotOwnerObject(owner *GodotObject)
 	return NewRefVisualShaderNodeGlobalExpressionGDExtensionIternalConstructor(inst)
 }
 
+type VisualShaderNodeGroupImpl struct {
+	VisualShaderNodeImpl
+}
+
+func NewGDExtensionClassFromVisualShaderNodeGroupOwner(owner *GodotObject) GDExtensionClass {
+	inst := &VisualShaderNodeGroupImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *VisualShaderNodeGroupImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewVisualShaderNodeGroupWithGodotOwnerObject(owner *GodotObject) RefVisualShaderNodeGroup {
+	inst := &VisualShaderNodeGroupImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefVisualShaderNodeGroupGDExtensionIternalConstructor(inst)
+}
+
+// section: methods
+func (cx *VisualShaderNodeGroupImpl) GetClassName() string {
+	return "VisualShaderNodeGroup"
+}
+
+func (cx *VisualShaderNodeGroupImpl) GetParentClassName() string {
+	return "VisualShaderNode"
+}
+
+/* SetGroup implements VisualShaderNodeGroup.set_group:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *VisualShaderNodeGroupImpl) SetGroup(
+	group RefVisualShaderGroup,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderNodeGroup")
+	methodName := NewStringNameWithLatin1Chars("set_group")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3093265740,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderNodeGroup.set_group (3093265740)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+
+	var argObj_0 GDExtensionObjectPtr
+	argObj_0 = RefArgPtr(group)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_0))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetGroup implements VisualShaderNodeGroup.get_group:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = VisualShaderGroup, return_meta =
+ */
+func (cx *VisualShaderNodeGroupImpl) GetGroup() RefVisualShaderGroup {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("VisualShaderNodeGroup")
+	methodName := NewStringNameWithLatin1Chars("get_group")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1230504110,
+	)
+	if fn == nil {
+		panic("could not find method function VisualShaderNodeGroup.get_group (1230504110)")
+	}
+
+	var ret VisualShaderGroupImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefVisualShaderGroupGDExtensionReturnOwner(resolveGoStructObjectReturn[VisualShaderGroup](&ret))
+}
+
 type VisualShaderNodeGroupBaseImpl struct {
 	VisualShaderNodeResizableBaseImpl
 }
@@ -656299,6 +672384,58 @@ func (cx *VisualShaderNodeGroupBaseImpl) GetFreeOutputPortId() int32 {
 	pinner.Pin(cArgs)
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return ret
+}
+
+type VisualShaderNodeGroupInputImpl struct {
+	VisualShaderNodeImpl
+}
+
+func NewGDExtensionClassFromVisualShaderNodeGroupInputOwner(owner *GodotObject) GDExtensionClass {
+	inst := &VisualShaderNodeGroupInputImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *VisualShaderNodeGroupInputImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewVisualShaderNodeGroupInputWithGodotOwnerObject(owner *GodotObject) RefVisualShaderNodeGroupInput {
+	inst := &VisualShaderNodeGroupInputImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefVisualShaderNodeGroupInputGDExtensionIternalConstructor(inst)
+}
+
+type VisualShaderNodeGroupOutputImpl struct {
+	VisualShaderNodeImpl
+}
+
+func NewGDExtensionClassFromVisualShaderNodeGroupOutputOwner(owner *GodotObject) GDExtensionClass {
+	inst := &VisualShaderNodeGroupOutputImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return (GDExtensionClass)(inst)
+}
+
+// IsNil reports whether this wrapper pointer is nil. Declared on the outer
+// pointer type of every generated class: a call promoted through the
+// embedded parent faults on a typed nil while Go addresses the embedded
+// field, before any method body can run.
+func (cx *VisualShaderNodeGroupOutputImpl) IsNil() bool {
+	return cx == nil
+}
+
+func NewVisualShaderNodeGroupOutputWithGodotOwnerObject(owner *GodotObject) RefVisualShaderNodeGroupOutput {
+	inst := &VisualShaderNodeGroupOutputImpl{}
+	inst.Owner = owner
+	pnr.Pin(inst)
+	return NewRefVisualShaderNodeGroupOutputGDExtensionIternalConstructor(inst)
 }
 
 type VisualShaderNodeIfImpl struct {
@@ -669862,6 +685999,87 @@ func (cx *WebXRInterfaceImpl) GetRequestedReferenceSpaceTypes() String {
 	return ret
 }
 
+/* SetDisableWebxrLayers implements WebXRInterface.set_disable_webxr_layers:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *WebXRInterfaceImpl) SetDisableWebxrLayers(
+	disable bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("WebXRInterface")
+	methodName := NewStringNameWithLatin1Chars("set_disable_webxr_layers")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function WebXRInterface.set_disable_webxr_layers (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&disable))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetDisableWebxrLayers implements WebXRInterface.get_disable_webxr_layers:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *WebXRInterfaceImpl) GetDisableWebxrLayers() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("WebXRInterface")
+	methodName := NewStringNameWithLatin1Chars("get_disable_webxr_layers")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function WebXRInterface.get_disable_webxr_layers (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* IsInputSourceActive implements WebXRInterface.is_input_source_active:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = bool, return_meta =
@@ -671201,6 +687419,87 @@ func (cx *WindowImpl) GetOutputMaxLinearValue() float32 {
 	return ret
 }
 
+/* SetFullscreenShortcutEnabled implements Window.set_fullscreen_shortcut_enabled:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *WindowImpl) SetFullscreenShortcutEnabled(
+	enabled bool,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Window")
+	methodName := NewStringNameWithLatin1Chars("set_fullscreen_shortcut_enabled")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2586408642,
+	)
+	if fn == nil {
+		panic("could not find method function Window.set_fullscreen_shortcut_enabled (2586408642)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&enabled))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* IsFullscreenShortcutEnabled implements Window.is_fullscreen_shortcut_enabled:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *WindowImpl) IsFullscreenShortcutEnabled() bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Window")
+	methodName := NewStringNameWithLatin1Chars("is_fullscreen_shortcut_enabled")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		36873697,
+	)
+	if fn == nil {
+		panic("could not find method function Window.is_fullscreen_shortcut_enabled (36873697)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 /* IsMaximizeAllowed implements Window.is_maximize_allowed:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = bool, return_meta =
@@ -672109,6 +688408,47 @@ func (cx *WindowImpl) SetImePosition(
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
 	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&position))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* SetImeRect implements Window.set_ime_rect:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *WindowImpl) SetImeRect(
+	rect Rect2i,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Window")
+	methodName := NewStringNameWithLatin1Chars("set_ime_rect")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1763793166,
+	)
+	if fn == nil {
+		panic("could not find method function Window.set_ime_rect (1763793166)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&rect))
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
@@ -673552,6 +689892,53 @@ func (cx *WindowImpl) AddThemeConstantOverride(
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 }
 
+/* AddThemeSoundOverride implements Window.add_theme_sound_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *WindowImpl) AddThemeSoundOverride(
+	name StringName,
+	sound RefAudioStream,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Window")
+	methodName := NewStringNameWithLatin1Chars("add_theme_sound_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3407455952,
+	)
+	if fn == nil {
+		panic("could not find method function Window.add_theme_sound_override (3407455952)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+
+	var argObj_1 GDExtensionObjectPtr
+	argObj_1 = RefArgPtr(sound)
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&argObj_1))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
 /* RemoveThemeIconOverride implements Window.remove_theme_icon_override:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = , return_meta =
@@ -673783,6 +690170,47 @@ func (cx *WindowImpl) RemoveThemeConstantOverride(
 	)
 	if fn == nil {
 		panic("could not find method function Window.remove_theme_constant_override (3304788590)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* RemoveThemeSoundOverride implements Window.remove_theme_sound_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *WindowImpl) RemoveThemeSoundOverride(
+	name StringName,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Window")
+	methodName := NewStringNameWithLatin1Chars("remove_theme_sound_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3304788590,
+	)
+	if fn == nil {
+		panic("could not find method function Window.remove_theme_sound_override (3304788590)")
 	}
 
 	retPtr := (GDExtensionTypePtr)(nullptr)
@@ -674080,6 +690508,53 @@ func (cx *WindowImpl) GetThemeConstant(
 	return ret
 }
 
+/* GetThemeSound implements Window.get_theme_sound:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = AudioStream, return_meta =
+ */
+func (cx *WindowImpl) GetThemeSound(
+	name StringName,
+	theme_type StringName,
+) RefAudioStream {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Window")
+	methodName := NewStringNameWithLatin1Chars("get_theme_sound")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		1579966710,
+	)
+	if fn == nil {
+		panic("could not find method function Window.get_theme_sound (1579966710)")
+	}
+
+	var ret AudioStreamImpl
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&theme_type))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return NewRefAudioStreamGDExtensionReturnOwner(resolveGoStructObjectReturn[AudioStream](&ret))
+}
+
 /* HasThemeIconOverride implements Window.has_theme_icon_override:
  * is_vararg = false, is_static = false, is_virtual = false,
  * return_type = bool, return_meta =
@@ -674326,6 +690801,50 @@ func (cx *WindowImpl) HasThemeConstantOverride(
 	)
 	if fn == nil {
 		panic("could not find method function Window.has_theme_constant_override (2619796661)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* HasThemeSoundOverride implements Window.has_theme_sound_override:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *WindowImpl) HasThemeSoundOverride(
+	name StringName,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Window")
+	methodName := NewStringNameWithLatin1Chars("has_theme_sound_override")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2619796661,
+	)
+	if fn == nil {
+		panic("could not find method function Window.has_theme_sound_override (2619796661)")
 	}
 
 	var ret bool
@@ -674606,6 +691125,53 @@ func (cx *WindowImpl) HasThemeConstant(
 	)
 	if fn == nil {
 		panic("could not find method function Window.has_theme_constant (866386512)")
+	}
+
+	var ret bool
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 2
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&name))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&theme_type))
+	pinner.Pin(argPtrSlice[1])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* HasThemeSound implements Window.has_theme_sound:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = bool, return_meta =
+ */
+func (cx *WindowImpl) HasThemeSound(
+	name StringName,
+	theme_type StringName,
+) bool {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("Window")
+	methodName := NewStringNameWithLatin1Chars("has_theme_sound")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		866386512,
+	)
+	if fn == nil {
+		panic("could not find method function Window.has_theme_sound (866386512)")
 	}
 
 	var ret bool
@@ -679140,6 +695706,96 @@ func NewXRCamera3DWithGodotOwnerObject(owner *GodotObject) XRCamera3D {
 	return inst
 }
 
+// section: methods
+func (cx *XRCamera3DImpl) GetClassName() string {
+	return "XRCamera3D"
+}
+
+func (cx *XRCamera3DImpl) GetParentClassName() string {
+	return "Camera3D"
+}
+
+/* SetTracker implements XRCamera3D.set_tracker:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = , return_meta =
+ */
+func (cx *XRCamera3DImpl) SetTracker(
+	tracker_name StringName,
+) {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("XRCamera3D")
+	methodName := NewStringNameWithLatin1Chars("set_tracker")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		3304788590,
+	)
+	if fn == nil {
+		panic("could not find method function XRCamera3D.set_tracker (3304788590)")
+	}
+
+	retPtr := (GDExtensionTypePtr)(nullptr)
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&tracker_name))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetTracker implements XRCamera3D.get_tracker:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = StringName, return_meta =
+ */
+func (cx *XRCamera3DImpl) GetTracker() StringName {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("XRCamera3D")
+	methodName := NewStringNameWithLatin1Chars("get_tracker")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2002593661,
+	)
+	if fn == nil {
+		panic("could not find method function XRCamera3D.get_tracker (2002593661)")
+	}
+
+	var ret StringName
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 0
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
 type XRController3DImpl struct {
 	XRNode3DImpl
 }
@@ -681625,6 +698281,103 @@ func (cx *XRInterfaceImpl) StopPassthrough() {
 	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
 	pinner.Pin(cArgs)
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+}
+
+/* GetCameraProjections implements XRInterface.get_camera_projections:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = typedarray::Projection, return_meta =
+ */
+func (cx *XRInterfaceImpl) GetCameraProjections(
+	tracker_name StringName,
+	aspect float64,
+	near float64,
+	far float64,
+) Projection {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("XRInterface")
+	methodName := NewStringNameWithLatin1Chars("get_camera_projections")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2969235509,
+	)
+	if fn == nil {
+		panic("could not find method function XRInterface.get_camera_projections (2969235509)")
+	}
+
+	var ret Projection
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 4
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&tracker_name))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&aspect))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&near))
+	pinner.Pin(argPtrSlice[2])
+	argPtrSlice[3] = (GDExtensionConstTypePtr)(unsafe.Pointer(&far))
+	pinner.Pin(argPtrSlice[3])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetCameraOffsets implements XRInterface.get_camera_offsets:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = typedarray::Transform3D, return_meta =
+ */
+func (cx *XRInterfaceImpl) GetCameraOffsets(
+	tracker_name StringName,
+) Transform3D {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("XRInterface")
+	methodName := NewStringNameWithLatin1Chars("get_camera_offsets")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		689397652,
+	)
+	if fn == nil {
+		panic("could not find method function XRInterface.get_camera_offsets (689397652)")
+	}
+
+	var ret Transform3D
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&tracker_name))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
 }
 
 /* GetTransformForView implements XRInterface.get_transform_for_view:
@@ -684666,6 +701419,103 @@ func (cx *XRServerImpl) GetTracker(
 	pinner.Pin(argPtrSlice[0])
 	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
 	return NewRefXRTrackerGDExtensionReturnOwner(resolveGoStructObjectReturn[XRTracker](&ret))
+}
+
+/* GetCameraProjections implements XRServer.get_camera_projections:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = typedarray::Projection, return_meta =
+ */
+func (cx *XRServerImpl) GetCameraProjections(
+	tracker_name StringName,
+	aspect float64,
+	near float64,
+	far float64,
+) Projection {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("XRServer")
+	methodName := NewStringNameWithLatin1Chars("get_camera_projections")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		2969235509,
+	)
+	if fn == nil {
+		panic("could not find method function XRServer.get_camera_projections (2969235509)")
+	}
+
+	var ret Projection
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 4
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&tracker_name))
+	pinner.Pin(argPtrSlice[0])
+	argPtrSlice[1] = (GDExtensionConstTypePtr)(unsafe.Pointer(&aspect))
+	pinner.Pin(argPtrSlice[1])
+	argPtrSlice[2] = (GDExtensionConstTypePtr)(unsafe.Pointer(&near))
+	pinner.Pin(argPtrSlice[2])
+	argPtrSlice[3] = (GDExtensionConstTypePtr)(unsafe.Pointer(&far))
+	pinner.Pin(argPtrSlice[3])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
+}
+
+/* GetCameraOffsets implements XRServer.get_camera_offsets:
+ * is_vararg = false, is_static = false, is_virtual = false,
+ * return_type = typedarray::Transform3D, return_meta =
+ */
+func (cx *XRServerImpl) GetCameraOffsets(
+	tracker_name StringName,
+) Transform3D {
+	// Call-scoped pinner. The engine reads the pointer values handed to it below
+	// synchronously and keeps no reference to the Go cells behind them, so every
+	// pin made in this body is released when the call returns. Anything the
+	// engine retains past the call is pinned at registration time on the package
+	// pinner, never here. Registered first, so LIFO runs it last, after the
+	// variant Destroy()s.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+
+	className := getCachedClassName("XRServer")
+	methodName := NewStringNameWithLatin1Chars("get_camera_offsets")
+	defer methodName.Destroy()
+	fn := CallFunc_GDExtensionInterfaceClassdbGetMethodBind(
+		className.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		methodName.AsGDExtensionConstStringNamePtrPinned(&pinner),
+		689397652,
+	)
+	if fn == nil {
+		panic("could not find method function XRServer.get_camera_offsets (689397652)")
+	}
+
+	var ret Transform3D
+	retPtr := (GDExtensionTypePtr)(unsafe.Pointer(&ret))
+
+	pinner.Pin(retPtr)
+	cOwner := cx.AsGDExtensionObjectPtr()
+	pinner.Pin(cOwner)
+	callArgCount := 1
+	argPtrSlice := make([]GDExtensionConstTypePtr, int(callArgCount))
+	cArgs := (*GDExtensionConstTypePtr)(unsafe.SliceData(argPtrSlice))
+	pinner.Pin(cArgs)
+	argPtrSlice[0] = (GDExtensionConstTypePtr)(unsafe.Pointer(&tracker_name))
+	pinner.Pin(argPtrSlice[0])
+	CallFunc_GDExtensionInterfaceObjectMethodBindPtrcall(fn, cOwner, cArgs, retPtr)
+	return ret
 }
 
 /* GetPrimaryInterface implements XRServer.get_primary_interface:

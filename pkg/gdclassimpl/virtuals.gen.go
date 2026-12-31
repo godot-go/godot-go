@@ -126,6 +126,11 @@ type OpenXRSpatialComponentDataVirtuals interface {
 	V_OpenXRSpatialComponentData_GetComponentType() uint64
 }
 
+// OpenXRStructureBaseVirtuals declares the Category-A virtual surface of Godot class OpenXRStructureBase.
+type OpenXRStructureBaseVirtuals interface {
+	V_OpenXRStructureBase_GetHeader(next uint64) uint64
+}
+
 // PacketPeerExtensionVirtuals declares the Category-A virtual surface of Godot class PacketPeerExtension.
 type PacketPeerExtensionVirtuals interface {
 	V_PacketPeerExtension_GetPacket(r_buffer **uint8, r_buffer_size *Int32T) Error
@@ -352,6 +357,7 @@ type PhysicsServer3DExtensionVirtuals interface {
 	V_PhysicsServer3DExtension_ConeTwistJointGetParam(joint RID, param PhysicsServer3DConeTwistJointParam) float32
 	V_PhysicsServer3DExtension_Generic6DofJointGetParam(joint RID, axis Vector3Axis, param PhysicsServer3DG6DOFJointAxisParam) float32
 	V_PhysicsServer3DExtension_Generic6DofJointGetFlag(joint RID, axis Vector3Axis, flag PhysicsServer3DG6DOFJointAxisFlag) bool
+	V_PhysicsServer3DExtension_Generic6DofJointGetAngularTargetRotation(joint RID) Quaternion
 	V_PhysicsServer3DExtension_JointGetType(joint RID) PhysicsServer3DJointType
 	V_PhysicsServer3DExtension_JointGetSolverPriority(joint RID) int32
 	V_PhysicsServer3DExtension_JointIsDisabledCollisionsBetweenBodies(joint RID) bool
@@ -426,6 +432,7 @@ type SyntaxHighlighterVirtuals interface {
 type TextServerExtensionVirtuals interface {
 	V_TextServerExtension_HasFeature(feature TextServerFeature) bool
 	V_TextServerExtension_GetName() String
+	V_TextServerExtension_GetShortName() String
 	V_TextServerExtension_GetFeatures() int64
 	V_TextServerExtension_Has(rid RID) bool
 	V_TextServerExtension_LoadSupportData(filename String) bool
@@ -693,6 +700,8 @@ type XRInterfaceExtensionVirtuals interface {
 	V_XRInterfaceExtension_GetPlayArea() PackedVector3Array
 	V_XRInterfaceExtension_GetRenderTargetSize() Vector2
 	V_XRInterfaceExtension_GetViewCount() uint32
+	V_XRInterfaceExtension_GetCameraProjections(tracker_name StringName, aspect float64, z_near float64, z_far float64) Projection
+	V_XRInterfaceExtension_GetCameraOffsets(tracker_name StringName) Transform3D
 	V_XRInterfaceExtension_GetTransformForView(view uint32, cam_transform Transform3D) Transform3D
 	V_XRInterfaceExtension_GetProjectionForView(view uint32, aspect float64, z_near float64, z_far float64) PackedFloat64Array
 	V_XRInterfaceExtension_GetTrackingStatus() XRInterfaceTrackingStatus

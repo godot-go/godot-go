@@ -131,7 +131,7 @@ Virtuals are invoked through the GDExtension `get_virtual_call_data2` / `call_vi
 
 ### Generated virtual surface catalog
 
-`extension_api.json` declares 1437 virtual methods across 106 classes. Code generation emits a declaration-only interface for each class with Category-A virtuals (non-void return and a plain wrapper on the same class hierarchy — the subset whose result the engine consumes through that wrapper):
+`extension_api.json` declares 1449 virtual methods across 106 classes. Code generation emits a declaration-only interface for each class with Category-A virtuals (non-void return and a plain wrapper on the same class hierarchy — the subset whose result the engine consumes through that wrapper):
 
 ```go
 // pkg/gdclassimpl/virtuals.gen.go

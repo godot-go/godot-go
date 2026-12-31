@@ -4485,11 +4485,11 @@ func CallFunc_GDExtensionInterfaceObjectGetScriptInstance(
 
 func CallFunc_GDExtensionInterfaceObjectSetScriptInstance(
 	p_object GDExtensionObjectPtr,
-	p_script_instance GDExtensionScriptInstanceDataPtr,
+	p_script_instance GDExtensionScriptInstancePtr,
 ) {
 	arg0 := (C.GDExtensionInterfaceObjectSetScriptInstance)(FFI.ObjectSetScriptInstance)
 	arg1 := (C.GDExtensionObjectPtr)(p_object)
-	arg2 := (C.GDExtensionScriptInstanceDataPtr)(p_script_instance)
+	arg2 := (C.GDExtensionScriptInstancePtr)(p_script_instance)
 
 	log.Debug("called C.cgo_callfn_GDExtensionInterfaceObjectSetScriptInstance")
 

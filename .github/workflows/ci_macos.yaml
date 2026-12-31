@@ -55,12 +55,12 @@ jobs:
 
       - run: go version
 
-      - name: Install Godot 4.7 stable
+      - name: Install Godot 4.8 stable
         run: |
           # curl rather than wget: macOS runners ship no wget, and curl does not
           # set the quarantine attribute a browser download would.
           curl -fsSL -o godot.zip \
-            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_macos.universal.zip
+            https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_macos.universal.zip
           unzip -q godot.zip
           xattr -dr com.apple.quarantine Godot.app || true
           ls -alh Godot.app/Contents/MacOS/

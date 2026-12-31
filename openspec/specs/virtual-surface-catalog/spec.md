@@ -9,7 +9,7 @@ The repository SHALL contain a checked-in census derived from `extension_api.jso
 
 #### Scenario: Census counts match the API surface
 - **WHEN** the codegen completeness test re-derives the classification from `godot_headers/extension_api.json`
-- **THEN** the census total equals the number of `is_virtual` entries (1437 today) and every entry appears in exactly one category
+- **THEN** the census total equals the number of `is_virtual` entries (1449 today) and every entry appears in exactly one category
 
 ### Requirement: Generated Interfaces Declare The Virtual Surface With Exact Signatures
 For every class in `extension_api.json` declaring Category-A virtuals, code generation SHALL emit an interface on that class's generated layer declaring each virtual under the qualified convention (`V_<ClassName>_<MethodName>`) with Godot's exact parameter and return types.

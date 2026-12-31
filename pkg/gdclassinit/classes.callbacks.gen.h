@@ -346,6 +346,58 @@ extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_
 extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
 extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
 
+void *cgo_gdextension_class_binding_create_callback_AnimationNodeObserver(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_AnimationNodeObserver(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_AnimationNodeObserver(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_AnimationNodeObserver;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_AnimationNodeObserverBlendSpace(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_AnimationNodeObserverBlendSpace(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_AnimationNodeObserverBlendSpace(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_AnimationNodeObserverBlendSpace;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_AnimationNodeObserverOneShot(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_AnimationNodeObserverOneShot(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_AnimationNodeObserverOneShot(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_AnimationNodeObserverOneShot;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_AnimationNodeObserverTransition(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_AnimationNodeObserverTransition(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_AnimationNodeObserverTransition(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_AnimationNodeObserverTransition;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
 void *cgo_gdextension_class_binding_create_callback_AnimationNodeOneShot(void *p_token, void *p_instance);
 void cgo_gdextension_class_binding_free_callback_AnimationNodeOneShot(void *p_token, void *p_instance, void *p_binding);
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_AnimationNodeOneShot(void *p_token, void *p_instance, GDExtensionBool p_reference);
@@ -1482,6 +1534,19 @@ void cgo_gdextension_class_binding_free_callback_BoneMap(void *p_token, void *p_
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_BoneMap(void *p_token, void *p_instance, GDExtensionBool p_reference);
 
 // extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_BoneMap;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_BoneSpaceAdjuster3D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_BoneSpaceAdjuster3D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_BoneSpaceAdjuster3D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_BoneSpaceAdjuster3D;
 
 /* The Go callbacks receive/return packed cgo.Handle values as integers: the
    binding slot carries a Handle, and a small integer in a GC pointer slot is
@@ -3791,6 +3856,32 @@ extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_
 extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
 extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
 
+void *cgo_gdextension_class_binding_create_callback_FuzzySearch(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_FuzzySearch(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_FuzzySearch(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_FuzzySearch;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_FuzzySearchMatch(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_FuzzySearchMatch(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_FuzzySearchMatch(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_FuzzySearchMatch;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
 void *cgo_gdextension_class_binding_create_callback_GDExtension(void *p_token, void *p_instance);
 void cgo_gdextension_class_binding_free_callback_GDExtension(void *p_token, void *p_instance, void *p_binding);
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_GDExtension(void *p_token, void *p_instance, GDExtensionBool p_reference);
@@ -5442,6 +5533,19 @@ extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_
 extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
 extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
 
+void *cgo_gdextension_class_binding_create_callback_LineBase3D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_LineBase3D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_LineBase3D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_LineBase3D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
 void *cgo_gdextension_class_binding_create_callback_LineEdit(void *p_token, void *p_instance);
 void cgo_gdextension_class_binding_free_callback_LineEdit(void *p_token, void *p_instance, void *p_binding);
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_LineEdit(void *p_token, void *p_instance, GDExtensionBool p_reference);
@@ -6638,6 +6742,19 @@ extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_
 extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
 extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
 
+void *cgo_gdextension_class_binding_create_callback_OpenXRFoveatedInsetViewport(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_OpenXRFoveatedInsetViewport(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_OpenXRFoveatedInsetViewport(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_OpenXRFoveatedInsetViewport;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
 void *cgo_gdextension_class_binding_create_callback_OpenXRFrameSynthesisExtension(void *p_token, void *p_instance);
 void cgo_gdextension_class_binding_free_callback_OpenXRFrameSynthesisExtension(void *p_token, void *p_instance, void *p_binding);
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_OpenXRFrameSynthesisExtension(void *p_token, void *p_instance, GDExtensionBool p_reference);
@@ -7132,6 +7249,45 @@ extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_
 extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
 extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
 
+void *cgo_gdextension_class_binding_create_callback_OpenXRSpatialContainerExtension(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_OpenXRSpatialContainerExtension(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_OpenXRSpatialContainerExtension(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_OpenXRSpatialContainerExtension;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_OpenXRSpatialContainerSelfRenderingExtension(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_OpenXRSpatialContainerSelfRenderingExtension(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_OpenXRSpatialContainerSelfRenderingExtension(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_OpenXRSpatialContainerSelfRenderingExtension;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_OpenXRSpatialContainerState(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_OpenXRSpatialContainerState(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_OpenXRSpatialContainerState(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_OpenXRSpatialContainerState;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
 void *cgo_gdextension_class_binding_create_callback_OpenXRSpatialContextPersistenceConfig(void *p_token, void *p_instance);
 void cgo_gdextension_class_binding_free_callback_OpenXRSpatialContextPersistenceConfig(void *p_token, void *p_instance, void *p_binding);
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_OpenXRSpatialContextPersistenceConfig(void *p_token, void *p_instance, GDExtensionBool p_reference);
@@ -7613,6 +7769,58 @@ extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_
 extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
 extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
 
+void *cgo_gdextension_class_binding_create_callback_PhysicsCastMotionResult2D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_PhysicsCastMotionResult2D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsCastMotionResult2D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsCastMotionResult2D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsCastMotionResult3D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_PhysicsCastMotionResult3D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsCastMotionResult3D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsCastMotionResult3D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsCollideShapeResult2D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_PhysicsCollideShapeResult2D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsCollideShapeResult2D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsCollideShapeResult2D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsCollideShapeResult3D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_PhysicsCollideShapeResult3D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsCollideShapeResult3D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsCollideShapeResult3D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
 void *cgo_gdextension_class_binding_create_callback_PhysicsDirectBodyState2D(void *p_token, void *p_instance);
 void cgo_gdextension_class_binding_free_callback_PhysicsDirectBodyState2D(void *p_token, void *p_instance, void *p_binding);
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsDirectBodyState2D(void *p_token, void *p_instance, GDExtensionBool p_reference);
@@ -7709,6 +7917,110 @@ void cgo_gdextension_class_binding_free_callback_PhysicsDirectSpaceState3DExtens
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsDirectSpaceState3DExtension(void *p_token, void *p_instance, GDExtensionBool p_reference);
 
 // extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsDirectSpaceState3DExtension;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsGetRestInfoResult2D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_PhysicsGetRestInfoResult2D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsGetRestInfoResult2D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsGetRestInfoResult2D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsGetRestInfoResult3D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_PhysicsGetRestInfoResult3D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsGetRestInfoResult3D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsGetRestInfoResult3D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsIntersectPointResult2D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_PhysicsIntersectPointResult2D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsIntersectPointResult2D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsIntersectPointResult2D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsIntersectPointResult3D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_PhysicsIntersectPointResult3D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsIntersectPointResult3D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsIntersectPointResult3D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsIntersectRayResult2D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_PhysicsIntersectRayResult2D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsIntersectRayResult2D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsIntersectRayResult2D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsIntersectRayResult3D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_PhysicsIntersectRayResult3D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsIntersectRayResult3D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsIntersectRayResult3D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsIntersectShapeResult2D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_PhysicsIntersectShapeResult2D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsIntersectShapeResult2D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsIntersectShapeResult2D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_PhysicsIntersectShapeResult3D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_PhysicsIntersectShapeResult3D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_PhysicsIntersectShapeResult3D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_PhysicsIntersectShapeResult3D;
 
 /* The Go callbacks receive/return packed cgo.Handle values as integers: the
    binding slot carries a Handle, and a small integer in a GC pointer slot is
@@ -9108,6 +9420,19 @@ extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_
 extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
 extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
 
+void *cgo_gdextension_class_binding_create_callback_ResourceImporterStreamedTexture(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_ResourceImporterStreamedTexture(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_ResourceImporterStreamedTexture(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_ResourceImporterStreamedTexture;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
 void *cgo_gdextension_class_binding_create_callback_ResourceImporterTexture(void *p_token, void *p_instance);
 void cgo_gdextension_class_binding_free_callback_ResourceImporterTexture(void *p_token, void *p_instance, void *p_binding);
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_ResourceImporterTexture(void *p_token, void *p_instance, GDExtensionBool p_reference);
@@ -9295,6 +9620,19 @@ void cgo_gdextension_class_binding_free_callback_SceneMultiplayer(void *p_token,
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_SceneMultiplayer(void *p_token, void *p_instance, GDExtensionBool p_reference);
 
 // extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_SceneMultiplayer;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_ScenePaint2DEditor(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_ScenePaint2DEditor(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_ScenePaint2DEditor(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_ScenePaint2DEditor;
 
 /* The Go callbacks receive/return packed cgo.Handle values as integers: the
    binding slot carries a Handle, and a small integer in a GC pointer slot is
@@ -10343,6 +10681,19 @@ extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_
 extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
 extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
 
+void *cgo_gdextension_class_binding_create_callback_StreamedTexture2D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_StreamedTexture2D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_StreamedTexture2D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_StreamedTexture2D;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
 void *cgo_gdextension_class_binding_create_callback_StyleBox(void *p_token, void *p_instance);
 void cgo_gdextension_class_binding_free_callback_StyleBox(void *p_token, void *p_instance, void *p_binding);
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_StyleBox(void *p_token, void *p_instance, GDExtensionBool p_reference);
@@ -10837,6 +11188,19 @@ extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_
 extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
 extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
 
+void *cgo_gdextension_class_binding_create_callback_TextureStreaming(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_TextureStreaming(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_TextureStreaming(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_TextureStreaming;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
 void *cgo_gdextension_class_binding_create_callback_Theme(void *p_token, void *p_instance);
 void cgo_gdextension_class_binding_free_callback_Theme(void *p_token, void *p_instance, void *p_binding);
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_Theme(void *p_token, void *p_instance, GDExtensionBool p_reference);
@@ -11024,6 +11388,19 @@ void cgo_gdextension_class_binding_free_callback_TouchScreenButton(void *p_token
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_TouchScreenButton(void *p_token, void *p_instance, GDExtensionBool p_reference);
 
 // extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_TouchScreenButton;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_Trail3D(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_Trail3D(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_Trail3D(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_Trail3D;
 
 /* The Go callbacks receive/return packed cgo.Handle values as integers: the
    binding slot carries a Handle, and a small integer in a GC pointer slot is
@@ -11513,6 +11890,19 @@ extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_
 extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
 extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
 
+void *cgo_gdextension_class_binding_create_callback_VisualShaderGroup(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_VisualShaderGroup(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShaderGroup(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_VisualShaderGroup;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
 void *cgo_gdextension_class_binding_create_callback_VisualShaderNode(void *p_token, void *p_instance);
 void cgo_gdextension_class_binding_free_callback_VisualShaderNode(void *p_token, void *p_instance, void *p_binding);
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShaderNode(void *p_token, void *p_instance, GDExtensionBool p_reference);
@@ -11903,11 +12293,50 @@ extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_
 extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
 extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
 
+void *cgo_gdextension_class_binding_create_callback_VisualShaderNodeGroup(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_VisualShaderNodeGroup(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGroup(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_VisualShaderNodeGroup;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
 void *cgo_gdextension_class_binding_create_callback_VisualShaderNodeGroupBase(void *p_token, void *p_instance);
 void cgo_gdextension_class_binding_free_callback_VisualShaderNodeGroupBase(void *p_token, void *p_instance, void *p_binding);
 GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGroupBase(void *p_token, void *p_instance, GDExtensionBool p_reference);
 
 // extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_VisualShaderNodeGroupBase;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_VisualShaderNodeGroupInput(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_VisualShaderNodeGroupInput(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGroupInput(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_VisualShaderNodeGroupInput;
+
+/* The Go callbacks receive/return packed cgo.Handle values as integers: the
+   binding slot carries a Handle, and a small integer in a GC pointer slot is
+   fatal under stack scans (openspec fix-instance-handle-lifecycle). */
+extern uintptr_t GoCallback_GDExtensionBindingCreate(char *p_type_name, void *p_token, void *p_instance);
+extern void GoCallback_GDExtensionBindingFree(char *p_type_name, void *p_token, void *p_instance, uintptr_t p_binding);
+extern GDExtensionBool GoCallback_GDExtensionBindingReference(char *p_type_name, void *p_token, void *p_instance, bool p_reference);
+
+void *cgo_gdextension_class_binding_create_callback_VisualShaderNodeGroupOutput(void *p_token, void *p_instance);
+void cgo_gdextension_class_binding_free_callback_VisualShaderNodeGroupOutput(void *p_token, void *p_instance, void *p_binding);
+GDExtensionBool cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGroupOutput(void *p_token, void *p_instance, GDExtensionBool p_reference);
+
+// extern GDExtensionInstanceBindingCallbacks ___binding_callbacks_VisualShaderNodeGroupOutput;
 
 /* The Go callbacks receive/return packed cgo.Handle values as integers: the
    binding slot carries a Handle, and a small integer in a GC pointer slot is

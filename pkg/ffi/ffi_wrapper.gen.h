@@ -870,7 +870,7 @@ cgo_callfn_GDExtensionInterfaceObjectGetScriptInstance(
 void cgo_callfn_GDExtensionInterfaceObjectSetScriptInstance(
     const GDExtensionInterfaceObjectSetScriptInstance fn,
     GDExtensionObjectPtr p_object,
-    GDExtensionScriptInstanceDataPtr p_script_instance);
+    GDExtensionScriptInstancePtr p_script_instance);
 void cgo_callfn_GDExtensionInterfaceCallableCustomCreate(
     const GDExtensionInterfaceCallableCustomCreate fn,
     GDExtensionUninitializedTypePtr r_callable,

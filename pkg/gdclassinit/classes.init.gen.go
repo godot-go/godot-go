@@ -174,6 +174,30 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_AnimationNodeExtension),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_AnimationNodeExtension),
 		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("AnimationNodeObserver",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_AnimationNodeObserver),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_AnimationNodeObserver),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_AnimationNodeObserver),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("AnimationNodeObserverBlendSpace",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_AnimationNodeObserverBlendSpace),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_AnimationNodeObserverBlendSpace),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_AnimationNodeObserverBlendSpace),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("AnimationNodeObserverOneShot",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_AnimationNodeObserverOneShot),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_AnimationNodeObserverOneShot),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_AnimationNodeObserverOneShot),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("AnimationNodeObserverTransition",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_AnimationNodeObserverTransition),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_AnimationNodeObserverTransition),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_AnimationNodeObserverTransition),
+		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("AnimationNodeOneShot",
 		NewGDExtensionInstanceBindingCallbacks(
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_AnimationNodeOneShot),
@@ -701,6 +725,12 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_BoneMap),
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_BoneMap),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_BoneMap),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("BoneSpaceAdjuster3D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_BoneSpaceAdjuster3D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_BoneSpaceAdjuster3D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_BoneSpaceAdjuster3D),
 		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("BoneTwistDisperser3D",
 		NewGDExtensionInstanceBindingCallbacks(
@@ -1764,6 +1794,18 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_FramebufferCacheRD),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_FramebufferCacheRD),
 		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("FuzzySearch",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_FuzzySearch),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_FuzzySearch),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_FuzzySearch),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("FuzzySearchMatch",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_FuzzySearchMatch),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_FuzzySearchMatch),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_FuzzySearchMatch),
+		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("GDExtension",
 		NewGDExtensionInstanceBindingCallbacks(
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_GDExtension),
@@ -2526,6 +2568,12 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_Line2D),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_Line2D),
 		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("LineBase3D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_LineBase3D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_LineBase3D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_LineBase3D),
+		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("LineEdit",
 		NewGDExtensionInstanceBindingCallbacks(
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_LineEdit),
@@ -3078,6 +3126,12 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_OpenXRExtensionWrapperExtension),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_OpenXRExtensionWrapperExtension),
 		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("OpenXRFoveatedInsetViewport",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_OpenXRFoveatedInsetViewport),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_OpenXRFoveatedInsetViewport),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_OpenXRFoveatedInsetViewport),
+		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("OpenXRFrameSynthesisExtension",
 		NewGDExtensionInstanceBindingCallbacks(
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_OpenXRFrameSynthesisExtension),
@@ -3306,6 +3360,24 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_OpenXRSpatialComponentPolygon2DList),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_OpenXRSpatialComponentPolygon2DList),
 		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("OpenXRSpatialContainerExtension",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_OpenXRSpatialContainerExtension),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_OpenXRSpatialContainerExtension),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_OpenXRSpatialContainerExtension),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("OpenXRSpatialContainerSelfRenderingExtension",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_OpenXRSpatialContainerSelfRenderingExtension),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_OpenXRSpatialContainerSelfRenderingExtension),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_OpenXRSpatialContainerSelfRenderingExtension),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("OpenXRSpatialContainerState",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_OpenXRSpatialContainerState),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_OpenXRSpatialContainerState),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_OpenXRSpatialContainerState),
+		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("OpenXRSpatialContextPersistenceConfig",
 		NewGDExtensionInstanceBindingCallbacks(
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_OpenXRSpatialContextPersistenceConfig),
@@ -3528,6 +3600,30 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsBody3D),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsBody3D),
 		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsCastMotionResult2D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsCastMotionResult2D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsCastMotionResult2D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsCastMotionResult2D),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsCastMotionResult3D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsCastMotionResult3D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsCastMotionResult3D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsCastMotionResult3D),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsCollideShapeResult2D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsCollideShapeResult2D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsCollideShapeResult2D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsCollideShapeResult2D),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsCollideShapeResult3D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsCollideShapeResult3D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsCollideShapeResult3D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsCollideShapeResult3D),
+		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsDirectBodyState2D",
 		NewGDExtensionInstanceBindingCallbacks(
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsDirectBodyState2D),
@@ -3575,6 +3671,54 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsDirectSpaceState3DExtension),
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsDirectSpaceState3DExtension),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsDirectSpaceState3DExtension),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsGetRestInfoResult2D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsGetRestInfoResult2D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsGetRestInfoResult2D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsGetRestInfoResult2D),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsGetRestInfoResult3D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsGetRestInfoResult3D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsGetRestInfoResult3D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsGetRestInfoResult3D),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsIntersectPointResult2D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsIntersectPointResult2D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsIntersectPointResult2D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsIntersectPointResult2D),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsIntersectPointResult3D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsIntersectPointResult3D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsIntersectPointResult3D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsIntersectPointResult3D),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsIntersectRayResult2D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsIntersectRayResult2D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsIntersectRayResult2D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsIntersectRayResult2D),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsIntersectRayResult3D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsIntersectRayResult3D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsIntersectRayResult3D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsIntersectRayResult3D),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsIntersectShapeResult2D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsIntersectShapeResult2D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsIntersectShapeResult2D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsIntersectShapeResult2D),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsIntersectShapeResult3D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_PhysicsIntersectShapeResult3D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_PhysicsIntersectShapeResult3D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_PhysicsIntersectShapeResult3D),
 		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("PhysicsMaterial",
 		NewGDExtensionInstanceBindingCallbacks(
@@ -4218,6 +4362,12 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_ResourceImporterShaderFile),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_ResourceImporterShaderFile),
 		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("ResourceImporterStreamedTexture",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_ResourceImporterStreamedTexture),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_ResourceImporterStreamedTexture),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_ResourceImporterStreamedTexture),
+		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("ResourceImporterTexture",
 		NewGDExtensionInstanceBindingCallbacks(
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_ResourceImporterTexture),
@@ -4307,6 +4457,12 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_SceneMultiplayer),
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_SceneMultiplayer),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_SceneMultiplayer),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("ScenePaint2DEditor",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_ScenePaint2DEditor),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_ScenePaint2DEditor),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_ScenePaint2DEditor),
 		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("SceneReplicationConfig",
 		NewGDExtensionInstanceBindingCallbacks(
@@ -4788,6 +4944,12 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_StreamPeerUDS),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_StreamPeerUDS),
 		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("StreamedTexture2D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_StreamedTexture2D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_StreamedTexture2D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_StreamedTexture2D),
+		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("StyleBox",
 		NewGDExtensionInstanceBindingCallbacks(
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_StyleBox),
@@ -5016,6 +5178,12 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_TextureRect),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_TextureRect),
 		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("TextureStreaming",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_TextureStreaming),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_TextureStreaming),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_TextureStreaming),
+		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("Theme",
 		NewGDExtensionInstanceBindingCallbacks(
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_Theme),
@@ -5105,6 +5273,12 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_TouchScreenButton),
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_TouchScreenButton),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_TouchScreenButton),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("Trail3D",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_Trail3D),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_Trail3D),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_Trail3D),
 		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("Translation",
 		NewGDExtensionInstanceBindingCallbacks(
@@ -5328,6 +5502,12 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_VisualShader),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_VisualShader),
 		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("VisualShaderGroup",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_VisualShaderGroup),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_VisualShaderGroup),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_VisualShaderGroup),
+		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("VisualShaderNode",
 		NewGDExtensionInstanceBindingCallbacks(
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_VisualShaderNode),
@@ -5508,11 +5688,29 @@ func RegisterEngineClasses() {
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_VisualShaderNodeGlobalExpression),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGlobalExpression),
 		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("VisualShaderNodeGroup",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_VisualShaderNodeGroup),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_VisualShaderNodeGroup),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGroup),
+		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("VisualShaderNodeGroupBase",
 		NewGDExtensionInstanceBindingCallbacks(
 			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_VisualShaderNodeGroupBase),
 			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_VisualShaderNodeGroupBase),
 			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGroupBase),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("VisualShaderNodeGroupInput",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_VisualShaderNodeGroupInput),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_VisualShaderNodeGroupInput),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGroupInput),
+		))
+	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("VisualShaderNodeGroupOutput",
+		NewGDExtensionInstanceBindingCallbacks(
+			(GDExtensionInstanceBindingCreateCallback)(C.cgo_gdextension_class_binding_create_callback_VisualShaderNodeGroupOutput),
+			(GDExtensionInstanceBindingFreeCallback)(C.cgo_gdextension_class_binding_free_callback_VisualShaderNodeGroupOutput),
+			(GDExtensionInstanceBindingReferenceCallback)(C.cgo_gdextension_class_binding_reference_callback_VisualShaderNodeGroupOutput),
 		))
 	GDExtensionBindingGDExtensionInstanceBindingCallbacks.Set("VisualShaderNodeIf",
 		NewGDExtensionInstanceBindingCallbacks(
@@ -6266,6 +6464,10 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("AnimationNodeBlendSpace2D", NewGDExtensionClassFromAnimationNodeBlendSpace2DOwner)
 	GDNativeConstructors.Set("AnimationNodeBlendTree", NewGDExtensionClassFromAnimationNodeBlendTreeOwner)
 	GDNativeConstructors.Set("AnimationNodeExtension", NewGDExtensionClassFromAnimationNodeExtensionOwner)
+	GDNativeConstructors.Set("AnimationNodeObserver", NewGDExtensionClassFromAnimationNodeObserverOwner)
+	GDNativeConstructors.Set("AnimationNodeObserverBlendSpace", NewGDExtensionClassFromAnimationNodeObserverBlendSpaceOwner)
+	GDNativeConstructors.Set("AnimationNodeObserverOneShot", NewGDExtensionClassFromAnimationNodeObserverOneShotOwner)
+	GDNativeConstructors.Set("AnimationNodeObserverTransition", NewGDExtensionClassFromAnimationNodeObserverTransitionOwner)
 	GDNativeConstructors.Set("AnimationNodeOneShot", NewGDExtensionClassFromAnimationNodeOneShotOwner)
 	GDNativeConstructors.Set("AnimationNodeOutput", NewGDExtensionClassFromAnimationNodeOutputOwner)
 	GDNativeConstructors.Set("AnimationNodeStateMachine", NewGDExtensionClassFromAnimationNodeStateMachineOwner)
@@ -6354,6 +6556,7 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("BoneAttachment3D", NewGDExtensionClassFromBoneAttachment3DOwner)
 	GDNativeConstructors.Set("BoneConstraint3D", NewGDExtensionClassFromBoneConstraint3DOwner)
 	GDNativeConstructors.Set("BoneMap", NewGDExtensionClassFromBoneMapOwner)
+	GDNativeConstructors.Set("BoneSpaceAdjuster3D", NewGDExtensionClassFromBoneSpaceAdjuster3DOwner)
 	GDNativeConstructors.Set("BoneTwistDisperser3D", NewGDExtensionClassFromBoneTwistDisperser3DOwner)
 	GDNativeConstructors.Set("BoxContainer", NewGDExtensionClassFromBoxContainerOwner)
 	GDNativeConstructors.Set("BoxMesh", NewGDExtensionClassFromBoxMeshOwner)
@@ -6531,6 +6734,8 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("FontFile", NewGDExtensionClassFromFontFileOwner)
 	GDNativeConstructors.Set("FontVariation", NewGDExtensionClassFromFontVariationOwner)
 	GDNativeConstructors.Set("FramebufferCacheRD", NewGDExtensionClassFromFramebufferCacheRDOwner)
+	GDNativeConstructors.Set("FuzzySearch", NewGDExtensionClassFromFuzzySearchOwner)
+	GDNativeConstructors.Set("FuzzySearchMatch", NewGDExtensionClassFromFuzzySearchMatchOwner)
 	GDNativeConstructors.Set("GDExtension", NewGDExtensionClassFromGDExtensionOwner)
 	GDNativeConstructors.Set("GDExtensionManager", NewGDExtensionClassFromGDExtensionManagerOwner)
 	GDNativeConstructors.Set("GDScript", NewGDExtensionClassFromGDScriptOwner)
@@ -6658,6 +6863,7 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("LightmapperRD", NewGDExtensionClassFromLightmapperRDOwner)
 	GDNativeConstructors.Set("LimitAngularVelocityModifier3D", NewGDExtensionClassFromLimitAngularVelocityModifier3DOwner)
 	GDNativeConstructors.Set("Line2D", NewGDExtensionClassFromLine2DOwner)
+	GDNativeConstructors.Set("LineBase3D", NewGDExtensionClassFromLineBase3DOwner)
 	GDNativeConstructors.Set("LineEdit", NewGDExtensionClassFromLineEditOwner)
 	GDNativeConstructors.Set("LinkButton", NewGDExtensionClassFromLinkButtonOwner)
 	GDNativeConstructors.Set("Logger", NewGDExtensionClassFromLoggerOwner)
@@ -6750,6 +6956,7 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("OpenXRDpadBindingModifier", NewGDExtensionClassFromOpenXRDpadBindingModifierOwner)
 	GDNativeConstructors.Set("OpenXRExtensionWrapper", NewGDExtensionClassFromOpenXRExtensionWrapperOwner)
 	GDNativeConstructors.Set("OpenXRExtensionWrapperExtension", NewGDExtensionClassFromOpenXRExtensionWrapperExtensionOwner)
+	GDNativeConstructors.Set("OpenXRFoveatedInsetViewport", NewGDExtensionClassFromOpenXRFoveatedInsetViewportOwner)
 	GDNativeConstructors.Set("OpenXRFrameSynthesisExtension", NewGDExtensionClassFromOpenXRFrameSynthesisExtensionOwner)
 	GDNativeConstructors.Set("OpenXRFutureExtension", NewGDExtensionClassFromOpenXRFutureExtensionOwner)
 	GDNativeConstructors.Set("OpenXRFutureResult", NewGDExtensionClassFromOpenXRFutureResultOwner)
@@ -6788,6 +6995,9 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("OpenXRSpatialComponentPlaneAlignmentList", NewGDExtensionClassFromOpenXRSpatialComponentPlaneAlignmentListOwner)
 	GDNativeConstructors.Set("OpenXRSpatialComponentPlaneSemanticLabelList", NewGDExtensionClassFromOpenXRSpatialComponentPlaneSemanticLabelListOwner)
 	GDNativeConstructors.Set("OpenXRSpatialComponentPolygon2DList", NewGDExtensionClassFromOpenXRSpatialComponentPolygon2DListOwner)
+	GDNativeConstructors.Set("OpenXRSpatialContainerExtension", NewGDExtensionClassFromOpenXRSpatialContainerExtensionOwner)
+	GDNativeConstructors.Set("OpenXRSpatialContainerSelfRenderingExtension", NewGDExtensionClassFromOpenXRSpatialContainerSelfRenderingExtensionOwner)
+	GDNativeConstructors.Set("OpenXRSpatialContainerState", NewGDExtensionClassFromOpenXRSpatialContainerStateOwner)
 	GDNativeConstructors.Set("OpenXRSpatialContextPersistenceConfig", NewGDExtensionClassFromOpenXRSpatialContextPersistenceConfigOwner)
 	GDNativeConstructors.Set("OpenXRSpatialEntityExtension", NewGDExtensionClassFromOpenXRSpatialEntityExtensionOwner)
 	GDNativeConstructors.Set("OpenXRSpatialEntityTracker", NewGDExtensionClassFromOpenXRSpatialEntityTrackerOwner)
@@ -6825,6 +7035,10 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("PhysicalSkyMaterial", NewGDExtensionClassFromPhysicalSkyMaterialOwner)
 	GDNativeConstructors.Set("PhysicsBody2D", NewGDExtensionClassFromPhysicsBody2DOwner)
 	GDNativeConstructors.Set("PhysicsBody3D", NewGDExtensionClassFromPhysicsBody3DOwner)
+	GDNativeConstructors.Set("PhysicsCastMotionResult2D", NewGDExtensionClassFromPhysicsCastMotionResult2DOwner)
+	GDNativeConstructors.Set("PhysicsCastMotionResult3D", NewGDExtensionClassFromPhysicsCastMotionResult3DOwner)
+	GDNativeConstructors.Set("PhysicsCollideShapeResult2D", NewGDExtensionClassFromPhysicsCollideShapeResult2DOwner)
+	GDNativeConstructors.Set("PhysicsCollideShapeResult3D", NewGDExtensionClassFromPhysicsCollideShapeResult3DOwner)
 	GDNativeConstructors.Set("PhysicsDirectBodyState2D", NewGDExtensionClassFromPhysicsDirectBodyState2DOwner)
 	GDNativeConstructors.Set("PhysicsDirectBodyState2DExtension", NewGDExtensionClassFromPhysicsDirectBodyState2DExtensionOwner)
 	GDNativeConstructors.Set("PhysicsDirectBodyState3D", NewGDExtensionClassFromPhysicsDirectBodyState3DOwner)
@@ -6833,6 +7047,14 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("PhysicsDirectSpaceState2DExtension", NewGDExtensionClassFromPhysicsDirectSpaceState2DExtensionOwner)
 	GDNativeConstructors.Set("PhysicsDirectSpaceState3D", NewGDExtensionClassFromPhysicsDirectSpaceState3DOwner)
 	GDNativeConstructors.Set("PhysicsDirectSpaceState3DExtension", NewGDExtensionClassFromPhysicsDirectSpaceState3DExtensionOwner)
+	GDNativeConstructors.Set("PhysicsGetRestInfoResult2D", NewGDExtensionClassFromPhysicsGetRestInfoResult2DOwner)
+	GDNativeConstructors.Set("PhysicsGetRestInfoResult3D", NewGDExtensionClassFromPhysicsGetRestInfoResult3DOwner)
+	GDNativeConstructors.Set("PhysicsIntersectPointResult2D", NewGDExtensionClassFromPhysicsIntersectPointResult2DOwner)
+	GDNativeConstructors.Set("PhysicsIntersectPointResult3D", NewGDExtensionClassFromPhysicsIntersectPointResult3DOwner)
+	GDNativeConstructors.Set("PhysicsIntersectRayResult2D", NewGDExtensionClassFromPhysicsIntersectRayResult2DOwner)
+	GDNativeConstructors.Set("PhysicsIntersectRayResult3D", NewGDExtensionClassFromPhysicsIntersectRayResult3DOwner)
+	GDNativeConstructors.Set("PhysicsIntersectShapeResult2D", NewGDExtensionClassFromPhysicsIntersectShapeResult2DOwner)
+	GDNativeConstructors.Set("PhysicsIntersectShapeResult3D", NewGDExtensionClassFromPhysicsIntersectShapeResult3DOwner)
 	GDNativeConstructors.Set("PhysicsMaterial", NewGDExtensionClassFromPhysicsMaterialOwner)
 	GDNativeConstructors.Set("PhysicsPointQueryParameters2D", NewGDExtensionClassFromPhysicsPointQueryParameters2DOwner)
 	GDNativeConstructors.Set("PhysicsPointQueryParameters3D", NewGDExtensionClassFromPhysicsPointQueryParameters3DOwner)
@@ -6940,6 +7162,7 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("ResourceImporterSVG", NewGDExtensionClassFromResourceImporterSVGOwner)
 	GDNativeConstructors.Set("ResourceImporterScene", NewGDExtensionClassFromResourceImporterSceneOwner)
 	GDNativeConstructors.Set("ResourceImporterShaderFile", NewGDExtensionClassFromResourceImporterShaderFileOwner)
+	GDNativeConstructors.Set("ResourceImporterStreamedTexture", NewGDExtensionClassFromResourceImporterStreamedTextureOwner)
 	GDNativeConstructors.Set("ResourceImporterTexture", NewGDExtensionClassFromResourceImporterTextureOwner)
 	GDNativeConstructors.Set("ResourceImporterTextureAtlas", NewGDExtensionClassFromResourceImporterTextureAtlasOwner)
 	GDNativeConstructors.Set("ResourceImporterWAV", NewGDExtensionClassFromResourceImporterWAVOwner)
@@ -6955,6 +7178,7 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("RigidBody3D", NewGDExtensionClassFromRigidBody3DOwner)
 	GDNativeConstructors.Set("RootMotionView", NewGDExtensionClassFromRootMotionViewOwner)
 	GDNativeConstructors.Set("SceneMultiplayer", NewGDExtensionClassFromSceneMultiplayerOwner)
+	GDNativeConstructors.Set("ScenePaint2DEditor", NewGDExtensionClassFromScenePaint2DEditorOwner)
 	GDNativeConstructors.Set("SceneReplicationConfig", NewGDExtensionClassFromSceneReplicationConfigOwner)
 	GDNativeConstructors.Set("SceneState", NewGDExtensionClassFromSceneStateOwner)
 	GDNativeConstructors.Set("SceneTree", NewGDExtensionClassFromSceneTreeOwner)
@@ -7035,6 +7259,7 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("StreamPeerTCP", NewGDExtensionClassFromStreamPeerTCPOwner)
 	GDNativeConstructors.Set("StreamPeerTLS", NewGDExtensionClassFromStreamPeerTLSOwner)
 	GDNativeConstructors.Set("StreamPeerUDS", NewGDExtensionClassFromStreamPeerUDSOwner)
+	GDNativeConstructors.Set("StreamedTexture2D", NewGDExtensionClassFromStreamedTexture2DOwner)
 	GDNativeConstructors.Set("StyleBox", NewGDExtensionClassFromStyleBoxOwner)
 	GDNativeConstructors.Set("StyleBoxEmpty", NewGDExtensionClassFromStyleBoxEmptyOwner)
 	GDNativeConstructors.Set("StyleBoxFlat", NewGDExtensionClassFromStyleBoxFlatOwner)
@@ -7073,6 +7298,7 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("TextureLayeredRD", NewGDExtensionClassFromTextureLayeredRDOwner)
 	GDNativeConstructors.Set("TextureProgressBar", NewGDExtensionClassFromTextureProgressBarOwner)
 	GDNativeConstructors.Set("TextureRect", NewGDExtensionClassFromTextureRectOwner)
+	GDNativeConstructors.Set("TextureStreaming", NewGDExtensionClassFromTextureStreamingOwner)
 	GDNativeConstructors.Set("Theme", NewGDExtensionClassFromThemeOwner)
 	GDNativeConstructors.Set("ThemeDB", NewGDExtensionClassFromThemeDBOwner)
 	GDNativeConstructors.Set("Thread", NewGDExtensionClassFromThreadOwner)
@@ -7088,6 +7314,7 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("Timer", NewGDExtensionClassFromTimerOwner)
 	GDNativeConstructors.Set("TorusMesh", NewGDExtensionClassFromTorusMeshOwner)
 	GDNativeConstructors.Set("TouchScreenButton", NewGDExtensionClassFromTouchScreenButtonOwner)
+	GDNativeConstructors.Set("Trail3D", NewGDExtensionClassFromTrail3DOwner)
 	GDNativeConstructors.Set("Translation", NewGDExtensionClassFromTranslationOwner)
 	GDNativeConstructors.Set("TranslationDomain", NewGDExtensionClassFromTranslationDomainOwner)
 	GDNativeConstructors.Set("TranslationServer", NewGDExtensionClassFromTranslationServerOwner)
@@ -7125,6 +7352,7 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("VisibleOnScreenNotifier3D", NewGDExtensionClassFromVisibleOnScreenNotifier3DOwner)
 	GDNativeConstructors.Set("VisualInstance3D", NewGDExtensionClassFromVisualInstance3DOwner)
 	GDNativeConstructors.Set("VisualShader", NewGDExtensionClassFromVisualShaderOwner)
+	GDNativeConstructors.Set("VisualShaderGroup", NewGDExtensionClassFromVisualShaderGroupOwner)
 	GDNativeConstructors.Set("VisualShaderNode", NewGDExtensionClassFromVisualShaderNodeOwner)
 	GDNativeConstructors.Set("VisualShaderNodeBillboard", NewGDExtensionClassFromVisualShaderNodeBillboardOwner)
 	GDNativeConstructors.Set("VisualShaderNodeBooleanConstant", NewGDExtensionClassFromVisualShaderNodeBooleanConstantOwner)
@@ -7155,7 +7383,10 @@ func RegisterEngineClasses() {
 	GDNativeConstructors.Set("VisualShaderNodeFrame", NewGDExtensionClassFromVisualShaderNodeFrameOwner)
 	GDNativeConstructors.Set("VisualShaderNodeFresnel", NewGDExtensionClassFromVisualShaderNodeFresnelOwner)
 	GDNativeConstructors.Set("VisualShaderNodeGlobalExpression", NewGDExtensionClassFromVisualShaderNodeGlobalExpressionOwner)
+	GDNativeConstructors.Set("VisualShaderNodeGroup", NewGDExtensionClassFromVisualShaderNodeGroupOwner)
 	GDNativeConstructors.Set("VisualShaderNodeGroupBase", NewGDExtensionClassFromVisualShaderNodeGroupBaseOwner)
+	GDNativeConstructors.Set("VisualShaderNodeGroupInput", NewGDExtensionClassFromVisualShaderNodeGroupInputOwner)
+	GDNativeConstructors.Set("VisualShaderNodeGroupOutput", NewGDExtensionClassFromVisualShaderNodeGroupOutputOwner)
 	GDNativeConstructors.Set("VisualShaderNodeIf", NewGDExtensionClassFromVisualShaderNodeIfOwner)
 	GDNativeConstructors.Set("VisualShaderNodeInput", NewGDExtensionClassFromVisualShaderNodeInputOwner)
 	GDNativeConstructors.Set("VisualShaderNodeIntConstant", NewGDExtensionClassFromVisualShaderNodeIntConstantOwner)
@@ -7298,6 +7529,10 @@ func RegisterEngineClassRefs() {
 	GDClassRefConstructors.Set("AnimationNodeBlendSpace2D", NewRefAnimationNodeBlendSpace2DAsRefAcquired)
 	GDClassRefConstructors.Set("AnimationNodeBlendTree", NewRefAnimationNodeBlendTreeAsRefAcquired)
 	GDClassRefConstructors.Set("AnimationNodeExtension", NewRefAnimationNodeExtensionAsRefAcquired)
+	GDClassRefConstructors.Set("AnimationNodeObserver", NewRefAnimationNodeObserverAsRefAcquired)
+	GDClassRefConstructors.Set("AnimationNodeObserverBlendSpace", NewRefAnimationNodeObserverBlendSpaceAsRefAcquired)
+	GDClassRefConstructors.Set("AnimationNodeObserverOneShot", NewRefAnimationNodeObserverOneShotAsRefAcquired)
+	GDClassRefConstructors.Set("AnimationNodeObserverTransition", NewRefAnimationNodeObserverTransitionAsRefAcquired)
 	GDClassRefConstructors.Set("AnimationNodeOneShot", NewRefAnimationNodeOneShotAsRefAcquired)
 	GDClassRefConstructors.Set("AnimationNodeOutput", NewRefAnimationNodeOutputAsRefAcquired)
 	GDClassRefConstructors.Set("AnimationNodeStateMachine", NewRefAnimationNodeStateMachineAsRefAcquired)
@@ -7469,6 +7704,8 @@ func RegisterEngineClassRefs() {
 	GDClassRefConstructors.Set("Font", NewRefFontAsRefAcquired)
 	GDClassRefConstructors.Set("FontFile", NewRefFontFileAsRefAcquired)
 	GDClassRefConstructors.Set("FontVariation", NewRefFontVariationAsRefAcquired)
+	GDClassRefConstructors.Set("FuzzySearch", NewRefFuzzySearchAsRefAcquired)
+	GDClassRefConstructors.Set("FuzzySearchMatch", NewRefFuzzySearchMatchAsRefAcquired)
 	GDClassRefConstructors.Set("GDExtension", NewRefGDExtensionAsRefAcquired)
 	GDClassRefConstructors.Set("GDScript", NewRefGDScriptAsRefAcquired)
 	GDClassRefConstructors.Set("GDScriptSyntaxHighlighter", NewRefGDScriptSyntaxHighlighterAsRefAcquired)
@@ -7609,6 +7846,7 @@ func RegisterEngineClassRefs() {
 	GDClassRefConstructors.Set("OpenXRSpatialComponentPlaneAlignmentList", NewRefOpenXRSpatialComponentPlaneAlignmentListAsRefAcquired)
 	GDClassRefConstructors.Set("OpenXRSpatialComponentPlaneSemanticLabelList", NewRefOpenXRSpatialComponentPlaneSemanticLabelListAsRefAcquired)
 	GDClassRefConstructors.Set("OpenXRSpatialComponentPolygon2DList", NewRefOpenXRSpatialComponentPolygon2DListAsRefAcquired)
+	GDClassRefConstructors.Set("OpenXRSpatialContainerState", NewRefOpenXRSpatialContainerStateAsRefAcquired)
 	GDClassRefConstructors.Set("OpenXRSpatialContextPersistenceConfig", NewRefOpenXRSpatialContextPersistenceConfigAsRefAcquired)
 	GDClassRefConstructors.Set("OpenXRSpatialEntityTracker", NewRefOpenXRSpatialEntityTrackerAsRefAcquired)
 	GDClassRefConstructors.Set("OpenXRSpatialQueryResultData", NewRefOpenXRSpatialQueryResultDataAsRefAcquired)
@@ -7626,6 +7864,18 @@ func RegisterEngineClassRefs() {
 	GDClassRefConstructors.Set("PanoramaSkyMaterial", NewRefPanoramaSkyMaterialAsRefAcquired)
 	GDClassRefConstructors.Set("ParticleProcessMaterial", NewRefParticleProcessMaterialAsRefAcquired)
 	GDClassRefConstructors.Set("PhysicalSkyMaterial", NewRefPhysicalSkyMaterialAsRefAcquired)
+	GDClassRefConstructors.Set("PhysicsCastMotionResult2D", NewRefPhysicsCastMotionResult2DAsRefAcquired)
+	GDClassRefConstructors.Set("PhysicsCastMotionResult3D", NewRefPhysicsCastMotionResult3DAsRefAcquired)
+	GDClassRefConstructors.Set("PhysicsCollideShapeResult2D", NewRefPhysicsCollideShapeResult2DAsRefAcquired)
+	GDClassRefConstructors.Set("PhysicsCollideShapeResult3D", NewRefPhysicsCollideShapeResult3DAsRefAcquired)
+	GDClassRefConstructors.Set("PhysicsGetRestInfoResult2D", NewRefPhysicsGetRestInfoResult2DAsRefAcquired)
+	GDClassRefConstructors.Set("PhysicsGetRestInfoResult3D", NewRefPhysicsGetRestInfoResult3DAsRefAcquired)
+	GDClassRefConstructors.Set("PhysicsIntersectPointResult2D", NewRefPhysicsIntersectPointResult2DAsRefAcquired)
+	GDClassRefConstructors.Set("PhysicsIntersectPointResult3D", NewRefPhysicsIntersectPointResult3DAsRefAcquired)
+	GDClassRefConstructors.Set("PhysicsIntersectRayResult2D", NewRefPhysicsIntersectRayResult2DAsRefAcquired)
+	GDClassRefConstructors.Set("PhysicsIntersectRayResult3D", NewRefPhysicsIntersectRayResult3DAsRefAcquired)
+	GDClassRefConstructors.Set("PhysicsIntersectShapeResult2D", NewRefPhysicsIntersectShapeResult2DAsRefAcquired)
+	GDClassRefConstructors.Set("PhysicsIntersectShapeResult3D", NewRefPhysicsIntersectShapeResult3DAsRefAcquired)
 	GDClassRefConstructors.Set("PhysicsMaterial", NewRefPhysicsMaterialAsRefAcquired)
 	GDClassRefConstructors.Set("PhysicsPointQueryParameters2D", NewRefPhysicsPointQueryParameters2DAsRefAcquired)
 	GDClassRefConstructors.Set("PhysicsPointQueryParameters3D", NewRefPhysicsPointQueryParameters3DAsRefAcquired)
@@ -7702,6 +7952,7 @@ func RegisterEngineClassRefs() {
 	GDClassRefConstructors.Set("ResourceImporterSVG", NewRefResourceImporterSVGAsRefAcquired)
 	GDClassRefConstructors.Set("ResourceImporterScene", NewRefResourceImporterSceneAsRefAcquired)
 	GDClassRefConstructors.Set("ResourceImporterShaderFile", NewRefResourceImporterShaderFileAsRefAcquired)
+	GDClassRefConstructors.Set("ResourceImporterStreamedTexture", NewRefResourceImporterStreamedTextureAsRefAcquired)
 	GDClassRefConstructors.Set("ResourceImporterTexture", NewRefResourceImporterTextureAsRefAcquired)
 	GDClassRefConstructors.Set("ResourceImporterTextureAtlas", NewRefResourceImporterTextureAtlasAsRefAcquired)
 	GDClassRefConstructors.Set("ResourceImporterWAV", NewRefResourceImporterWAVAsRefAcquired)
@@ -7752,6 +8003,7 @@ func RegisterEngineClassRefs() {
 	GDClassRefConstructors.Set("StreamPeerTCP", NewRefStreamPeerTCPAsRefAcquired)
 	GDClassRefConstructors.Set("StreamPeerTLS", NewRefStreamPeerTLSAsRefAcquired)
 	GDClassRefConstructors.Set("StreamPeerUDS", NewRefStreamPeerUDSAsRefAcquired)
+	GDClassRefConstructors.Set("StreamedTexture2D", NewRefStreamedTexture2DAsRefAcquired)
 	GDClassRefConstructors.Set("StyleBox", NewRefStyleBoxAsRefAcquired)
 	GDClassRefConstructors.Set("StyleBoxEmpty", NewRefStyleBoxEmptyAsRefAcquired)
 	GDClassRefConstructors.Set("StyleBoxFlat", NewRefStyleBoxFlatAsRefAcquired)
@@ -7804,6 +8056,7 @@ func RegisterEngineClassRefs() {
 	GDClassRefConstructors.Set("VideoStreamTheora", NewRefVideoStreamTheoraAsRefAcquired)
 	GDClassRefConstructors.Set("ViewportTexture", NewRefViewportTextureAsRefAcquired)
 	GDClassRefConstructors.Set("VisualShader", NewRefVisualShaderAsRefAcquired)
+	GDClassRefConstructors.Set("VisualShaderGroup", NewRefVisualShaderGroupAsRefAcquired)
 	GDClassRefConstructors.Set("VisualShaderNode", NewRefVisualShaderNodeAsRefAcquired)
 	GDClassRefConstructors.Set("VisualShaderNodeBillboard", NewRefVisualShaderNodeBillboardAsRefAcquired)
 	GDClassRefConstructors.Set("VisualShaderNodeBooleanConstant", NewRefVisualShaderNodeBooleanConstantAsRefAcquired)
@@ -7834,7 +8087,10 @@ func RegisterEngineClassRefs() {
 	GDClassRefConstructors.Set("VisualShaderNodeFrame", NewRefVisualShaderNodeFrameAsRefAcquired)
 	GDClassRefConstructors.Set("VisualShaderNodeFresnel", NewRefVisualShaderNodeFresnelAsRefAcquired)
 	GDClassRefConstructors.Set("VisualShaderNodeGlobalExpression", NewRefVisualShaderNodeGlobalExpressionAsRefAcquired)
+	GDClassRefConstructors.Set("VisualShaderNodeGroup", NewRefVisualShaderNodeGroupAsRefAcquired)
 	GDClassRefConstructors.Set("VisualShaderNodeGroupBase", NewRefVisualShaderNodeGroupBaseAsRefAcquired)
+	GDClassRefConstructors.Set("VisualShaderNodeGroupInput", NewRefVisualShaderNodeGroupInputAsRefAcquired)
+	GDClassRefConstructors.Set("VisualShaderNodeGroupOutput", NewRefVisualShaderNodeGroupOutputAsRefAcquired)
 	GDClassRefConstructors.Set("VisualShaderNodeIf", NewRefVisualShaderNodeIfAsRefAcquired)
 	GDClassRefConstructors.Set("VisualShaderNodeInput", NewRefVisualShaderNodeInputAsRefAcquired)
 	GDClassRefConstructors.Set("VisualShaderNodeIntConstant", NewRefVisualShaderNodeIntConstantAsRefAcquired)

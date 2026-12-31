@@ -911,6 +911,40 @@ func buildThemeDBSingleton() ThemeDB {
 }
 
 var (
+	textureStreamingSingletonSlot atomic.Pointer[singletonHolder[TextureStreaming]]
+	textureStreamingSingletonLock sync.Mutex
+)
+
+// GetTextureStreamingSingleton returns the engine "TextureStreaming" singleton typed as TextureStreaming.
+// The wrapper is resolved at most once per process and every call returns the
+// same value. The result is nil while the engine does not provide the
+// singleton (for example editor-only singletons in a runtime build); absence
+// is never cached, so a later call re-attempts the lookup.
+func GetTextureStreamingSingleton() TextureStreaming {
+	if h := textureStreamingSingletonSlot.Load(); h != nil {
+		return h.value
+	}
+	return buildTextureStreamingSingleton()
+}
+
+func buildTextureStreamingSingleton() TextureStreaming {
+	textureStreamingSingletonLock.Lock()
+	defer textureStreamingSingletonLock.Unlock()
+	if h := textureStreamingSingletonSlot.Load(); h != nil {
+		return h.value
+	}
+	ptr := GetSingleton("TextureStreaming")
+	if ptr == nil {
+		return nil
+	}
+	h := &singletonHolder[TextureStreaming]{
+		value: NewTextureStreamingWithGodotOwnerObject((*GodotObject)(unsafe.Pointer(ptr))),
+	}
+	textureStreamingSingletonSlot.Store(h)
+	return h.value
+}
+
+var (
 	editorInterfaceSingletonSlot atomic.Pointer[singletonHolder[EditorInterface]]
 	editorInterfaceSingletonLock sync.Mutex
 )

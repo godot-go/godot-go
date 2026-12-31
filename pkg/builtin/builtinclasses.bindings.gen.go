@@ -1187,6 +1187,7 @@ type vector2MethodBindings struct {
 	method_is_equal_approx           GDExtensionPtrBuiltInMethod
 	method_is_zero_approx            GDExtensionPtrBuiltInMethod
 	method_is_finite                 GDExtensionPtrBuiltInMethod
+	method_inverse                   GDExtensionPtrBuiltInMethod
 	method_posmod                    GDExtensionPtrBuiltInMethod
 	method_posmodv                   GDExtensionPtrBuiltInMethod
 	method_project                   GDExtensionPtrBuiltInMethod
@@ -1270,7 +1271,7 @@ func vector2InitConstructorBindings() {
 func vector2InitMethodBindings() {
 	log.Debug("vector2InitMethodBindings called")
 
-	missingMethods := make([]string, 0, 48)
+	missingMethods := make([]string, 0, 49)
 
 	methodName0 := NewStringNameWithLatin1Chars("angle")
 	defer methodName0.Destroy()
@@ -1370,241 +1371,248 @@ func vector2InitMethodBindings() {
 	if globalVector2MethodBindings.method_is_finite == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_is_finite")
 	}
-	methodName14 := NewStringNameWithLatin1Chars("posmod")
+	methodName14 := NewStringNameWithLatin1Chars("inverse")
 	defer methodName14.Destroy()
-	log.Debug("globalVector2MethodBindings.method_posmod", zap.Any("value", methodName14))
-	globalVector2MethodBindings.method_posmod = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName14.AsGDExtensionConstStringNamePtr(), 2544004089)
+	log.Debug("globalVector2MethodBindings.method_inverse", zap.Any("value", methodName14))
+	globalVector2MethodBindings.method_inverse = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName14.AsGDExtensionConstStringNamePtr(), 2428350749)
+	if globalVector2MethodBindings.method_inverse == nil {
+		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_inverse")
+	}
+	methodName15 := NewStringNameWithLatin1Chars("posmod")
+	defer methodName15.Destroy()
+	log.Debug("globalVector2MethodBindings.method_posmod", zap.Any("value", methodName15))
+	globalVector2MethodBindings.method_posmod = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName15.AsGDExtensionConstStringNamePtr(), 2544004089)
 	if globalVector2MethodBindings.method_posmod == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_posmod")
 	}
-	methodName15 := NewStringNameWithLatin1Chars("posmodv")
-	defer methodName15.Destroy()
-	log.Debug("globalVector2MethodBindings.method_posmodv", zap.Any("value", methodName15))
-	globalVector2MethodBindings.method_posmodv = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName15.AsGDExtensionConstStringNamePtr(), 2026743667)
+	methodName16 := NewStringNameWithLatin1Chars("posmodv")
+	defer methodName16.Destroy()
+	log.Debug("globalVector2MethodBindings.method_posmodv", zap.Any("value", methodName16))
+	globalVector2MethodBindings.method_posmodv = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName16.AsGDExtensionConstStringNamePtr(), 2026743667)
 	if globalVector2MethodBindings.method_posmodv == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_posmodv")
 	}
-	methodName16 := NewStringNameWithLatin1Chars("project")
-	defer methodName16.Destroy()
-	log.Debug("globalVector2MethodBindings.method_project", zap.Any("value", methodName16))
-	globalVector2MethodBindings.method_project = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName16.AsGDExtensionConstStringNamePtr(), 2026743667)
+	methodName17 := NewStringNameWithLatin1Chars("project")
+	defer methodName17.Destroy()
+	log.Debug("globalVector2MethodBindings.method_project", zap.Any("value", methodName17))
+	globalVector2MethodBindings.method_project = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName17.AsGDExtensionConstStringNamePtr(), 2026743667)
 	if globalVector2MethodBindings.method_project == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_project")
 	}
-	methodName17 := NewStringNameWithLatin1Chars("lerp")
-	defer methodName17.Destroy()
-	log.Debug("globalVector2MethodBindings.method_lerp", zap.Any("value", methodName17))
-	globalVector2MethodBindings.method_lerp = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName17.AsGDExtensionConstStringNamePtr(), 4250033116)
+	methodName18 := NewStringNameWithLatin1Chars("lerp")
+	defer methodName18.Destroy()
+	log.Debug("globalVector2MethodBindings.method_lerp", zap.Any("value", methodName18))
+	globalVector2MethodBindings.method_lerp = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName18.AsGDExtensionConstStringNamePtr(), 4250033116)
 	if globalVector2MethodBindings.method_lerp == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_lerp")
 	}
-	methodName18 := NewStringNameWithLatin1Chars("slerp")
-	defer methodName18.Destroy()
-	log.Debug("globalVector2MethodBindings.method_slerp", zap.Any("value", methodName18))
-	globalVector2MethodBindings.method_slerp = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName18.AsGDExtensionConstStringNamePtr(), 4250033116)
+	methodName19 := NewStringNameWithLatin1Chars("slerp")
+	defer methodName19.Destroy()
+	log.Debug("globalVector2MethodBindings.method_slerp", zap.Any("value", methodName19))
+	globalVector2MethodBindings.method_slerp = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName19.AsGDExtensionConstStringNamePtr(), 4250033116)
 	if globalVector2MethodBindings.method_slerp == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_slerp")
 	}
-	methodName19 := NewStringNameWithLatin1Chars("cubic_interpolate")
-	defer methodName19.Destroy()
-	log.Debug("globalVector2MethodBindings.method_cubic_interpolate", zap.Any("value", methodName19))
-	globalVector2MethodBindings.method_cubic_interpolate = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName19.AsGDExtensionConstStringNamePtr(), 193522989)
+	methodName20 := NewStringNameWithLatin1Chars("cubic_interpolate")
+	defer methodName20.Destroy()
+	log.Debug("globalVector2MethodBindings.method_cubic_interpolate", zap.Any("value", methodName20))
+	globalVector2MethodBindings.method_cubic_interpolate = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName20.AsGDExtensionConstStringNamePtr(), 193522989)
 	if globalVector2MethodBindings.method_cubic_interpolate == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_cubic_interpolate")
 	}
-	methodName20 := NewStringNameWithLatin1Chars("cubic_interpolate_in_time")
-	defer methodName20.Destroy()
-	log.Debug("globalVector2MethodBindings.method_cubic_interpolate_in_time", zap.Any("value", methodName20))
-	globalVector2MethodBindings.method_cubic_interpolate_in_time = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName20.AsGDExtensionConstStringNamePtr(), 1957055074)
+	methodName21 := NewStringNameWithLatin1Chars("cubic_interpolate_in_time")
+	defer methodName21.Destroy()
+	log.Debug("globalVector2MethodBindings.method_cubic_interpolate_in_time", zap.Any("value", methodName21))
+	globalVector2MethodBindings.method_cubic_interpolate_in_time = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName21.AsGDExtensionConstStringNamePtr(), 1957055074)
 	if globalVector2MethodBindings.method_cubic_interpolate_in_time == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_cubic_interpolate_in_time")
 	}
-	methodName21 := NewStringNameWithLatin1Chars("bezier_interpolate")
-	defer methodName21.Destroy()
-	log.Debug("globalVector2MethodBindings.method_bezier_interpolate", zap.Any("value", methodName21))
-	globalVector2MethodBindings.method_bezier_interpolate = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName21.AsGDExtensionConstStringNamePtr(), 193522989)
+	methodName22 := NewStringNameWithLatin1Chars("bezier_interpolate")
+	defer methodName22.Destroy()
+	log.Debug("globalVector2MethodBindings.method_bezier_interpolate", zap.Any("value", methodName22))
+	globalVector2MethodBindings.method_bezier_interpolate = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName22.AsGDExtensionConstStringNamePtr(), 193522989)
 	if globalVector2MethodBindings.method_bezier_interpolate == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_bezier_interpolate")
 	}
-	methodName22 := NewStringNameWithLatin1Chars("bezier_derivative")
-	defer methodName22.Destroy()
-	log.Debug("globalVector2MethodBindings.method_bezier_derivative", zap.Any("value", methodName22))
-	globalVector2MethodBindings.method_bezier_derivative = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName22.AsGDExtensionConstStringNamePtr(), 193522989)
+	methodName23 := NewStringNameWithLatin1Chars("bezier_derivative")
+	defer methodName23.Destroy()
+	log.Debug("globalVector2MethodBindings.method_bezier_derivative", zap.Any("value", methodName23))
+	globalVector2MethodBindings.method_bezier_derivative = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName23.AsGDExtensionConstStringNamePtr(), 193522989)
 	if globalVector2MethodBindings.method_bezier_derivative == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_bezier_derivative")
 	}
-	methodName23 := NewStringNameWithLatin1Chars("max_axis_index")
-	defer methodName23.Destroy()
-	log.Debug("globalVector2MethodBindings.method_max_axis_index", zap.Any("value", methodName23))
-	globalVector2MethodBindings.method_max_axis_index = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName23.AsGDExtensionConstStringNamePtr(), 3173160232)
+	methodName24 := NewStringNameWithLatin1Chars("max_axis_index")
+	defer methodName24.Destroy()
+	log.Debug("globalVector2MethodBindings.method_max_axis_index", zap.Any("value", methodName24))
+	globalVector2MethodBindings.method_max_axis_index = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName24.AsGDExtensionConstStringNamePtr(), 3173160232)
 	if globalVector2MethodBindings.method_max_axis_index == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_max_axis_index")
 	}
-	methodName24 := NewStringNameWithLatin1Chars("min_axis_index")
-	defer methodName24.Destroy()
-	log.Debug("globalVector2MethodBindings.method_min_axis_index", zap.Any("value", methodName24))
-	globalVector2MethodBindings.method_min_axis_index = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName24.AsGDExtensionConstStringNamePtr(), 3173160232)
+	methodName25 := NewStringNameWithLatin1Chars("min_axis_index")
+	defer methodName25.Destroy()
+	log.Debug("globalVector2MethodBindings.method_min_axis_index", zap.Any("value", methodName25))
+	globalVector2MethodBindings.method_min_axis_index = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName25.AsGDExtensionConstStringNamePtr(), 3173160232)
 	if globalVector2MethodBindings.method_min_axis_index == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_min_axis_index")
 	}
-	methodName25 := NewStringNameWithLatin1Chars("move_toward")
-	defer methodName25.Destroy()
-	log.Debug("globalVector2MethodBindings.method_move_toward", zap.Any("value", methodName25))
-	globalVector2MethodBindings.method_move_toward = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName25.AsGDExtensionConstStringNamePtr(), 4250033116)
+	methodName26 := NewStringNameWithLatin1Chars("move_toward")
+	defer methodName26.Destroy()
+	log.Debug("globalVector2MethodBindings.method_move_toward", zap.Any("value", methodName26))
+	globalVector2MethodBindings.method_move_toward = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName26.AsGDExtensionConstStringNamePtr(), 4250033116)
 	if globalVector2MethodBindings.method_move_toward == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_move_toward")
 	}
-	methodName26 := NewStringNameWithLatin1Chars("rotated")
-	defer methodName26.Destroy()
-	log.Debug("globalVector2MethodBindings.method_rotated", zap.Any("value", methodName26))
-	globalVector2MethodBindings.method_rotated = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName26.AsGDExtensionConstStringNamePtr(), 2544004089)
+	methodName27 := NewStringNameWithLatin1Chars("rotated")
+	defer methodName27.Destroy()
+	log.Debug("globalVector2MethodBindings.method_rotated", zap.Any("value", methodName27))
+	globalVector2MethodBindings.method_rotated = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName27.AsGDExtensionConstStringNamePtr(), 2544004089)
 	if globalVector2MethodBindings.method_rotated == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_rotated")
 	}
-	methodName27 := NewStringNameWithLatin1Chars("orthogonal")
-	defer methodName27.Destroy()
-	log.Debug("globalVector2MethodBindings.method_orthogonal", zap.Any("value", methodName27))
-	globalVector2MethodBindings.method_orthogonal = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName27.AsGDExtensionConstStringNamePtr(), 2428350749)
+	methodName28 := NewStringNameWithLatin1Chars("orthogonal")
+	defer methodName28.Destroy()
+	log.Debug("globalVector2MethodBindings.method_orthogonal", zap.Any("value", methodName28))
+	globalVector2MethodBindings.method_orthogonal = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName28.AsGDExtensionConstStringNamePtr(), 2428350749)
 	if globalVector2MethodBindings.method_orthogonal == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_orthogonal")
 	}
-	methodName28 := NewStringNameWithLatin1Chars("floor")
-	defer methodName28.Destroy()
-	log.Debug("globalVector2MethodBindings.method_floor", zap.Any("value", methodName28))
-	globalVector2MethodBindings.method_floor = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName28.AsGDExtensionConstStringNamePtr(), 2428350749)
+	methodName29 := NewStringNameWithLatin1Chars("floor")
+	defer methodName29.Destroy()
+	log.Debug("globalVector2MethodBindings.method_floor", zap.Any("value", methodName29))
+	globalVector2MethodBindings.method_floor = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName29.AsGDExtensionConstStringNamePtr(), 2428350749)
 	if globalVector2MethodBindings.method_floor == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_floor")
 	}
-	methodName29 := NewStringNameWithLatin1Chars("ceil")
-	defer methodName29.Destroy()
-	log.Debug("globalVector2MethodBindings.method_ceil", zap.Any("value", methodName29))
-	globalVector2MethodBindings.method_ceil = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName29.AsGDExtensionConstStringNamePtr(), 2428350749)
+	methodName30 := NewStringNameWithLatin1Chars("ceil")
+	defer methodName30.Destroy()
+	log.Debug("globalVector2MethodBindings.method_ceil", zap.Any("value", methodName30))
+	globalVector2MethodBindings.method_ceil = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName30.AsGDExtensionConstStringNamePtr(), 2428350749)
 	if globalVector2MethodBindings.method_ceil == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_ceil")
 	}
-	methodName30 := NewStringNameWithLatin1Chars("round")
-	defer methodName30.Destroy()
-	log.Debug("globalVector2MethodBindings.method_round", zap.Any("value", methodName30))
-	globalVector2MethodBindings.method_round = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName30.AsGDExtensionConstStringNamePtr(), 2428350749)
+	methodName31 := NewStringNameWithLatin1Chars("round")
+	defer methodName31.Destroy()
+	log.Debug("globalVector2MethodBindings.method_round", zap.Any("value", methodName31))
+	globalVector2MethodBindings.method_round = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName31.AsGDExtensionConstStringNamePtr(), 2428350749)
 	if globalVector2MethodBindings.method_round == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_round")
 	}
-	methodName31 := NewStringNameWithLatin1Chars("aspect")
-	defer methodName31.Destroy()
-	log.Debug("globalVector2MethodBindings.method_aspect", zap.Any("value", methodName31))
-	globalVector2MethodBindings.method_aspect = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName31.AsGDExtensionConstStringNamePtr(), 466405837)
+	methodName32 := NewStringNameWithLatin1Chars("aspect")
+	defer methodName32.Destroy()
+	log.Debug("globalVector2MethodBindings.method_aspect", zap.Any("value", methodName32))
+	globalVector2MethodBindings.method_aspect = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName32.AsGDExtensionConstStringNamePtr(), 466405837)
 	if globalVector2MethodBindings.method_aspect == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_aspect")
 	}
-	methodName32 := NewStringNameWithLatin1Chars("dot")
-	defer methodName32.Destroy()
-	log.Debug("globalVector2MethodBindings.method_dot", zap.Any("value", methodName32))
-	globalVector2MethodBindings.method_dot = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName32.AsGDExtensionConstStringNamePtr(), 3819070308)
+	methodName33 := NewStringNameWithLatin1Chars("dot")
+	defer methodName33.Destroy()
+	log.Debug("globalVector2MethodBindings.method_dot", zap.Any("value", methodName33))
+	globalVector2MethodBindings.method_dot = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName33.AsGDExtensionConstStringNamePtr(), 3819070308)
 	if globalVector2MethodBindings.method_dot == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_dot")
 	}
-	methodName33 := NewStringNameWithLatin1Chars("slide")
-	defer methodName33.Destroy()
-	log.Debug("globalVector2MethodBindings.method_slide", zap.Any("value", methodName33))
-	globalVector2MethodBindings.method_slide = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName33.AsGDExtensionConstStringNamePtr(), 2026743667)
+	methodName34 := NewStringNameWithLatin1Chars("slide")
+	defer methodName34.Destroy()
+	log.Debug("globalVector2MethodBindings.method_slide", zap.Any("value", methodName34))
+	globalVector2MethodBindings.method_slide = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName34.AsGDExtensionConstStringNamePtr(), 2026743667)
 	if globalVector2MethodBindings.method_slide == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_slide")
 	}
-	methodName34 := NewStringNameWithLatin1Chars("bounce")
-	defer methodName34.Destroy()
-	log.Debug("globalVector2MethodBindings.method_bounce", zap.Any("value", methodName34))
-	globalVector2MethodBindings.method_bounce = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName34.AsGDExtensionConstStringNamePtr(), 2026743667)
+	methodName35 := NewStringNameWithLatin1Chars("bounce")
+	defer methodName35.Destroy()
+	log.Debug("globalVector2MethodBindings.method_bounce", zap.Any("value", methodName35))
+	globalVector2MethodBindings.method_bounce = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName35.AsGDExtensionConstStringNamePtr(), 2026743667)
 	if globalVector2MethodBindings.method_bounce == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_bounce")
 	}
-	methodName35 := NewStringNameWithLatin1Chars("reflect")
-	defer methodName35.Destroy()
-	log.Debug("globalVector2MethodBindings.method_reflect", zap.Any("value", methodName35))
-	globalVector2MethodBindings.method_reflect = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName35.AsGDExtensionConstStringNamePtr(), 2026743667)
+	methodName36 := NewStringNameWithLatin1Chars("reflect")
+	defer methodName36.Destroy()
+	log.Debug("globalVector2MethodBindings.method_reflect", zap.Any("value", methodName36))
+	globalVector2MethodBindings.method_reflect = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName36.AsGDExtensionConstStringNamePtr(), 2026743667)
 	if globalVector2MethodBindings.method_reflect == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_reflect")
 	}
-	methodName36 := NewStringNameWithLatin1Chars("cross")
-	defer methodName36.Destroy()
-	log.Debug("globalVector2MethodBindings.method_cross", zap.Any("value", methodName36))
-	globalVector2MethodBindings.method_cross = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName36.AsGDExtensionConstStringNamePtr(), 3819070308)
+	methodName37 := NewStringNameWithLatin1Chars("cross")
+	defer methodName37.Destroy()
+	log.Debug("globalVector2MethodBindings.method_cross", zap.Any("value", methodName37))
+	globalVector2MethodBindings.method_cross = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName37.AsGDExtensionConstStringNamePtr(), 3819070308)
 	if globalVector2MethodBindings.method_cross == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_cross")
 	}
-	methodName37 := NewStringNameWithLatin1Chars("abs")
-	defer methodName37.Destroy()
-	log.Debug("globalVector2MethodBindings.method_abs", zap.Any("value", methodName37))
-	globalVector2MethodBindings.method_abs = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName37.AsGDExtensionConstStringNamePtr(), 2428350749)
+	methodName38 := NewStringNameWithLatin1Chars("abs")
+	defer methodName38.Destroy()
+	log.Debug("globalVector2MethodBindings.method_abs", zap.Any("value", methodName38))
+	globalVector2MethodBindings.method_abs = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName38.AsGDExtensionConstStringNamePtr(), 2428350749)
 	if globalVector2MethodBindings.method_abs == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_abs")
 	}
-	methodName38 := NewStringNameWithLatin1Chars("sign")
-	defer methodName38.Destroy()
-	log.Debug("globalVector2MethodBindings.method_sign", zap.Any("value", methodName38))
-	globalVector2MethodBindings.method_sign = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName38.AsGDExtensionConstStringNamePtr(), 2428350749)
+	methodName39 := NewStringNameWithLatin1Chars("sign")
+	defer methodName39.Destroy()
+	log.Debug("globalVector2MethodBindings.method_sign", zap.Any("value", methodName39))
+	globalVector2MethodBindings.method_sign = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName39.AsGDExtensionConstStringNamePtr(), 2428350749)
 	if globalVector2MethodBindings.method_sign == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_sign")
 	}
-	methodName39 := NewStringNameWithLatin1Chars("clamp")
-	defer methodName39.Destroy()
-	log.Debug("globalVector2MethodBindings.method_clamp", zap.Any("value", methodName39))
-	globalVector2MethodBindings.method_clamp = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName39.AsGDExtensionConstStringNamePtr(), 318031021)
+	methodName40 := NewStringNameWithLatin1Chars("clamp")
+	defer methodName40.Destroy()
+	log.Debug("globalVector2MethodBindings.method_clamp", zap.Any("value", methodName40))
+	globalVector2MethodBindings.method_clamp = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName40.AsGDExtensionConstStringNamePtr(), 318031021)
 	if globalVector2MethodBindings.method_clamp == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_clamp")
 	}
-	methodName40 := NewStringNameWithLatin1Chars("clampf")
-	defer methodName40.Destroy()
-	log.Debug("globalVector2MethodBindings.method_clampf", zap.Any("value", methodName40))
-	globalVector2MethodBindings.method_clampf = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName40.AsGDExtensionConstStringNamePtr(), 3464402636)
+	methodName41 := NewStringNameWithLatin1Chars("clampf")
+	defer methodName41.Destroy()
+	log.Debug("globalVector2MethodBindings.method_clampf", zap.Any("value", methodName41))
+	globalVector2MethodBindings.method_clampf = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName41.AsGDExtensionConstStringNamePtr(), 3464402636)
 	if globalVector2MethodBindings.method_clampf == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_clampf")
 	}
-	methodName41 := NewStringNameWithLatin1Chars("snapped")
-	defer methodName41.Destroy()
-	log.Debug("globalVector2MethodBindings.method_snapped", zap.Any("value", methodName41))
-	globalVector2MethodBindings.method_snapped = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName41.AsGDExtensionConstStringNamePtr(), 2026743667)
+	methodName42 := NewStringNameWithLatin1Chars("snapped")
+	defer methodName42.Destroy()
+	log.Debug("globalVector2MethodBindings.method_snapped", zap.Any("value", methodName42))
+	globalVector2MethodBindings.method_snapped = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName42.AsGDExtensionConstStringNamePtr(), 2026743667)
 	if globalVector2MethodBindings.method_snapped == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_snapped")
 	}
-	methodName42 := NewStringNameWithLatin1Chars("snappedf")
-	defer methodName42.Destroy()
-	log.Debug("globalVector2MethodBindings.method_snappedf", zap.Any("value", methodName42))
-	globalVector2MethodBindings.method_snappedf = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName42.AsGDExtensionConstStringNamePtr(), 2544004089)
+	methodName43 := NewStringNameWithLatin1Chars("snappedf")
+	defer methodName43.Destroy()
+	log.Debug("globalVector2MethodBindings.method_snappedf", zap.Any("value", methodName43))
+	globalVector2MethodBindings.method_snappedf = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName43.AsGDExtensionConstStringNamePtr(), 2544004089)
 	if globalVector2MethodBindings.method_snappedf == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_snappedf")
 	}
-	methodName43 := NewStringNameWithLatin1Chars("min")
-	defer methodName43.Destroy()
-	log.Debug("globalVector2MethodBindings.method_min", zap.Any("value", methodName43))
-	globalVector2MethodBindings.method_min = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName43.AsGDExtensionConstStringNamePtr(), 2026743667)
+	methodName44 := NewStringNameWithLatin1Chars("min")
+	defer methodName44.Destroy()
+	log.Debug("globalVector2MethodBindings.method_min", zap.Any("value", methodName44))
+	globalVector2MethodBindings.method_min = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName44.AsGDExtensionConstStringNamePtr(), 2026743667)
 	if globalVector2MethodBindings.method_min == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_min")
 	}
-	methodName44 := NewStringNameWithLatin1Chars("minf")
-	defer methodName44.Destroy()
-	log.Debug("globalVector2MethodBindings.method_minf", zap.Any("value", methodName44))
-	globalVector2MethodBindings.method_minf = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName44.AsGDExtensionConstStringNamePtr(), 2544004089)
+	methodName45 := NewStringNameWithLatin1Chars("minf")
+	defer methodName45.Destroy()
+	log.Debug("globalVector2MethodBindings.method_minf", zap.Any("value", methodName45))
+	globalVector2MethodBindings.method_minf = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName45.AsGDExtensionConstStringNamePtr(), 2544004089)
 	if globalVector2MethodBindings.method_minf == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_minf")
 	}
-	methodName45 := NewStringNameWithLatin1Chars("max")
-	defer methodName45.Destroy()
-	log.Debug("globalVector2MethodBindings.method_max", zap.Any("value", methodName45))
-	globalVector2MethodBindings.method_max = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName45.AsGDExtensionConstStringNamePtr(), 2026743667)
+	methodName46 := NewStringNameWithLatin1Chars("max")
+	defer methodName46.Destroy()
+	log.Debug("globalVector2MethodBindings.method_max", zap.Any("value", methodName46))
+	globalVector2MethodBindings.method_max = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName46.AsGDExtensionConstStringNamePtr(), 2026743667)
 	if globalVector2MethodBindings.method_max == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_max")
 	}
-	methodName46 := NewStringNameWithLatin1Chars("maxf")
-	defer methodName46.Destroy()
-	log.Debug("globalVector2MethodBindings.method_maxf", zap.Any("value", methodName46))
-	globalVector2MethodBindings.method_maxf = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName46.AsGDExtensionConstStringNamePtr(), 2544004089)
+	methodName47 := NewStringNameWithLatin1Chars("maxf")
+	defer methodName47.Destroy()
+	log.Debug("globalVector2MethodBindings.method_maxf", zap.Any("value", methodName47))
+	globalVector2MethodBindings.method_maxf = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName47.AsGDExtensionConstStringNamePtr(), 2544004089)
 	if globalVector2MethodBindings.method_maxf == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_maxf")
 	}
-	methodName47 := NewStringNameWithLatin1Chars("from_angle")
-	defer methodName47.Destroy()
-	log.Debug("globalVector2MethodBindings.method_from_angle", zap.Any("value", methodName47))
-	globalVector2MethodBindings.method_from_angle = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName47.AsGDExtensionConstStringNamePtr(), 889263119)
+	methodName48 := NewStringNameWithLatin1Chars("from_angle")
+	defer methodName48.Destroy()
+	log.Debug("globalVector2MethodBindings.method_from_angle", zap.Any("value", methodName48))
+	globalVector2MethodBindings.method_from_angle = CallFunc_GDExtensionInterfaceVariantGetPtrBuiltinMethod(GDEXTENSION_VARIANT_TYPE_VECTOR2, methodName48.AsGDExtensionConstStringNamePtr(), 889263119)
 	if globalVector2MethodBindings.method_from_angle == nil {
 		missingMethods = append(missingMethods, "globalVector2MethodBindings.method_from_angle")
 	}

@@ -4257,6 +4257,29 @@ func (cx *Vector2) IsFinite() bool {
 	return ret
 }
 
+/* Inverse : inverse
+ * is_vararg = false, is_static = false
+ * goReturnType(Vector2) -> Vector2
+ */
+func (cx *Vector2) Inverse() Vector2 {
+	// Call-scoped pinner: the builtin call reads these pointer values
+	// synchronously and retains no reference to the Go cells behind them.
+	var pinner runtime.Pinner
+	defer pinner.Unpin()
+	mb := globalVector2MethodBindings.method_inverse
+	if mb == nil {
+		log.Panic("method bind cannot be nil")
+	}
+	bx := cx.NativePtr()
+	pinner.Pin(bx)
+	if bx == nil {
+		log.Panic("object cannot be nil")
+	}
+
+	ret := CallBuiltinMethodPtrRet[Vector2](mb, bx, nil)
+	return ret
+}
+
 /* Posmod : posmod
  * is_vararg = false, is_static = false
  * goReturnType(Vector2) -> Vector2
@@ -25438,7 +25461,7 @@ func (cx *Array) Find(what Variant, from int64) int64 {
  * is_vararg = false, is_static = false
  * goReturnType(int) -> int64
  */
-func (cx *Array) FindCustom(method Callable, from int64) int64 {
+func (cx *Array) FindCustom(callable Callable, from int64) int64 {
 	// Call-scoped pinner: the builtin call reads these pointer values
 	// synchronously and retains no reference to the Go cells behind them.
 	var pinner runtime.Pinner
@@ -25454,7 +25477,7 @@ func (cx *Array) FindCustom(method Callable, from int64) int64 {
 	}
 	sz := 2
 	args := make([]GDExtensionTypePtr, sz, sz)
-	args[0] = (GDExtensionTypePtr)(&method)
+	args[0] = (GDExtensionTypePtr)(&callable)
 
 	pinner.Pin(args[0])
 	args[1] = Int64Encoder.EncodeTypePtr(from)
@@ -25502,7 +25525,7 @@ func (cx *Array) Rfind(what Variant, from int64) int64 {
  * is_vararg = false, is_static = false
  * goReturnType(int) -> int64
  */
-func (cx *Array) RfindCustom(method Callable, from int64) int64 {
+func (cx *Array) RfindCustom(callable Callable, from int64) int64 {
 	// Call-scoped pinner: the builtin call reads these pointer values
 	// synchronously and retains no reference to the Go cells behind them.
 	var pinner runtime.Pinner
@@ -25518,7 +25541,7 @@ func (cx *Array) RfindCustom(method Callable, from int64) int64 {
 	}
 	sz := 2
 	args := make([]GDExtensionTypePtr, sz, sz)
-	args[0] = (GDExtensionTypePtr)(&method)
+	args[0] = (GDExtensionTypePtr)(&callable)
 
 	pinner.Pin(args[0])
 	args[1] = Int64Encoder.EncodeTypePtr(from)
@@ -25928,7 +25951,7 @@ func (cx *Array) Slice(begin int64, end int64, step int64, deep bool) Array {
  * is_vararg = false, is_static = false
  * goReturnType(Array) -> Array
  */
-func (cx *Array) Filter(method Callable) Array {
+func (cx *Array) Filter(callable Callable) Array {
 	// Call-scoped pinner: the builtin call reads these pointer values
 	// synchronously and retains no reference to the Go cells behind them.
 	var pinner runtime.Pinner
@@ -25944,7 +25967,7 @@ func (cx *Array) Filter(method Callable) Array {
 	}
 	sz := 1
 	args := make([]GDExtensionTypePtr, sz, sz)
-	args[0] = (GDExtensionTypePtr)(&method)
+	args[0] = (GDExtensionTypePtr)(&callable)
 
 	pinner.Pin(args[0])
 
@@ -25957,7 +25980,7 @@ func (cx *Array) Filter(method Callable) Array {
  * is_vararg = false, is_static = false
  * goReturnType(Array) -> Array
  */
-func (cx *Array) Map(method Callable) Array {
+func (cx *Array) Map(callable Callable) Array {
 	// Call-scoped pinner: the builtin call reads these pointer values
 	// synchronously and retains no reference to the Go cells behind them.
 	var pinner runtime.Pinner
@@ -25973,7 +25996,7 @@ func (cx *Array) Map(method Callable) Array {
 	}
 	sz := 1
 	args := make([]GDExtensionTypePtr, sz, sz)
-	args[0] = (GDExtensionTypePtr)(&method)
+	args[0] = (GDExtensionTypePtr)(&callable)
 
 	pinner.Pin(args[0])
 
@@ -25986,7 +26009,7 @@ func (cx *Array) Map(method Callable) Array {
  * is_vararg = false, is_static = false
  * goReturnType(Variant) -> Variant
  */
-func (cx *Array) Reduce(method Callable, accum Variant) Variant {
+func (cx *Array) Reduce(callable Callable, accum Variant) Variant {
 	// Call-scoped pinner: the builtin call reads these pointer values
 	// synchronously and retains no reference to the Go cells behind them.
 	var pinner runtime.Pinner
@@ -26002,7 +26025,7 @@ func (cx *Array) Reduce(method Callable, accum Variant) Variant {
 	}
 	sz := 2
 	args := make([]GDExtensionTypePtr, sz, sz)
-	args[0] = (GDExtensionTypePtr)(&method)
+	args[0] = (GDExtensionTypePtr)(&callable)
 
 	pinner.Pin(args[0])
 	args[1] = (GDExtensionTypePtr)(&accum)
@@ -26018,7 +26041,7 @@ func (cx *Array) Reduce(method Callable, accum Variant) Variant {
  * is_vararg = false, is_static = false
  * goReturnType(bool) -> bool
  */
-func (cx *Array) Any(method Callable) bool {
+func (cx *Array) Any(callable Callable) bool {
 	// Call-scoped pinner: the builtin call reads these pointer values
 	// synchronously and retains no reference to the Go cells behind them.
 	var pinner runtime.Pinner
@@ -26034,7 +26057,7 @@ func (cx *Array) Any(method Callable) bool {
 	}
 	sz := 1
 	args := make([]GDExtensionTypePtr, sz, sz)
-	args[0] = (GDExtensionTypePtr)(&method)
+	args[0] = (GDExtensionTypePtr)(&callable)
 
 	pinner.Pin(args[0])
 
@@ -26047,7 +26070,7 @@ func (cx *Array) Any(method Callable) bool {
  * is_vararg = false, is_static = false
  * goReturnType(bool) -> bool
  */
-func (cx *Array) All(method Callable) bool {
+func (cx *Array) All(callable Callable) bool {
 	// Call-scoped pinner: the builtin call reads these pointer values
 	// synchronously and retains no reference to the Go cells behind them.
 	var pinner runtime.Pinner
@@ -26063,7 +26086,7 @@ func (cx *Array) All(method Callable) bool {
 	}
 	sz := 1
 	args := make([]GDExtensionTypePtr, sz, sz)
-	args[0] = (GDExtensionTypePtr)(&method)
+	args[0] = (GDExtensionTypePtr)(&callable)
 
 	pinner.Pin(args[0])
 

@@ -110,11 +110,11 @@ for statics, so those call sites work unchanged.
 
 ### B3. Generated virtual interfaces (Category B catalog)
 
-`pkg/builtin/classes.interfaces.gen.go` carries 1,437
+`pkg/builtin/classes.interfaces.gen.go` carries 1,449
 `TODO: Implement virtual method` comments, emitted by
 `cmd/generate/builtin/classes.interfaces.go.tmpl`. This is the Category-B
 virtual surface from `cmd/generate/gdclassimpl/virtual_census.json` (total
-1,437 virtuals = 524 Category A cataloged + 913 Category B): bindable by
+1,449 virtuals = 529 Category A cataloged + 920 Category B): bindable by
 name today, but absent from the compile-checked `<Class>Virtuals` catalog.
 
 Scope: expand the virtual surface catalog; the done-state is measurable (the

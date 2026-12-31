@@ -80,6 +80,22 @@ type RefAnimationNodeExtension interface {
 	Ref
 	Ptr() AnimationNodeExtension
 }
+type RefAnimationNodeObserver interface {
+	Ref
+	Ptr() AnimationNodeObserver
+}
+type RefAnimationNodeObserverBlendSpace interface {
+	Ref
+	Ptr() AnimationNodeObserverBlendSpace
+}
+type RefAnimationNodeObserverOneShot interface {
+	Ref
+	Ptr() AnimationNodeObserverOneShot
+}
+type RefAnimationNodeObserverTransition interface {
+	Ref
+	Ptr() AnimationNodeObserverTransition
+}
 type RefAnimationNodeOneShot interface {
 	Ref
 	Ptr() AnimationNodeOneShot
@@ -764,6 +780,14 @@ type RefFontVariation interface {
 	Ref
 	Ptr() FontVariation
 }
+type RefFuzzySearch interface {
+	Ref
+	Ptr() FuzzySearch
+}
+type RefFuzzySearchMatch interface {
+	Ref
+	Ptr() FuzzySearchMatch
+}
 type RefGDExtension interface {
 	Ref
 	Ptr() GDExtension
@@ -1324,6 +1348,10 @@ type RefOpenXRSpatialComponentPolygon2DList interface {
 	Ref
 	Ptr() OpenXRSpatialComponentPolygon2DList
 }
+type RefOpenXRSpatialContainerState interface {
+	Ref
+	Ptr() OpenXRSpatialContainerState
+}
 type RefOpenXRSpatialContextPersistenceConfig interface {
 	Ref
 	Ptr() OpenXRSpatialContextPersistenceConfig
@@ -1391,6 +1419,54 @@ type RefParticleProcessMaterial interface {
 type RefPhysicalSkyMaterial interface {
 	Ref
 	Ptr() PhysicalSkyMaterial
+}
+type RefPhysicsCastMotionResult2D interface {
+	Ref
+	Ptr() PhysicsCastMotionResult2D
+}
+type RefPhysicsCastMotionResult3D interface {
+	Ref
+	Ptr() PhysicsCastMotionResult3D
+}
+type RefPhysicsCollideShapeResult2D interface {
+	Ref
+	Ptr() PhysicsCollideShapeResult2D
+}
+type RefPhysicsCollideShapeResult3D interface {
+	Ref
+	Ptr() PhysicsCollideShapeResult3D
+}
+type RefPhysicsGetRestInfoResult2D interface {
+	Ref
+	Ptr() PhysicsGetRestInfoResult2D
+}
+type RefPhysicsGetRestInfoResult3D interface {
+	Ref
+	Ptr() PhysicsGetRestInfoResult3D
+}
+type RefPhysicsIntersectPointResult2D interface {
+	Ref
+	Ptr() PhysicsIntersectPointResult2D
+}
+type RefPhysicsIntersectPointResult3D interface {
+	Ref
+	Ptr() PhysicsIntersectPointResult3D
+}
+type RefPhysicsIntersectRayResult2D interface {
+	Ref
+	Ptr() PhysicsIntersectRayResult2D
+}
+type RefPhysicsIntersectRayResult3D interface {
+	Ref
+	Ptr() PhysicsIntersectRayResult3D
+}
+type RefPhysicsIntersectShapeResult2D interface {
+	Ref
+	Ptr() PhysicsIntersectShapeResult2D
+}
+type RefPhysicsIntersectShapeResult3D interface {
+	Ref
+	Ptr() PhysicsIntersectShapeResult3D
 }
 type RefPhysicsMaterial interface {
 	Ref
@@ -1696,6 +1772,10 @@ type RefResourceImporterShaderFile interface {
 	Ref
 	Ptr() ResourceImporterShaderFile
 }
+type RefResourceImporterStreamedTexture interface {
+	Ref
+	Ptr() ResourceImporterStreamedTexture
+}
 type RefResourceImporterTexture interface {
 	Ref
 	Ptr() ResourceImporterTexture
@@ -1895,6 +1975,10 @@ type RefStreamPeerTLS interface {
 type RefStreamPeerUDS interface {
 	Ref
 	Ptr() StreamPeerUDS
+}
+type RefStreamedTexture2D interface {
+	Ref
+	Ptr() StreamedTexture2D
 }
 type RefStyleBox interface {
 	Ref
@@ -2104,6 +2188,10 @@ type RefVisualShader interface {
 	Ref
 	Ptr() VisualShader
 }
+type RefVisualShaderGroup interface {
+	Ref
+	Ptr() VisualShaderGroup
+}
 type RefVisualShaderNode interface {
 	Ref
 	Ptr() VisualShaderNode
@@ -2224,9 +2312,21 @@ type RefVisualShaderNodeGlobalExpression interface {
 	Ref
 	Ptr() VisualShaderNodeGlobalExpression
 }
+type RefVisualShaderNodeGroup interface {
+	Ref
+	Ptr() VisualShaderNodeGroup
+}
 type RefVisualShaderNodeGroupBase interface {
 	Ref
 	Ptr() VisualShaderNodeGroupBase
+}
+type RefVisualShaderNodeGroupInput interface {
+	Ref
+	Ptr() VisualShaderNodeGroupInput
+}
+type RefVisualShaderNodeGroupOutput interface {
+	Ref
+	Ptr() VisualShaderNodeGroupOutput
 }
 type RefVisualShaderNodeIf interface {
 	Ref

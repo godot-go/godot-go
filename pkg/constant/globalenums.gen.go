@@ -508,7 +508,8 @@ const (
 	PROPERTY_HINT_GROUP_ENABLE             PropertyHint = 42
 	PROPERTY_HINT_INPUT_NAME               PropertyHint = 43
 	PROPERTY_HINT_FILE_PATH                PropertyHint = 44
-	PROPERTY_HINT_MAX                      PropertyHint = 45
+	PROPERTY_HINT_AUDIO_BUS                PropertyHint = 45
+	PROPERTY_HINT_MAX                      PropertyHint = 46
 )
 
 type PropertyUsageFlags int

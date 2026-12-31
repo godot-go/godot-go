@@ -29,9 +29,6 @@ type AESContext interface {
 }
 type AStar2D interface {
 	RefCounted
-	// TODO: Implement virtual method: Internal_FilterNeighbor(from_id int64,neighbor_id int64,) bool
-	// TODO: Implement virtual method: Internal_EstimateCost(from_id int64,end_id int64,) float32
-	// TODO: Implement virtual method: Internal_ComputeCost(from_id int64,to_id int64,) float32
 	GetAvailablePointId() int64
 	AddPoint(id int64, position Vector2, weight_scale float32)
 	GetPointPosition(id int64) Vector2
@@ -57,12 +54,13 @@ type AStar2D interface {
 	GetClosestPositionInSegment(to_position Vector2) Vector2
 	GetPointPath(from_id int64, to_id int64, allow_partial_path bool) PackedVector2Array
 	GetIdPath(from_id int64, to_id int64, allow_partial_path bool) PackedInt64Array
-}
-type AStar3D interface {
-	RefCounted
 	// TODO: Implement virtual method: Internal_FilterNeighbor(from_id int64,neighbor_id int64,) bool
 	// TODO: Implement virtual method: Internal_EstimateCost(from_id int64,end_id int64,) float32
 	// TODO: Implement virtual method: Internal_ComputeCost(from_id int64,to_id int64,) float32
+
+}
+type AStar3D interface {
+	RefCounted
 	GetAvailablePointId() int64
 	AddPoint(id int64, position Vector3, weight_scale float32)
 	GetPointPosition(id int64) Vector3
@@ -88,11 +86,13 @@ type AStar3D interface {
 	GetClosestPositionInSegment(to_position Vector3) Vector3
 	GetPointPath(from_id int64, to_id int64, allow_partial_path bool) PackedVector3Array
 	GetIdPath(from_id int64, to_id int64, allow_partial_path bool) PackedInt64Array
+	// TODO: Implement virtual method: Internal_FilterNeighbor(from_id int64,neighbor_id int64,) bool
+	// TODO: Implement virtual method: Internal_EstimateCost(from_id int64,end_id int64,) float32
+	// TODO: Implement virtual method: Internal_ComputeCost(from_id int64,to_id int64,) float32
+
 }
 type AStarGrid2D interface {
 	RefCounted
-	// TODO: Implement virtual method: Internal_EstimateCost(from_id Vector2i,end_id Vector2i,) float32
-	// TODO: Implement virtual method: Internal_ComputeCost(from_id Vector2i,to_id Vector2i,) float32
 	SetRegion(region Rect2i)
 	GetRegion() Rect2i
 	SetSize(size Vector2i)
@@ -126,6 +126,9 @@ type AStarGrid2D interface {
 	GetPointDataInRegion(region Rect2i) Dictionary
 	GetPointPath(from_id Vector2i, to_id Vector2i, allow_partial_path bool) PackedVector2Array
 	GetIdPath(from_id Vector2i, to_id Vector2i, allow_partial_path bool) Vector2i
+	// TODO: Implement virtual method: Internal_EstimateCost(from_id Vector2i,end_id Vector2i,) float32
+	// TODO: Implement virtual method: Internal_ComputeCost(from_id Vector2i,to_id Vector2i,) float32
+
 }
 type AcceptDialog interface {
 	Window
@@ -416,7 +419,6 @@ type AnimationLibrary interface {
 }
 type AnimationMixer interface {
 	Node
-	// TODO: Implement virtual method: Internal_PostProcessKeyValue(animation RefAnimation,track int32,value Variant,object_id uint64,object_sub_idx int32,) Variant
 	AddAnimationLibrary(name StringName, library RefAnimationLibrary) Error
 	RemoveAnimationLibrary(name StringName)
 	RenameAnimationLibrary(name StringName, newname StringName)
@@ -457,17 +459,11 @@ type AnimationMixer interface {
 	IsResetOnSaveEnabled() bool
 	FindAnimation(animation RefAnimation) StringName
 	FindAnimationLibrary(animation RefAnimation) StringName
+	// TODO: Implement virtual method: Internal_PostProcessKeyValue(animation RefAnimation,track int32,value Variant,object_id uint64,object_sub_idx int32,) Variant
+
 }
 type AnimationNode interface {
 	Resource
-	// TODO: Implement virtual method: Internal_GetChildNodes() Dictionary
-	// TODO: Implement virtual method: Internal_GetParameterList() Array
-	// TODO: Implement virtual method: Internal_GetChildByName(name StringName,) RefAnimationNode
-	// TODO: Implement virtual method: Internal_GetParameterDefaultValue(parameter StringName,) Variant
-	// TODO: Implement virtual method: Internal_IsParameterReadOnly(parameter StringName,) bool
-	// TODO: Implement virtual method: Internal_Process(time float64,seek bool,is_external_seeking bool,test_only bool,) float64
-	// TODO: Implement virtual method: Internal_GetCaption() String
-	// TODO: Implement virtual method: Internal_HasFilter() bool
 	AddInput(name String) bool
 	RemoveInput(index int32)
 	SetInputName(input int32, name String) bool
@@ -485,6 +481,15 @@ type AnimationNode interface {
 	BlendInput(input_index int32, time float64, seek bool, is_external_seeking bool, blend float32, filter AnimationNodeFilterAction, sync bool, test_only bool) float64
 	SetParameter(name StringName, value Variant)
 	GetParameter(name StringName) Variant
+	// TODO: Implement virtual method: Internal_GetChildNodes() Dictionary
+	// TODO: Implement virtual method: Internal_GetParameterList() Array
+	// TODO: Implement virtual method: Internal_GetChildByName(name StringName,) RefAnimationNode
+	// TODO: Implement virtual method: Internal_GetParameterDefaultValue(parameter StringName,) Variant
+	// TODO: Implement virtual method: Internal_IsParameterReadOnly(parameter StringName,) bool
+	// TODO: Implement virtual method: Internal_Process(time float64,seek bool,is_external_seeking bool,test_only bool,) float64
+	// TODO: Implement virtual method: Internal_GetCaption() String
+	// TODO: Implement virtual method: Internal_HasFilter() bool
+
 }
 type AnimationNodeAdd2 interface {
 	AnimationNodeSync
@@ -602,9 +607,22 @@ type AnimationNodeBlendTree interface {
 }
 type AnimationNodeExtension interface {
 	AnimationNode
-	// TODO: Implement virtual method: Internal_ProcessAnimationNode(playback_info PackedFloat64Array,test_only bool,) PackedFloat32Array
 	IsLooping(node_info PackedFloat32Array) bool
 	GetRemainingTime(node_info PackedFloat32Array, break_loop bool) float64
+	// TODO: Implement virtual method: Internal_ProcessAnimationNode(playback_info PackedFloat64Array,test_only bool,) PackedFloat32Array
+
+}
+type AnimationNodeObserver interface {
+	Resource
+}
+type AnimationNodeObserverBlendSpace interface {
+	AnimationNodeObserver
+}
+type AnimationNodeObserverOneShot interface {
+	AnimationNodeObserver
+}
+type AnimationNodeObserverTransition interface {
+	AnimationNodeObserver
 }
 type AnimationNodeOneShot interface {
 	AnimationNodeSync
@@ -772,6 +790,8 @@ type AnimationPlayer interface {
 	GetAutoplay() StringName
 	SetMovieQuitOnFinishEnabled(enabled bool)
 	IsMovieQuitOnFinishEnabled() bool
+	SetClearCacheOnStopEnabled(enabled bool)
+	IsClearCacheOnStopEnabled() bool
 	GetCurrentAnimationPosition() float64
 	GetCurrentAnimationLength() float64
 	SetSectionWithMarkers(start_marker StringName, end_marker StringName)
@@ -1116,7 +1136,7 @@ type AudioEffectHighShelfFilter interface {
 }
 type AudioEffectInstance interface {
 	RefCounted
-	// TODO: Implement virtual method: Internal_Process(src_buffer unsafe.Pointer,r_dst_buffer *AudioFrame,frame_count int32,)
+	// TODO: Implement virtual method: Internal_Process(src_buffer *AudioFrame,r_dst_buffer *AudioFrame,frame_count int32,)
 	// TODO: Implement virtual method: Internal_ProcessSilence() bool
 
 }
@@ -1297,6 +1317,12 @@ type AudioServer interface {
 }
 type AudioStream interface {
 	Resource
+	GetLength() float64
+	IsMonophonic() bool
+	InstantiatePlayback() RefAudioStreamPlayback
+	CanBeSampled() bool
+	GenerateSample() RefAudioSample
+	IsMetaStream() bool
 	// TODO: Implement virtual method: Internal_InstantiatePlayback() RefAudioStreamPlayback
 	// TODO: Implement virtual method: Internal_GetStreamName() String
 	// TODO: Implement virtual method: Internal_GetLength() float64
@@ -1307,12 +1333,7 @@ type AudioStream interface {
 	// TODO: Implement virtual method: Internal_GetParameterList() Dictionary
 	// TODO: Implement virtual method: Internal_HasLoop() bool
 	// TODO: Implement virtual method: Internal_GetBarBeats() int32
-	GetLength() float64
-	IsMonophonic() bool
-	InstantiatePlayback() RefAudioStreamPlayback
-	CanBeSampled() bool
-	GenerateSample() RefAudioSample
-	IsMetaStream() bool
+
 }
 type AudioStreamGenerator interface {
 	AudioStream
@@ -1399,6 +1420,15 @@ type AudioStreamOggVorbis interface {
 }
 type AudioStreamPlayback interface {
 	RefCounted
+	SetSamplePlayback(playback_sample RefAudioSamplePlayback)
+	GetSamplePlayback() RefAudioSamplePlayback
+	MixAudio(rate_scale float32, frames int32) PackedVector2Array
+	Start(from_pos float64)
+	Seek(time float64)
+	Stop()
+	GetLoopCount() int32
+	GetPlaybackPosition() float64
+	IsPlaying() bool
 	// TODO: Implement virtual method: Internal_Start(from_pos float64,)
 	// TODO: Implement virtual method: Internal_Stop()
 	// TODO: Implement virtual method: Internal_IsPlaying() bool
@@ -1409,15 +1439,7 @@ type AudioStreamPlayback interface {
 	// TODO: Implement virtual method: Internal_TagUsedStreams()
 	// TODO: Implement virtual method: Internal_SetParameter(name StringName,value Variant,)
 	// TODO: Implement virtual method: Internal_GetParameter(name StringName,) Variant
-	SetSamplePlayback(playback_sample RefAudioSamplePlayback)
-	GetSamplePlayback() RefAudioSamplePlayback
-	MixAudio(rate_scale float32, frames int32) PackedVector2Array
-	Start(from_pos float64)
-	Seek(time float64)
-	Stop()
-	GetLoopCount() int32
-	GetPlaybackPosition() float64
-	IsPlaying() bool
+
 }
 type AudioStreamPlaybackInteractive interface {
 	AudioStreamPlayback
@@ -1441,9 +1463,10 @@ type AudioStreamPlaybackPolyphonic interface {
 }
 type AudioStreamPlaybackResampled interface {
 	AudioStreamPlayback
+	BeginResample()
 	// TODO: Implement virtual method: Internal_MixResampled(dst_buffer *AudioFrame,frame_count int32,) int32
 	// TODO: Implement virtual method: Internal_GetStreamSamplingRate() float32
-	BeginResample()
+
 }
 type AudioStreamPlaybackSynchronized interface {
 	AudioStreamPlayback
@@ -1652,11 +1675,10 @@ type BackBufferCopy interface {
 }
 type BaseButton interface {
 	Control
-	// TODO: Implement virtual method: Internal_Pressed()
-	// TODO: Implement virtual method: Internal_Toggled(toggled_on bool,)
+	Press()
 	SetPressed(pressed bool)
-	IsPressed() bool
 	SetPressedNoSignal(pressed bool)
+	IsPressed() bool
 	IsHovered() bool
 	SetToggleMode(enabled bool)
 	IsToggleMode() bool
@@ -1677,6 +1699,9 @@ type BaseButton interface {
 	GetShortcut() RefShortcut
 	SetButtonGroup(button_group RefButtonGroup)
 	GetButtonGroup() RefButtonGroup
+	// TODO: Implement virtual method: Internal_Pressed()
+	// TODO: Implement virtual method: Internal_Toggled(toggled_on bool,)
+
 }
 type BaseMaterial3D interface {
 	Material
@@ -1913,6 +1938,22 @@ type BoneMap interface {
 	SetSkeletonBoneName(profile_bone_name StringName, skeleton_bone_name StringName)
 	FindProfileBoneName(skeleton_bone_name StringName) StringName
 }
+type BoneSpaceAdjuster3D interface {
+	SkeletonModifier3D
+	SetUseBoneSkinScaleForAllBones(enabled bool)
+	AreAllBonesUsingBoneSkinScale() bool
+	SetBoneName(index int32, bone_name StringName)
+	GetBoneName(index int32) StringName
+	SetBone(index int32, bone int32)
+	GetBone(index int32) int32
+	SetUseBoneSkinScale(index int32, enabled bool)
+	IsUsingBoneSkinScale(index int32) bool
+	SetBoneScale(index int32, scale Vector3)
+	GetBoneScale(index int32) Vector3
+	SetSettingSize(size int32)
+	GetSettingSize() int32
+	ClearSetting()
+}
 type BoneTwistDisperser3D interface {
 	SkeletonModifier3D
 	SetSettingCount(count int32)
@@ -1957,6 +1998,8 @@ type BoxContainer interface {
 	GetAlignment() BoxContainerAlignmentMode
 	SetVertical(vertical bool)
 	IsVertical() bool
+	SetReverseSort(reverse_sort bool)
+	IsReverseSort() bool
 }
 type BoxMesh interface {
 	PrimitiveMesh
@@ -2489,10 +2532,6 @@ type CameraAttributesPractical interface {
 }
 type CameraFeed interface {
 	RefCounted
-	// TODO: Implement virtual method: Internal_ActivateFeed() bool
-	// TODO: Implement virtual method: Internal_DeactivateFeed()
-	// TODO: Implement virtual method: Internal_SetFormat(index int32,parameters Dictionary,) bool
-	// TODO: Implement virtual method: Internal_GetFormats() Array
 	GetId() int32
 	IsActive() bool
 	SetActive(active bool)
@@ -2510,6 +2549,11 @@ type CameraFeed interface {
 	GetDatatype() CameraFeedFeedDataType
 	GetFormats() Array
 	SetFormat(index int32, parameters Dictionary) bool
+	// TODO: Implement virtual method: Internal_ActivateFeed() bool
+	// TODO: Implement virtual method: Internal_DeactivateFeed()
+	// TODO: Implement virtual method: Internal_SetFormat(index int32,parameters Dictionary,) bool
+	// TODO: Implement virtual method: Internal_GetFormats() Array
+
 }
 type CameraServer interface {
 	Object
@@ -2541,7 +2585,6 @@ type CanvasGroup interface {
 }
 type CanvasItem interface {
 	Node
-	// TODO: Implement virtual method: Internal_Draw()
 	GetCanvasItem() RID
 	SetVisible(visible bool)
 	IsVisible() bool
@@ -2635,6 +2678,8 @@ type CanvasItem interface {
 	GetClipChildrenMode() CanvasItemClipChildrenMode
 	SetOversamplingWithScale(enabled CanvasItemOversamplingWithScale)
 	GetOversamplingWithScale() CanvasItemOversamplingWithScale
+	// TODO: Implement virtual method: Internal_Draw()
+
 }
 type CanvasItemMaterial interface {
 	Material
@@ -2927,12 +2972,10 @@ type ClassDB interface {
 	ClassGetIntegerConstantEnum(class StringName, name StringName, no_inheritance bool) StringName
 	IsClassEnumBitfield(class StringName, enum StringName, no_inheritance bool) bool
 	IsClassEnabled(class StringName) bool
+	IsClassExposed(class StringName) bool
 }
 type CodeEdit interface {
 	TextEdit
-	// TODO: Implement virtual method: Internal_ConfirmCodeCompletion(replace bool,)
-	// TODO: Implement virtual method: Internal_RequestCodeCompletion(force bool,)
-	// TODO: Implement virtual method: Internal_FilterCodeCompletionCandidates(candidates Dictionary,) Dictionary
 	SetIndentSize(size int32)
 	GetIndentSize() int32
 	SetIndentUsingSpaces(use_spaces bool)
@@ -3047,6 +3090,10 @@ type CodeEdit interface {
 	JoinLines(line_ending String)
 	DuplicateSelection()
 	DuplicateLines()
+	// TODO: Implement virtual method: Internal_ConfirmCodeCompletion(replace bool,)
+	// TODO: Implement virtual method: Internal_RequestCodeCompletion(force bool,)
+	// TODO: Implement virtual method: Internal_FilterCodeCompletionCandidates(candidates Dictionary,) Dictionary
+
 }
 type CodeHighlighter interface {
 	SyntaxHighlighter
@@ -3081,11 +3128,6 @@ type CodeHighlighter interface {
 }
 type CollisionObject2D interface {
 	Node2D
-	// TODO: Implement virtual method: Internal_InputEvent(viewport Viewport,event RefInputEvent,shape_idx int32,)
-	// TODO: Implement virtual method: Internal_MouseEnter()
-	// TODO: Implement virtual method: Internal_MouseExit()
-	// TODO: Implement virtual method: Internal_MouseShapeEnter(shape_idx int32,)
-	// TODO: Implement virtual method: Internal_MouseShapeExit(shape_idx int32,)
 	GetRid() RID
 	SetCollisionLayer(layer uint32)
 	GetCollisionLayer() uint32
@@ -3122,12 +3164,15 @@ type CollisionObject2D interface {
 	ShapeOwnerRemoveShape(owner_id uint32, shape_id int32)
 	ShapeOwnerClearShapes(owner_id uint32)
 	ShapeFindOwner(shape_index int32) uint32
+	// TODO: Implement virtual method: Internal_InputEvent(viewport Viewport,event RefInputEvent,shape_idx int32,)
+	// TODO: Implement virtual method: Internal_MouseEnter()
+	// TODO: Implement virtual method: Internal_MouseExit()
+	// TODO: Implement virtual method: Internal_MouseShapeEnter(shape_idx int32,)
+	// TODO: Implement virtual method: Internal_MouseShapeExit(shape_idx int32,)
+
 }
 type CollisionObject3D interface {
 	Node3D
-	// TODO: Implement virtual method: Internal_InputEvent(camera Camera3D,event RefInputEvent,event_position Vector3,normal Vector3,shape_idx int32,)
-	// TODO: Implement virtual method: Internal_MouseEnter()
-	// TODO: Implement virtual method: Internal_MouseExit()
 	SetCollisionLayer(layer uint32)
 	GetCollisionLayer() uint32
 	SetCollisionMask(mask uint32)
@@ -3160,6 +3205,10 @@ type CollisionObject3D interface {
 	ShapeOwnerRemoveShape(owner_id uint32, shape_id int32)
 	ShapeOwnerClearShapes(owner_id uint32)
 	ShapeFindOwner(shape_index int32) uint32
+	// TODO: Implement virtual method: Internal_InputEvent(camera Camera3D,event RefInputEvent,event_position Vector3,normal Vector3,shape_idx int32,)
+	// TODO: Implement virtual method: Internal_MouseEnter()
+	// TODO: Implement virtual method: Internal_MouseExit()
+
 }
 type CollisionPolygon2D interface {
 	Node2D
@@ -3280,7 +3329,6 @@ type Compositor interface {
 }
 type CompositorEffect interface {
 	Resource
-	// TODO: Implement virtual method: Internal_RenderCallback(effect_callback_type int32,render_data RenderData,)
 	SetEnabled(enabled bool)
 	GetEnabled() bool
 	SetEffectCallbackType(effect_callback_type CompositorEffectEffectCallbackType)
@@ -3295,6 +3343,8 @@ type CompositorEffect interface {
 	GetNeedsNormalRoughness() bool
 	SetNeedsSeparateSpecular(enable bool)
 	GetNeedsSeparateSpecular() bool
+	// TODO: Implement virtual method: Internal_RenderCallback(effect_callback_type int32,render_data RenderData,)
+
 }
 type CompressedCubemap interface {
 	CompressedTextureLayered
@@ -3365,29 +3415,16 @@ type ConfirmationDialog interface {
 }
 type Container interface {
 	Control
-	// TODO: Implement virtual method: Internal_GetAllowedSizeFlagsHorizontal() PackedInt32Array
-	// TODO: Implement virtual method: Internal_GetAllowedSizeFlagsVertical() PackedInt32Array
 	QueueSort()
 	FitChildInRect(child Control, rect Rect2)
 	SetAccessibilityRegion(region bool)
 	IsAccessibilityRegion() bool
+	// TODO: Implement virtual method: Internal_GetAllowedSizeFlagsHorizontal() PackedInt32Array
+	// TODO: Implement virtual method: Internal_GetAllowedSizeFlagsVertical() PackedInt32Array
+
 }
 type Control interface {
 	CanvasItem
-	// TODO: Implement virtual method: Internal_HasPoint(point Vector2,) bool
-	// TODO: Implement virtual method: Internal_StructuredTextParser(args Array,text String,) Vector3i
-	// TODO: Implement virtual method: Internal_GetMaximumSize() Vector2
-	// TODO: Implement virtual method: Internal_GetMinimumSize() Vector2
-	// TODO: Implement virtual method: Internal_GetTooltip(at_position Vector2,) String
-	// TODO: Implement virtual method: Internal_GetTooltipAutoTranslateModeAt(at_position Vector2,) NodeAutoTranslateMode
-	// TODO: Implement virtual method: Internal_GetDragData(at_position Vector2,) Variant
-	// TODO: Implement virtual method: Internal_CanDropData(at_position Vector2,data Variant,) bool
-	// TODO: Implement virtual method: Internal_DropData(at_position Vector2,data Variant,)
-	// TODO: Implement virtual method: Internal_MakeCustomTooltip(for_text String,) Object
-	// TODO: Implement virtual method: Internal_GetCursorShape(at_position Vector2,) int32
-	// TODO: Implement virtual method: Internal_AccessibilityGetContextualInfo() String
-	// TODO: Implement virtual method: Internal_GetAccessibilityContainerName(node Node,) String
-	// TODO: Implement virtual method: Internal_GuiInput(event RefInputEvent,)
 	AcceptEvent()
 	GetMaximumSize() Vector2
 	GetCombinedMaximumSize() Vector2
@@ -3445,6 +3482,7 @@ type Control interface {
 	FindPrevValidFocus() Control
 	FindNextValidFocus() Control
 	FindValidFocusNeighbor(side Side) Control
+	PlayThemeSound(stream RefAudioStream)
 	SetHSizeFlags(flags ControlSizeFlags)
 	GetHSizeFlags() ControlSizeFlags
 	SetStretchRatio(ratio float32)
@@ -3479,30 +3517,35 @@ type Control interface {
 	AddThemeFontSizeOverride(name StringName, font_size int32)
 	AddThemeColorOverride(name StringName, color Color)
 	AddThemeConstantOverride(name StringName, constant int32)
+	AddThemeSoundOverride(name StringName, audio RefAudioStream)
 	RemoveThemeIconOverride(name StringName)
 	RemoveThemeStyleboxOverride(name StringName)
 	RemoveThemeFontOverride(name StringName)
 	RemoveThemeFontSizeOverride(name StringName)
 	RemoveThemeColorOverride(name StringName)
 	RemoveThemeConstantOverride(name StringName)
+	RemoveThemeSoundOverride(name StringName)
 	GetThemeIcon(name StringName, theme_type StringName) RefTexture2D
 	GetThemeStylebox(name StringName, theme_type StringName) RefStyleBox
 	GetThemeFont(name StringName, theme_type StringName) RefFont
 	GetThemeFontSize(name StringName, theme_type StringName) int32
 	GetThemeColor(name StringName, theme_type StringName) Color
 	GetThemeConstant(name StringName, theme_type StringName) int32
+	GetThemeSound(name StringName, theme_type StringName) RefAudioStream
 	HasThemeIconOverride(name StringName) bool
 	HasThemeStyleboxOverride(name StringName) bool
 	HasThemeFontOverride(name StringName) bool
 	HasThemeFontSizeOverride(name StringName) bool
 	HasThemeColorOverride(name StringName) bool
 	HasThemeConstantOverride(name StringName) bool
+	HasThemeSoundOverride(name StringName) bool
 	HasThemeIcon(name StringName, theme_type StringName) bool
 	HasThemeStylebox(name StringName, theme_type StringName) bool
 	HasThemeFont(name StringName, theme_type StringName) bool
 	HasThemeFontSize(name StringName, theme_type StringName) bool
 	HasThemeColor(name StringName, theme_type StringName) bool
 	HasThemeConstant(name StringName, theme_type StringName) bool
+	HasThemeSound(name StringName, theme_type StringName) bool
 	GetThemeDefaultBaseScale() float32
 	GetThemeDefaultFont() RefFont
 	GetThemeDefaultFontSize() int32
@@ -3569,6 +3612,21 @@ type Control interface {
 	IsAutoTranslating() bool
 	SetLocalizeNumeralSystem(enable bool)
 	IsLocalizingNumeralSystem() bool
+	// TODO: Implement virtual method: Internal_HasPoint(point Vector2,) bool
+	// TODO: Implement virtual method: Internal_StructuredTextParser(args Array,text String,) Vector3i
+	// TODO: Implement virtual method: Internal_GetMaximumSize() Vector2
+	// TODO: Implement virtual method: Internal_GetMinimumSize() Vector2
+	// TODO: Implement virtual method: Internal_GetTooltip(at_position Vector2,) String
+	// TODO: Implement virtual method: Internal_GetTooltipAutoTranslateModeAt(at_position Vector2,) NodeAutoTranslateMode
+	// TODO: Implement virtual method: Internal_GetDragData(at_position Vector2,) Variant
+	// TODO: Implement virtual method: Internal_CanDropData(at_position Vector2,data Variant,) bool
+	// TODO: Implement virtual method: Internal_DropData(at_position Vector2,data Variant,)
+	// TODO: Implement virtual method: Internal_MakeCustomTooltip(for_text String,) Object
+	// TODO: Implement virtual method: Internal_GetCursorShape(at_position Vector2,) int32
+	// TODO: Implement virtual method: Internal_AccessibilityGetContextualInfo() String
+	// TODO: Implement virtual method: Internal_GetAccessibilityContainerName(node Node,) String
+	// TODO: Implement virtual method: Internal_GuiInput(event RefInputEvent,)
+
 }
 type ConvertTransformModifier3D interface {
 	BoneConstraint3D
@@ -3588,6 +3646,8 @@ type ConvertTransformModifier3D interface {
 	GetReferenceRangeMin(index int32) float32
 	SetReferenceRangeMax(index int32, range_max float32)
 	GetReferenceRangeMax(index int32) float32
+	SetGlobal(index int32, enabled bool)
+	IsGlobal(index int32) bool
 	SetRelative(index int32, enabled bool)
 	IsRelative(index int32) bool
 	SetAdditive(index int32, enabled bool)
@@ -3630,6 +3690,8 @@ type CopyTransformModifier3D interface {
 	IsAxisYInverted(index int32) bool
 	SetAxisZInverted(index int32, enabled bool)
 	IsAxisZInverted(index int32) bool
+	SetGlobal(index int32, enabled bool)
+	IsGlobal(index int32) bool
 	SetRelative(index int32, enabled bool)
 	IsRelative(index int32) bool
 	SetAdditive(index int32, enabled bool)
@@ -4001,8 +4063,8 @@ type DisplayServer interface {
 	ClipboardHasImage() bool
 	ClipboardSetPrimary(clipboard_primary String)
 	ClipboardGetPrimary() String
-	GetDisplayCutouts() Rect2
-	GetDisplaySafeArea() Rect2i
+	GetDisplayCutouts(screen int32) Rect2
+	GetDisplaySafeArea(screen int32) Rect2i
 	GetScreenCount() int32
 	GetPrimaryScreen() int32
 	GetKeyboardFocusScreen() int32
@@ -4066,6 +4128,7 @@ type DisplayServer interface {
 	WindowSetExclusive(window_id int32, exclusive bool)
 	WindowSetImeActive(active bool, window_id int32)
 	WindowSetImePosition(position Vector2i, window_id int32)
+	WindowSetImeRect(rect Rect2i, window_id int32)
 	WindowSetVsyncMode(vsync_mode DisplayServerVSyncMode, window_id int32)
 	WindowGetVsyncMode(window_id int32) DisplayServerVSyncMode
 	WindowIsHdrOutputSupported(window_id int32) bool
@@ -4171,6 +4234,8 @@ type DisplayServer interface {
 	CursorSetShape(shape DisplayServerCursorShape)
 	CursorGetShape() DisplayServerCursorShape
 	CursorSetCustomImage(cursor RefResource, shape DisplayServerCursorShape, hotspot Vector2)
+	SendToastNotification(title String, text String, image RefTexture2D, callback Callable) int32
+	HideToastNotification(id int32)
 	GetSwapCancelOk() bool
 	EnableForStealingFocus(process_id int64)
 	DialogShow(title String, description String, buttons PackedStringArray, callback Callable) Error
@@ -4278,22 +4343,25 @@ type EditorCommandPalette interface {
 }
 type EditorContextMenuPlugin interface {
 	RefCounted
-	// TODO: Implement virtual method: Internal_PopupMenu(paths PackedStringArray,)
 	AddMenuShortcut(shortcut RefShortcut, callback Callable)
 	AddContextMenuItem(name String, callback Callable, icon RefTexture2D)
 	AddContextMenuItemFromShortcut(name String, shortcut RefShortcut, icon RefTexture2D)
 	AddContextSubmenuItem(name String, menu PopupMenu, icon RefTexture2D)
+	// TODO: Implement virtual method: Internal_GetMenuOptions(data TypeddictionaryStringNameVariant,)
+	// TODO: Implement virtual method: Internal_PopupMenu(paths PackedStringArray,)
+
 }
 type EditorDebuggerPlugin interface {
 	RefCounted
+	GetSession(id int32) RefEditorDebuggerSession
+	GetSessions() Array
 	// TODO: Implement virtual method: Internal_SetupSession(session_id int32,)
 	// TODO: Implement virtual method: Internal_HasCapture(capture String,) bool
 	// TODO: Implement virtual method: Internal_Capture(message String,data Array,session_id int32,) bool
 	// TODO: Implement virtual method: Internal_GotoScriptLine(script RefScript,line int32,)
 	// TODO: Implement virtual method: Internal_BreakpointsClearedInTree()
 	// TODO: Implement virtual method: Internal_BreakpointSetInTree(script RefScript,line int32,enabled bool,)
-	GetSession(id int32) RefEditorDebuggerSession
-	GetSessions() Array
+
 }
 type EditorDebuggerSession interface {
 	RefCounted
@@ -4308,9 +4376,6 @@ type EditorDebuggerSession interface {
 }
 type EditorDock interface {
 	MarginContainer
-	// TODO: Implement virtual method: Internal_UpdateLayout(layout int32,)
-	// TODO: Implement virtual method: Internal_SaveLayoutToConfig(config RefConfigFile,section String,)
-	// TODO: Implement virtual method: Internal_LoadLayoutFromConfig(config RefConfigFile,section String,)
 	Open()
 	MakeVisible()
 	Close()
@@ -4324,6 +4389,8 @@ type EditorDock interface {
 	IsTransient() bool
 	SetClosable(closable bool)
 	IsClosable() bool
+	SetAllowSwitchScreen(allow bool)
+	IsAllowSwitchScreen() bool
 	SetIconName(icon_name StringName)
 	GetIconName() StringName
 	SetDockIcon(icon RefTexture2D)
@@ -4338,6 +4405,11 @@ type EditorDock interface {
 	GetDefaultSlot() EditorDockDockSlot
 	SetAvailableLayouts(layouts EditorDockDockLayout)
 	GetAvailableLayouts() EditorDockDockLayout
+	// TODO: Implement virtual method: Internal_UpdateLayoutAndSlot(layout int32,slot int32,)
+	// TODO: Implement virtual method: Internal_SaveLayoutToConfig(config RefConfigFile,section String,)
+	// TODO: Implement virtual method: Internal_LoadLayoutFromConfig(config RefConfigFile,section String,)
+	// TODO: Implement virtual method: Internal_UpdateLayout(layout int32,)
+
 }
 type EditorExportPlatform interface {
 	RefCounted
@@ -4377,6 +4449,10 @@ type EditorExportPlatformAppleEmbedded interface {
 }
 type EditorExportPlatformExtension interface {
 	EditorExportPlatform
+	SetConfigError(error_text String)
+	GetConfigError() String
+	SetConfigMissingTemplates(missing_templates bool)
+	GetConfigMissingTemplates() bool
 	// TODO: Implement virtual method: Internal_GetPresetFeatures(preset RefEditorExportPreset,) PackedStringArray
 	// TODO: Implement virtual method: Internal_IsExecutable(path String,) bool
 	// TODO: Implement virtual method: Internal_GetExportOptions() Dictionary
@@ -4408,10 +4484,7 @@ type EditorExportPlatformExtension interface {
 	// TODO: Implement virtual method: Internal_GetPlatformFeatures() PackedStringArray
 	// TODO: Implement virtual method: Internal_GetDebugProtocol() String
 	// TODO: Implement virtual method: Internal_Initialize()
-	SetConfigError(error_text String)
-	GetConfigError() String
-	SetConfigMissingTemplates(missing_templates bool)
-	GetConfigMissingTemplates() bool
+
 }
 type EditorExportPlatformIOS interface {
 	EditorExportPlatformAppleEmbedded
@@ -4436,6 +4509,28 @@ type EditorExportPlatformWindows interface {
 }
 type EditorExportPlugin interface {
 	RefCounted
+	AddSharedObject(path String, tags PackedStringArray, target String)
+	AddFile(path String, file PackedByteArray, remap bool)
+	AddAppleEmbeddedPlatformProjectStaticLib(path String)
+	AddAppleEmbeddedPlatformFramework(path String)
+	AddAppleEmbeddedPlatformEmbeddedFramework(path String)
+	AddAppleEmbeddedPlatformPlistContent(plist_content String)
+	AddAppleEmbeddedPlatformLinkerFlags(flags String)
+	AddAppleEmbeddedPlatformBundleFile(path String)
+	AddAppleEmbeddedPlatformCppCode(code String)
+	AddAppleEmbeddedPlatformSpmPackage(url String, version String, products PackedStringArray)
+	AddIosProjectStaticLib(path String)
+	AddIosFramework(path String)
+	AddIosEmbeddedFramework(path String)
+	AddIosPlistContent(plist_content String)
+	AddIosLinkerFlags(flags String)
+	AddIosBundleFile(path String)
+	AddIosCppCode(code String)
+	AddMacosPluginFile(path String)
+	Skip()
+	GetOption(name StringName) Variant
+	GetExportPreset() RefEditorExportPreset
+	GetExportPlatform() RefEditorExportPlatform
 	// TODO: Implement virtual method: Internal_ExportFile(path String,typeName String,features PackedStringArray,)
 	// TODO: Implement virtual method: Internal_ExportBegin(features PackedStringArray,is_debug bool,path String,flags uint32,)
 	// TODO: Implement virtual method: Internal_ExportEnd()
@@ -4462,27 +4557,7 @@ type EditorExportPlugin interface {
 	// TODO: Implement virtual method: Internal_GetAndroidManifestApplicationElementContents(platform RefEditorExportPlatform,debug bool,) String
 	// TODO: Implement virtual method: Internal_GetAndroidManifestElementContents(platform RefEditorExportPlatform,debug bool,) String
 	// TODO: Implement virtual method: Internal_UpdateAndroidPrebuiltManifest(platform RefEditorExportPlatform,manifest_data PackedByteArray,) PackedByteArray
-	AddSharedObject(path String, tags PackedStringArray, target String)
-	AddFile(path String, file PackedByteArray, remap bool)
-	AddAppleEmbeddedPlatformProjectStaticLib(path String)
-	AddAppleEmbeddedPlatformFramework(path String)
-	AddAppleEmbeddedPlatformEmbeddedFramework(path String)
-	AddAppleEmbeddedPlatformPlistContent(plist_content String)
-	AddAppleEmbeddedPlatformLinkerFlags(flags String)
-	AddAppleEmbeddedPlatformBundleFile(path String)
-	AddAppleEmbeddedPlatformCppCode(code String)
-	AddIosProjectStaticLib(path String)
-	AddIosFramework(path String)
-	AddIosEmbeddedFramework(path String)
-	AddIosPlistContent(plist_content String)
-	AddIosLinkerFlags(flags String)
-	AddIosBundleFile(path String)
-	AddIosCppCode(code String)
-	AddMacosPluginFile(path String)
-	Skip()
-	GetOption(name StringName) Variant
-	GetExportPreset() RefEditorExportPreset
-	GetExportPlatform() RefEditorExportPlatform
+
 }
 type EditorExportPreset interface {
 	RefCounted
@@ -4508,6 +4583,7 @@ type EditorExportPreset interface {
 	GetEncryptPck() bool
 	GetEncryptDirectory() bool
 	GetEncryptionKey() String
+	ResolveEncryptionKey() PackedByteArray
 	GetScriptExportMode() EditorExportPresetScriptExportMode
 	GetOrEnv(name StringName, env_var String) Variant
 	GetVersion(name StringName, windows_version bool) String
@@ -4571,6 +4647,7 @@ type EditorFileSystemImportFormatSupportQuery interface {
 }
 type EditorImportPlugin interface {
 	ResourceImporter
+	AppendImportExternalResource(path String, custom_options Dictionary, custom_importer String, generator_parameters Variant) Error
 	// TODO: Implement virtual method: Internal_GetImporterName() String
 	// TODO: Implement virtual method: Internal_GetVisibleName() String
 	// TODO: Implement virtual method: Internal_GetPresetCount() int32
@@ -4585,7 +4662,7 @@ type EditorImportPlugin interface {
 	// TODO: Implement virtual method: Internal_GetOptionVisibility(path String,option_name StringName,options Dictionary,) bool
 	// TODO: Implement virtual method: Internal_Import(source_file String,save_path String,options Dictionary,platform_variants String,gen_files String,) Error
 	// TODO: Implement virtual method: Internal_CanImportThreaded() bool
-	AppendImportExternalResource(path String, custom_options Dictionary, custom_importer String, generator_parameters Variant) Error
+
 }
 type EditorInspector interface {
 	ScrollContainer
@@ -4597,21 +4674,25 @@ type EditorInspector interface {
 	ExpandRevertable()
 	InstantiatePropertyEditor(object Object, typeName VariantType, path String, hint PropertyHint, hint_text String, usage uint32, wide bool) EditorProperty
 	CreateDefaultInspector(filter_line_edit LineEdit) EditorInspector
+	SetPropertyClipboard(value Variant)
+	GetPropertyClipboard() Variant
 }
 type EditorInspectorPlugin interface {
 	RefCounted
+	AddCustomControl(control Control)
+	AddPropertyEditor(property String, editor Control, add_to_end bool, label String)
+	AddPropertyEditorForMultipleProperties(label String, properties PackedStringArray, editor Control)
 	// TODO: Implement virtual method: Internal_CanHandle(object Object,) bool
 	// TODO: Implement virtual method: Internal_ParseBegin(object Object,)
 	// TODO: Implement virtual method: Internal_ParseCategory(object Object,category String,)
 	// TODO: Implement virtual method: Internal_ParseGroup(object Object,group String,)
 	// TODO: Implement virtual method: Internal_ParseProperty(object Object,typeName VariantType,name String,hint_type PropertyHint,hint_string String,usage_flags PropertyUsageFlags,wide bool,) bool
 	// TODO: Implement virtual method: Internal_ParseEnd(object Object,)
-	AddCustomControl(control Control)
-	AddPropertyEditor(property String, editor Control, add_to_end bool, label String)
-	AddPropertyEditorForMultipleProperties(label String, properties PackedStringArray, editor Control)
+
 }
 type EditorInterface interface {
 	Object
+	IsExiting() bool
 	RestartEditor(save bool)
 	GetCommandPalette() EditorCommandPalette
 	GetResourceFilesystem() EditorFileSystem
@@ -4621,16 +4702,18 @@ type EditorInterface interface {
 	GetEditorSettings() RefEditorSettings
 	GetEditorToaster() EditorToaster
 	GetEditorUndoRedo() EditorUndoRedoManager
+	GetScenePaint2D() ScenePaint2DEditor
 	MakeMeshPreviews(meshes RefMesh, preview_size int32) RefTexture2D
 	SetPluginEnabled(plugin String, enabled bool)
 	IsPluginEnabled(plugin String) bool
 	GetEditorTheme() RefTheme
 	GetBaseControl() Control
-	GetEditorMainScreen() VBoxContainer
 	GetScriptEditor() ScriptEditor
 	GetEditorViewport2D() SubViewport
 	GetEditorViewport3D(idx int32) SubViewport
+	GetEditorMainScreen() VBoxContainer
 	SetMainScreenEditor(name String)
+	GetDockByName(name String) EditorDock
 	SetDistractionFreeMode(enter bool)
 	IsDistractionFreeModeEnabled() bool
 	IsMultiWindowEnabled() bool
@@ -4686,18 +4769,6 @@ type EditorInterface interface {
 }
 type EditorNode3DGizmo interface {
 	Node3DGizmo
-	// TODO: Implement virtual method: Internal_Redraw()
-	// TODO: Implement virtual method: Internal_GetHandleName(id int32,secondary bool,) String
-	// TODO: Implement virtual method: Internal_IsHandleHighlighted(id int32,secondary bool,) bool
-	// TODO: Implement virtual method: Internal_GetHandleValue(id int32,secondary bool,) Variant
-	// TODO: Implement virtual method: Internal_BeginHandleAction(id int32,secondary bool,)
-	// TODO: Implement virtual method: Internal_SetHandle(id int32,secondary bool,camera Camera3D,point Vector2,)
-	// TODO: Implement virtual method: Internal_CommitHandle(id int32,secondary bool,restore Variant,cancel bool,)
-	// TODO: Implement virtual method: Internal_SubgizmosIntersectRay(camera Camera3D,point Vector2,) int32
-	// TODO: Implement virtual method: Internal_SubgizmosIntersectFrustum(camera Camera3D,frustum Plane,) PackedInt32Array
-	// TODO: Implement virtual method: Internal_SetSubgizmoTransform(id int32,transform Transform3D,)
-	// TODO: Implement virtual method: Internal_GetSubgizmoTransform(id int32,) Transform3D
-	// TODO: Implement virtual method: Internal_CommitSubgizmos(ids PackedInt32Array,restores Transform3D,cancel bool,)
 	AddLines(lines PackedVector3Array, material RefMaterial, billboard bool, modulate Color)
 	AddMesh(mesh RefMesh, material RefMaterial, transform Transform3D, skeleton RefSkinReference)
 	AddCollisionSegments(segments PackedVector3Array)
@@ -4711,9 +4782,28 @@ type EditorNode3DGizmo interface {
 	SetHidden(hidden bool)
 	IsSubgizmoSelected(id int32) bool
 	GetSubgizmoSelection() PackedInt32Array
+	IsSelected() bool
+	// TODO: Implement virtual method: Internal_Redraw()
+	// TODO: Implement virtual method: Internal_GetHandleName(id int32,secondary bool,) String
+	// TODO: Implement virtual method: Internal_IsHandleHighlighted(id int32,secondary bool,) bool
+	// TODO: Implement virtual method: Internal_GetHandleValue(id int32,secondary bool,) Variant
+	// TODO: Implement virtual method: Internal_BeginHandleAction(id int32,secondary bool,)
+	// TODO: Implement virtual method: Internal_SetHandle(id int32,secondary bool,camera Camera3D,point Vector2,)
+	// TODO: Implement virtual method: Internal_CommitHandle(id int32,secondary bool,restore Variant,cancel bool,)
+	// TODO: Implement virtual method: Internal_SubgizmosIntersectRay(camera Camera3D,point Vector2,) int32
+	// TODO: Implement virtual method: Internal_SubgizmosIntersectFrustum(camera Camera3D,frustum Plane,) PackedInt32Array
+	// TODO: Implement virtual method: Internal_SetSubgizmoTransform(id int32,transform Transform3D,)
+	// TODO: Implement virtual method: Internal_GetSubgizmoTransform(id int32,) Transform3D
+	// TODO: Implement virtual method: Internal_CommitSubgizmos(ids PackedInt32Array,restores Transform3D,cancel bool,)
+
 }
 type EditorNode3DGizmoPlugin interface {
 	Resource
+	CreateMaterial(name String, color Color, billboard bool, on_top bool, use_vertex_color bool)
+	CreateIconMaterial(name String, texture RefTexture2D, on_top bool, color Color)
+	CreateHandleMaterial(name String, billboard bool, texture RefTexture2D)
+	AddMaterial(name String, material RefStandardMaterial3D)
+	GetMaterial(name String, gizmo RefEditorNode3DGizmo) RefStandardMaterial3D
 	// TODO: Implement virtual method: Internal_HasGizmo(for_node_3d Node3D,) bool
 	// TODO: Implement virtual method: Internal_CreateGizmo(for_node_3d Node3D,) RefEditorNode3DGizmo
 	// TODO: Implement virtual method: Internal_GetGizmoName() String
@@ -4733,11 +4823,7 @@ type EditorNode3DGizmoPlugin interface {
 	// TODO: Implement virtual method: Internal_GetSubgizmoTransform(gizmo RefEditorNode3DGizmo,subgizmo_id int32,) Transform3D
 	// TODO: Implement virtual method: Internal_SetSubgizmoTransform(gizmo RefEditorNode3DGizmo,subgizmo_id int32,transform Transform3D,)
 	// TODO: Implement virtual method: Internal_CommitSubgizmos(gizmo RefEditorNode3DGizmo,ids PackedInt32Array,restores Transform3D,cancel bool,)
-	CreateMaterial(name String, color Color, billboard bool, on_top bool, use_vertex_color bool)
-	CreateIconMaterial(name String, texture RefTexture2D, on_top bool, color Color)
-	CreateHandleMaterial(name String, billboard bool, texture RefTexture2D)
-	AddMaterial(name String, material RefStandardMaterial3D)
-	GetMaterial(name String, gizmo RefEditorNode3DGizmo) RefStandardMaterial3D
+
 }
 type EditorPaths interface {
 	Object
@@ -4750,31 +4836,6 @@ type EditorPaths interface {
 }
 type EditorPlugin interface {
 	Node
-	// TODO: Implement virtual method: Internal_ForwardCanvasGuiInput(event RefInputEvent,) bool
-	// TODO: Implement virtual method: Internal_ForwardCanvasDrawOverViewport(viewport_control Control,)
-	// TODO: Implement virtual method: Internal_ForwardCanvasForceDrawOverViewport(viewport_control Control,)
-	// TODO: Implement virtual method: Internal_Forward3DGuiInput(viewport_camera Camera3D,event RefInputEvent,) int32
-	// TODO: Implement virtual method: Internal_Forward3DDrawOverViewport(viewport_control Control,)
-	// TODO: Implement virtual method: Internal_Forward3DForceDrawOverViewport(viewport_control Control,)
-	// TODO: Implement virtual method: Internal_GetPluginName() String
-	// TODO: Implement virtual method: Internal_GetPluginIcon() RefTexture2D
-	// TODO: Implement virtual method: Internal_HasMainScreen() bool
-	// TODO: Implement virtual method: Internal_MakeVisible(visible bool,)
-	// TODO: Implement virtual method: Internal_Edit(object Object,)
-	// TODO: Implement virtual method: Internal_Handles(object Object,) bool
-	// TODO: Implement virtual method: Internal_GetState() Dictionary
-	// TODO: Implement virtual method: Internal_SetState(state Dictionary,)
-	// TODO: Implement virtual method: Internal_Clear()
-	// TODO: Implement virtual method: Internal_GetUnsavedStatus(for_scene String,) String
-	// TODO: Implement virtual method: Internal_SaveExternalData()
-	// TODO: Implement virtual method: Internal_ApplyChanges()
-	// TODO: Implement virtual method: Internal_GetBreakpoints() PackedStringArray
-	// TODO: Implement virtual method: Internal_SetWindowLayout(configuration RefConfigFile,)
-	// TODO: Implement virtual method: Internal_GetWindowLayout(configuration RefConfigFile,)
-	// TODO: Implement virtual method: Internal_Build() bool
-	// TODO: Implement virtual method: Internal_RunScene(scene String,args PackedStringArray,) PackedStringArray
-	// TODO: Implement virtual method: Internal_EnablePlugin()
-	// TODO: Implement virtual method: Internal_DisablePlugin()
 	AddDock(dock EditorDock)
 	RemoveDock(dock EditorDock)
 	AddControlToContainer(container EditorPluginCustomControlContainer, control Control)
@@ -4803,16 +4864,10 @@ type EditorPlugin interface {
 	RemoveTranslationParserPlugin(parser RefEditorTranslationParserPlugin)
 	AddImportPlugin(importer RefEditorImportPlugin, first_priority bool)
 	RemoveImportPlugin(importer RefEditorImportPlugin)
-	AddSceneFormatImporterPlugin(scene_format_importer RefEditorSceneFormatImporter, first_priority bool)
-	RemoveSceneFormatImporterPlugin(scene_format_importer RefEditorSceneFormatImporter)
-	AddScenePostImportPlugin(scene_import_plugin RefEditorScenePostImportPlugin, first_priority bool)
-	RemoveScenePostImportPlugin(scene_import_plugin RefEditorScenePostImportPlugin)
 	AddExportPlugin(plugin RefEditorExportPlugin)
 	RemoveExportPlugin(plugin RefEditorExportPlugin)
 	AddExportPlatform(platform RefEditorExportPlatform)
 	RemoveExportPlatform(platform RefEditorExportPlatform)
-	AddNode3DGizmoPlugin(plugin RefEditorNode3DGizmoPlugin)
-	RemoveNode3DGizmoPlugin(plugin RefEditorNode3DGizmoPlugin)
 	AddInspectorPlugin(plugin RefEditorInspectorPlugin)
 	RemoveInspectorPlugin(plugin RefEditorInspectorPlugin)
 	AddResourceConversionPlugin(plugin RefEditorResourceConversionPlugin)
@@ -4821,16 +4876,46 @@ type EditorPlugin interface {
 	SetForceDrawOverForwardingEnabled()
 	AddContextMenuPlugin(slot EditorContextMenuPluginContextMenuSlot, plugin RefEditorContextMenuPlugin)
 	RemoveContextMenuPlugin(plugin RefEditorContextMenuPlugin)
+	AddNode3DGizmoPlugin(plugin RefEditorNode3DGizmoPlugin)
+	RemoveNode3DGizmoPlugin(plugin RefEditorNode3DGizmoPlugin)
+	AddSceneFormatImporterPlugin(scene_format_importer RefEditorSceneFormatImporter, first_priority bool)
+	RemoveSceneFormatImporterPlugin(scene_format_importer RefEditorSceneFormatImporter)
+	AddScenePostImportPlugin(scene_import_plugin RefEditorScenePostImportPlugin, first_priority bool)
+	RemoveScenePostImportPlugin(scene_import_plugin RefEditorScenePostImportPlugin)
 	GetEditorInterface() EditorInterface
 	GetScriptCreateDialog() ScriptCreateDialog
 	AddDebuggerPlugin(script RefEditorDebuggerPlugin)
 	RemoveDebuggerPlugin(script RefEditorDebuggerPlugin)
 	GetPluginVersion() String
+	// TODO: Implement virtual method: Internal_ForwardCanvasGuiInput(event RefInputEvent,) bool
+	// TODO: Implement virtual method: Internal_ForwardCanvasDrawOverViewport(viewport_control Control,)
+	// TODO: Implement virtual method: Internal_ForwardCanvasForceDrawOverViewport(viewport_control Control,)
+	// TODO: Implement virtual method: Internal_Forward3DGuiInput(viewport_camera Camera3D,event RefInputEvent,) int32
+	// TODO: Implement virtual method: Internal_Forward3DDrawOverViewport(viewport_control Control,)
+	// TODO: Implement virtual method: Internal_Forward3DForceDrawOverViewport(viewport_control Control,)
+	// TODO: Implement virtual method: Internal_GetPluginName() String
+	// TODO: Implement virtual method: Internal_GetPluginIcon() RefTexture2D
+	// TODO: Implement virtual method: Internal_HasMainScreen() bool
+	// TODO: Implement virtual method: Internal_MakeVisible(visible bool,)
+	// TODO: Implement virtual method: Internal_Edit(object Object,)
+	// TODO: Implement virtual method: Internal_Handles(object Object,) bool
+	// TODO: Implement virtual method: Internal_GetState() Dictionary
+	// TODO: Implement virtual method: Internal_SetState(state Dictionary,)
+	// TODO: Implement virtual method: Internal_Clear()
+	// TODO: Implement virtual method: Internal_GetUnsavedStatus(for_scene String,) String
+	// TODO: Implement virtual method: Internal_SaveExternalData()
+	// TODO: Implement virtual method: Internal_ApplyChanges()
+	// TODO: Implement virtual method: Internal_GetBreakpoints() PackedStringArray
+	// TODO: Implement virtual method: Internal_SetWindowLayout(configuration RefConfigFile,)
+	// TODO: Implement virtual method: Internal_GetWindowLayout(configuration RefConfigFile,)
+	// TODO: Implement virtual method: Internal_Build() bool
+	// TODO: Implement virtual method: Internal_RunScene(scene String,args PackedStringArray,) PackedStringArray
+	// TODO: Implement virtual method: Internal_EnablePlugin()
+	// TODO: Implement virtual method: Internal_DisablePlugin()
+
 }
 type EditorProperty interface {
 	Container
-	// TODO: Implement virtual method: Internal_UpdateProperty()
-	// TODO: Implement virtual method: Internal_SetReadOnly(read_only bool,)
 	SetLabel(text String)
 	GetLabel() String
 	SetReadOnly(read_only bool)
@@ -4866,6 +4951,9 @@ type EditorProperty interface {
 	SetObjectAndProperty(object Object, property StringName)
 	SetLabelReference(control Control)
 	EmitChanged(property StringName, value Variant, field StringName, changing bool)
+	// TODO: Implement virtual method: Internal_UpdateProperty()
+	// TODO: Implement virtual method: Internal_SetReadOnly(read_only bool,)
+
 }
 type EditorResourceConversionPlugin interface {
 	RefCounted
@@ -4876,8 +4964,6 @@ type EditorResourceConversionPlugin interface {
 }
 type EditorResourcePicker interface {
 	HBoxContainer
-	// TODO: Implement virtual method: Internal_SetCreateOptions(menu_node Object,)
-	// TODO: Implement virtual method: Internal_HandleMenuSelected(id int32,) bool
 	SetBaseType(base_type String)
 	GetBaseType() String
 	GetAllowedTypes() PackedStringArray
@@ -4888,6 +4974,9 @@ type EditorResourcePicker interface {
 	SetTogglePressed(pressed bool)
 	SetEditable(enable bool)
 	IsEditable() bool
+	// TODO: Implement virtual method: Internal_SetCreateOptions(menu_node Object,)
+	// TODO: Implement virtual method: Internal_HandleMenuSelected(id int32,) bool
+
 }
 type EditorResourcePreview interface {
 	Node
@@ -4899,27 +4988,30 @@ type EditorResourcePreview interface {
 }
 type EditorResourcePreviewGenerator interface {
 	RefCounted
+	RequestDrawAndWait(viewport RID)
 	// TODO: Implement virtual method: Internal_Handles(typeName String,) bool
 	// TODO: Implement virtual method: Internal_Generate(resource RefResource,size Vector2i,metadata Dictionary,) RefTexture2D
 	// TODO: Implement virtual method: Internal_GenerateFromPath(path String,size Vector2i,metadata Dictionary,) RefTexture2D
 	// TODO: Implement virtual method: Internal_GenerateSmallPreviewAutomatically() bool
 	// TODO: Implement virtual method: Internal_CanGenerateSmallPreview() bool
-	RequestDrawAndWait(viewport RID)
+
 }
 type EditorResourceTooltipPlugin interface {
 	RefCounted
+	RequestThumbnail(path String, control TextureRect)
 	// TODO: Implement virtual method: Internal_Handles(typeName String,) bool
 	// TODO: Implement virtual method: Internal_MakeTooltipForPath(path String,metadata Dictionary,base Control,) Control
-	RequestThumbnail(path String, control TextureRect)
+
 }
 type EditorSceneFormatImporter interface {
 	RefCounted
+	AddImportOption(name String, value Variant)
+	AddImportOptionAdvanced(typeName VariantType, name String, default_value Variant, hint PropertyHint, hint_string String, usage_flags int32)
 	// TODO: Implement virtual method: Internal_GetExtensions() PackedStringArray
 	// TODO: Implement virtual method: Internal_ImportScene(path String,flags uint32,options Dictionary,) Object
 	// TODO: Implement virtual method: Internal_GetImportOptions(path String,)
 	// TODO: Implement virtual method: Internal_GetOptionVisibility(path String,for_animation bool,option String,) Variant
-	AddImportOption(name String, value Variant)
-	AddImportOptionAdvanced(typeName VariantType, name String, default_value Variant, hint PropertyHint, hint_string String, usage_flags int32)
+
 }
 type EditorSceneFormatImporterBlend interface {
 	EditorSceneFormatImporter
@@ -4935,11 +5027,15 @@ type EditorSceneFormatImporterUFBX interface {
 }
 type EditorScenePostImport interface {
 	RefCounted
-	// TODO: Implement virtual method: Internal_PostImport(scene Node,) Object
 	GetSourceFile() String
+	// TODO: Implement virtual method: Internal_PostImport(scene Node,) Object
+
 }
 type EditorScenePostImportPlugin interface {
 	RefCounted
+	GetOptionValue(name StringName) Variant
+	AddImportOption(name String, value Variant)
+	AddImportOptionAdvanced(typeName VariantType, name String, default_value Variant, hint PropertyHint, hint_string String, usage_flags int32)
 	// TODO: Implement virtual method: Internal_GetInternalImportOptions(category int32,)
 	// TODO: Implement virtual method: Internal_GetInternalOptionVisibility(category int32,for_animation bool,option String,) Variant
 	// TODO: Implement virtual method: Internal_GetInternalOptionUpdateViewRequired(category int32,option String,) Variant
@@ -4948,16 +5044,15 @@ type EditorScenePostImportPlugin interface {
 	// TODO: Implement virtual method: Internal_GetOptionVisibility(path String,for_animation bool,option String,) Variant
 	// TODO: Implement virtual method: Internal_PreProcess(scene Node,)
 	// TODO: Implement virtual method: Internal_PostProcess(scene Node,)
-	GetOptionValue(name StringName) Variant
-	AddImportOption(name String, value Variant)
-	AddImportOptionAdvanced(typeName VariantType, name String, default_value Variant, hint PropertyHint, hint_string String, usage_flags int32)
+
 }
 type EditorScript interface {
 	RefCounted
-	// TODO: Implement virtual method: Internal_Run()
 	AddRootNode(node Node)
 	GetScene() Node
 	GetEditorInterface() EditorInterface
+	// TODO: Implement virtual method: Internal_Run()
+
 }
 type EditorScriptPicker interface {
 	EditorResourcePicker
@@ -5053,6 +5148,14 @@ type EditorUndoRedoManager interface {
 }
 type EditorVCSInterface interface {
 	Object
+	CreateDiffLine(new_line_no int32, old_line_no int32, content String, status String) Dictionary
+	CreateDiffHunk(old_start int32, new_start int32, old_lines int32, new_lines int32) Dictionary
+	CreateDiffFile(new_file String, old_file String) Dictionary
+	CreateCommit(msg String, author String, id String, unix_timestamp int64, offset_minutes int64) Dictionary
+	CreateStatusFile(file_path String, change_type EditorVCSInterfaceChangeType, area EditorVCSInterfaceTreeArea) Dictionary
+	AddDiffHunksIntoDiffFile(diff_file Dictionary, diff_hunks Dictionary) Dictionary
+	AddLineDiffsIntoDiffHunk(diff_hunk Dictionary, line_diffs Dictionary) Dictionary
+	PopupError(msg String)
 	// TODO: Implement virtual method: Internal_Initialize(project_path String,) bool
 	// TODO: Implement virtual method: Internal_SetCredentials(username String,password String,ssh_public_key_path String,ssh_private_key_path String,ssh_passphrase String,)
 	// TODO: Implement virtual method: Internal_GetModifiedFilesData() Dictionary
@@ -5077,14 +5180,7 @@ type EditorVCSInterface interface {
 	// TODO: Implement virtual method: Internal_Push(remote String,force bool,)
 	// TODO: Implement virtual method: Internal_Fetch(remote String,)
 	// TODO: Implement virtual method: Internal_GetLineDiff(file_path String,text String,) Dictionary
-	CreateDiffLine(new_line_no int32, old_line_no int32, content String, status String) Dictionary
-	CreateDiffHunk(old_start int32, new_start int32, old_lines int32, new_lines int32) Dictionary
-	CreateDiffFile(new_file String, old_file String) Dictionary
-	CreateCommit(msg String, author String, id String, unix_timestamp int64, offset_minutes int64) Dictionary
-	CreateStatusFile(file_path String, change_type EditorVCSInterfaceChangeType, area EditorVCSInterfaceTreeArea) Dictionary
-	AddDiffHunksIntoDiffFile(diff_file Dictionary, diff_hunks Dictionary) Dictionary
-	AddLineDiffsIntoDiffHunk(diff_hunk Dictionary, line_diffs Dictionary) Dictionary
-	PopupError(msg String)
+
 }
 type EncodedObjectAsID interface {
 	RefCounted
@@ -5524,8 +5620,6 @@ type FileDialog interface {
 	SetCurrentDir(dir String)
 	SetCurrentFile(file String)
 	SetCurrentPath(path String)
-	SetModeOverridesTitle(override bool)
-	IsModeOverridingTitle() bool
 	SetFileMode(mode FileDialogFileMode)
 	GetFileMode() FileDialogFileMode
 	SetDisplayMode(mode FileDialogDisplayMode)
@@ -5551,6 +5645,8 @@ type FileDialog interface {
 	SetGetThumbnailCallback(callback Callable)
 	PopupFileDialog()
 	Invalidate()
+	SetModeOverridesTitle(override bool)
+	IsModeOverridingTitle() bool
 }
 type FileSystemDock interface {
 	EditorDock
@@ -5615,6 +5711,8 @@ type FoldableContainer interface {
 	SetTitlePosition(title_position FoldableContainerTitlePosition)
 	GetTitlePosition() FoldableContainerTitlePosition
 	AddTitleBarControl(control Control)
+	GetTitleBarControl(index int64) Control
+	GetTitleBarControlCount() int32
 	RemoveTitleBarControl(control Control)
 }
 type FoldableGroup interface {
@@ -5798,6 +5896,37 @@ type FramebufferCacheRD interface {
 	Object
 	GetCacheMultipass(textures RID, passes RefRDFramebufferPass, views uint32) RID
 }
+type FuzzySearch interface {
+	RefCounted
+	SetStartOffset(start_offset int32)
+	GetStartOffset() int32
+	SetMaxResults(max_results int32)
+	GetMaxResults() int32
+	SetMaxMisses(max_misses int32)
+	GetMaxMisses() int32
+	SetUseExactTokens(use_exact_tokens bool)
+	GetUseExactTokens() bool
+	SetCaseSensitive(case_sensitive bool)
+	GetCaseSensitive() bool
+	SetFilterLowScores(filter_low_scores bool)
+	GetFilterLowScores() bool
+	SetFilterFactor(filter_factor float32)
+	GetFilterFactor() float32
+	SetFilterCutoff(filter_cutoff float32)
+	GetFilterCutoff() float32
+	Search(query String, target String) RefFuzzySearchMatch
+	SearchAll(query String, targets PackedStringArray) RefFuzzySearchMatch
+}
+type FuzzySearchMatch interface {
+	RefCounted
+	SetTarget(target String)
+	GetTarget() String
+	SetScore(score int32)
+	GetScore() int32
+	SetOriginalIndex(original_index int32)
+	GetOriginalIndex() int32
+	GetMatchedSubstrings() Vector2i
+}
 type GDExtension interface {
 	Resource
 	IsLibraryOpen() bool
@@ -5847,10 +5976,7 @@ type GDScriptTextDocument interface {
 	Rename(params Dictionary) Dictionary
 	PrepareRename(params Dictionary) Variant
 	References(params Dictionary) Array
-	FoldingRange(params Dictionary) Array
-	CodeLens(params Dictionary) Array
 	DocumentLink(params Dictionary) Array
-	ColorPresentation(params Dictionary) Array
 	Hover(params Dictionary) Variant
 	Definition(params Dictionary) Array
 	Declaration(params Dictionary) Variant
@@ -6496,6 +6622,10 @@ type Generic6DOFJoint3D interface {
 	GetFlagY(flag Generic6DOFJoint3DFlag) bool
 	SetFlagZ(flag Generic6DOFJoint3DFlag, value bool)
 	GetFlagZ(flag Generic6DOFJoint3DFlag) bool
+	SetAngularTargetRotation(target_rotation Quaternion)
+	GetAngularTargetRotation() Quaternion
+	HasTargetRotation() bool
+	ClearAngularTargetRotation()
 }
 type Geometry2D interface {
 	Object
@@ -6636,10 +6766,6 @@ type GradientTexture2D interface {
 }
 type GraphEdit interface {
 	Control
-	// TODO: Implement virtual method: Internal_IsInInputHotzone(in_node Object,in_port int32,mouse_position Vector2,) bool
-	// TODO: Implement virtual method: Internal_IsInOutputHotzone(in_node Object,in_port int32,mouse_position Vector2,) bool
-	// TODO: Implement virtual method: Internal_GetConnectionLine(from_position Vector2,to_position Vector2,) PackedVector2Array
-	// TODO: Implement virtual method: Internal_IsNodeHoverValid(from_node StringName,from_port int32,to_node StringName,to_port int32,) bool
 	ConnectNode(from_node StringName, from_port int32, to_node StringName, to_port int32, keep_alive bool) Error
 	IsNodeConnected(from_node StringName, from_port int32, to_node StringName, to_port int32) bool
 	DisconnectNode(from_node StringName, from_port int32, to_node StringName, to_port int32)
@@ -6715,6 +6841,11 @@ type GraphEdit interface {
 	GetMenuHbox() HBoxContainer
 	ArrangeNodes()
 	SetSelected(node Node)
+	// TODO: Implement virtual method: Internal_IsInInputHotzone(in_node Object,in_port int32,mouse_position Vector2,) bool
+	// TODO: Implement virtual method: Internal_IsInOutputHotzone(in_node Object,in_port int32,mouse_position Vector2,) bool
+	// TODO: Implement virtual method: Internal_GetConnectionLine(from_position Vector2,to_position Vector2,) PackedVector2Array
+	// TODO: Implement virtual method: Internal_IsNodeHoverValid(from_node StringName,from_port int32,to_node StringName,to_port int32,) bool
+
 }
 type GraphElement interface {
 	Container
@@ -6749,7 +6880,6 @@ type GraphFrame interface {
 }
 type GraphNode interface {
 	GraphElement
-	// TODO: Implement virtual method: Internal_DrawPort(slot_index int32,position Vector2i,left bool,color Color,)
 	SetTitle(title String)
 	GetTitle() String
 	GetTitlebarHbox() HBoxContainer
@@ -6792,6 +6922,8 @@ type GraphNode interface {
 	GetOutputPortType(port_idx int32) int32
 	GetOutputPortColor(port_idx int32) Color
 	GetOutputPortSlot(port_idx int32) int32
+	// TODO: Implement virtual method: Internal_DrawPort(slot_index int32,position Vector2i,left bool,color Color,)
+
 }
 type GridContainer interface {
 	Container
@@ -6856,6 +6988,10 @@ type GridMap interface {
 	GetBakeMeshInstance(idx int32) RID
 	ClearBakedMeshes()
 	MakeBakedMeshes(gen_lightmap_uv bool, lightmap_uv_texel_size float32)
+	SetDebugShowOctants(enable bool)
+	GetDebugShowOctants() bool
+	SetDebugOctantColor(color Color)
+	GetDebugOctantColor() Color
 }
 type GridMapEditorPlugin interface {
 	EditorPlugin
@@ -6941,6 +7077,10 @@ type HTTPRequest interface {
 	GetMaxRedirects() int32
 	SetDownloadFile(path String)
 	GetDownloadFile() String
+	SetKeepPartialDownload(enabled bool)
+	IsKeepingPartialDownload() bool
+	SetAppendToDownloadFile(enabled bool)
+	IsAppendingToDownloadFile() bool
 	GetDownloadedBytes() int32
 	GetBodySize() int32
 	SetTimeout(timeout float64)
@@ -7015,7 +7155,7 @@ type Image interface {
 	Crop(width int32, height int32)
 	FlipX()
 	FlipY()
-	GenerateMipmaps(renormalize bool) Error
+	GenerateMipmaps(renormalize bool, preserve_alpha_test_coverage bool, alpha_test_threshold float32) Error
 	ClearMipmaps()
 	Create(width int32, height int32, use_mipmaps bool, format ImageFormat) RefImage
 	CreateEmpty(width int32, height int32, use_mipmaps bool, format ImageFormat) RefImage
@@ -7037,8 +7177,8 @@ type Image interface {
 	DetectAlpha() ImageAlphaMode
 	IsInvisible() bool
 	DetectUsedChannels(source ImageCompressSource) ImageUsedChannels
-	Compress(mode ImageCompressMode, source ImageCompressSource, astc_format ImageASTCFormat) Error
-	CompressFromChannels(mode ImageCompressMode, channels ImageUsedChannels, astc_format ImageASTCFormat) Error
+	Compress(mode ImageCompressMode, source ImageCompressSource, profile ImageCompressProfile) Error
+	CompressFromChannels(mode ImageCompressMode, channels ImageUsedChannels, profile ImageCompressProfile) Error
 	Decompress() Error
 	IsCompressed() bool
 	Rotate90(direction ClockDirection)
@@ -7081,10 +7221,11 @@ type ImageFormatLoader interface {
 }
 type ImageFormatLoaderExtension interface {
 	ImageFormatLoader
-	// TODO: Implement virtual method: Internal_GetRecognizedExtensions() PackedStringArray
-	// TODO: Implement virtual method: Internal_LoadImage(image RefImage,fileaccess RefFileAccess,flags ImageFormatLoaderLoaderFlags,scale float32,) Error
 	AddFormatLoader()
 	RemoveFormatLoader()
+	// TODO: Implement virtual method: Internal_GetRecognizedExtensions() PackedStringArray
+	// TODO: Implement virtual method: Internal_LoadImage(image RefImage,fileaccess RefFileAccess,flags ImageFormatLoaderLoaderFlags,scale float32,) Error
+
 }
 type ImageTexture interface {
 	Texture2D
@@ -7207,6 +7348,7 @@ type Input interface {
 	GetAccelerometer() Vector3
 	GetMagnetometer() Vector3
 	GetGyroscope() Vector3
+	GetDeviceOrientation() Quaternion
 	GetJoyAccelerometer(device int32) Vector3
 	GetJoyGravity(device int32) Vector3
 	GetJoyGyroscope(device int32) Vector3
@@ -7221,10 +7363,17 @@ type Input interface {
 	SetJoyMotionSensorsCalibration(device int32, calibration_info Dictionary)
 	IsJoyMotionSensorsCalibrated(device int32) bool
 	IsJoyMotionSensorsCalibrating(device int32) bool
+	SetJoyMotionSensorsAutoCalibrationEnabled(device int32, enable bool)
+	IsJoyMotionSensorsAutoCalibrationEnabled(device int32) bool
+	GetJoyTouchpadFingerPosition(device int32, finger int32, touchpad int32) Vector2
+	GetJoyTouchpadFingerPressure(device int32, finger int32, touchpad int32) float32
+	GetJoyTouchpadFingers(device int32, touchpad int32) PackedInt32Array
+	GetJoyNumTouchpads(device int32) int32
 	SetGravity(value Vector3)
 	SetAccelerometer(value Vector3)
 	SetMagnetometer(value Vector3)
 	SetGyroscope(value Vector3)
+	SetDeviceOrientation(value Quaternion)
 	SetJoyLight(device int32, color Color)
 	HasJoyLight(device int32) bool
 	GetLastMouseVelocity() Vector2
@@ -7419,6 +7568,8 @@ type InputEventScreenTouch interface {
 	SetCanceled(canceled bool)
 	SetDoubleTap(double_tap bool)
 	IsDoubleTap() bool
+	SetLongPress(long_press bool)
+	IsLongPress() bool
 }
 type InputEventShortcut interface {
 	InputEvent
@@ -7578,6 +7729,8 @@ type IterateIK3D interface {
 	GetJointLimitationRightAxisVector(index int32, joint int32) Vector3
 	SetJointLimitationRotationOffset(index int32, joint int32, offset Quaternion)
 	GetJointLimitationRotationOffset(index int32, joint int32) Quaternion
+	SetJointUseRestForLimitation(index int32, joint int32, enabled bool)
+	IsJointUsingRestForLimitation(index int32, joint int32) bool
 }
 type JNISingleton interface {
 	Object
@@ -7759,6 +7912,13 @@ type Label interface {
 	GetStructuredTextBidiOverride() TextServerStructuredTextParser
 	SetStructuredTextBidiOverrideOptions(args Array)
 	GetStructuredTextBidiOverrideOptions() Array
+	SetResizeFontToFit(enabled bool)
+	IsResizeFontToFitEnabled() bool
+	SetMinimumFontSize(size int32)
+	GetMinimumFontSize() int32
+	SetMaximumFontSize(size int32)
+	GetMaximumFontSize() int32
+	GetRenderedFontSize() int32
 	GetCharacterBounds(pos int32) Rect2
 }
 type Label3D interface {
@@ -7929,6 +8089,8 @@ type Light3D interface {
 	GetShadowReverseCullFace() bool
 	SetShadowCasterMask(caster_mask uint32)
 	GetShadowCasterMask() uint32
+	SetAllowContactShadows(enabled bool)
+	GetAllowContactShadows() bool
 	SetBakeMode(bake_mode Light3DBakeMode)
 	GetBakeMode() Light3DBakeMode
 	SetProjector(projector RefTexture2D)
@@ -7992,6 +8154,8 @@ type LightmapGI interface {
 	IsUsingTextureForBounces() bool
 	SetCameraAttributes(camera_attributes RefCameraAttributes)
 	GetCameraAttributes() RefCameraAttributes
+	SetSpecularIntensity(specular_intensity float32)
+	GetSpecularIntensity() float32
 }
 type LightmapGIData interface {
 	Resource
@@ -8072,6 +8236,9 @@ type Line2D interface {
 	GetRoundPrecision() int32
 	SetAntialiased(antialiased bool)
 	GetAntialiased() bool
+}
+type LineBase3D interface {
+	GeometryInstance3D
 }
 type LineEdit interface {
 	Control
@@ -8238,6 +8405,8 @@ type LookAtModifier3D interface {
 	IsUsingAngleLimitation() bool
 	SetSymmetryLimitation(enabled bool)
 	IsLimitationSymmetry() bool
+	SetUseRestForLimitation(enabled bool)
+	IsUsingRestForLimitation() bool
 	SetPrimaryLimitAngle(angle float32)
 	GetPrimaryLimitAngle() float32
 	SetPrimaryDampThreshold(power float32)
@@ -8298,16 +8467,17 @@ type Marshalls interface {
 }
 type Material interface {
 	Resource
-	// TODO: Implement virtual method: Internal_GetShaderRid() RID
-	// TODO: Implement virtual method: Internal_GetShaderMode() ShaderMode
-	// TODO: Implement virtual method: Internal_CanDoNextPass() bool
-	// TODO: Implement virtual method: Internal_CanUseRenderPriority() bool
 	SetNextPass(next_pass RefMaterial)
 	GetNextPass() RefMaterial
 	SetRenderPriority(priority int32)
 	GetRenderPriority() int32
 	InspectNativeShaderCode()
 	CreatePlaceholder() RefResource
+	// TODO: Implement virtual method: Internal_GetShaderRid() RID
+	// TODO: Implement virtual method: Internal_GetShaderMode() ShaderMode
+	// TODO: Implement virtual method: Internal_CanDoNextPass() bool
+	// TODO: Implement virtual method: Internal_CanUseRenderPriority() bool
+
 }
 type MenuBar interface {
 	Control
@@ -8348,6 +8518,20 @@ type MenuButton interface {
 }
 type Mesh interface {
 	Resource
+	SetLightmapSizeHint(size Vector2i)
+	GetLightmapSizeHint() Vector2i
+	GetAabb() AABB
+	GetFaces() PackedVector3Array
+	GetSurfaceCount() int32
+	SurfaceGetArrays(surf_idx int32) Array
+	SurfaceGetBlendShapeArrays(surf_idx int32) Array
+	SurfaceSetMaterial(surf_idx int32, material RefMaterial)
+	SurfaceGetMaterial(surf_idx int32) RefMaterial
+	CreatePlaceholder() RefResource
+	CreateOutline(margin float32) RefMesh
+	GenerateTriangleMesh() RefTriangleMesh
+	CreateTrimeshShape() RefConcavePolygonShape3D
+	CreateConvexShape(clean bool, simplify bool) RefConvexPolygonShape3D
 	// TODO: Implement virtual method: Internal_GetSurfaceCount() int32
 	// TODO: Implement virtual method: Internal_SurfaceGetArrayLen(index int32,) int32
 	// TODO: Implement virtual method: Internal_SurfaceGetArrayIndexLen(index int32,) int32
@@ -8362,20 +8546,7 @@ type Mesh interface {
 	// TODO: Implement virtual method: Internal_GetBlendShapeName(index int32,) StringName
 	// TODO: Implement virtual method: Internal_SetBlendShapeName(index int32,name StringName,)
 	// TODO: Implement virtual method: Internal_GetAabb() AABB
-	SetLightmapSizeHint(size Vector2i)
-	GetLightmapSizeHint() Vector2i
-	GetAabb() AABB
-	GetFaces() PackedVector3Array
-	GetSurfaceCount() int32
-	SurfaceGetArrays(surf_idx int32) Array
-	SurfaceGetBlendShapeArrays(surf_idx int32) Array
-	SurfaceSetMaterial(surf_idx int32, material RefMaterial)
-	SurfaceGetMaterial(surf_idx int32) RefMaterial
-	CreatePlaceholder() RefResource
-	CreateTrimeshShape() RefConcavePolygonShape3D
-	CreateConvexShape(clean bool, simplify bool) RefConvexPolygonShape3D
-	CreateOutline(margin float32) RefMesh
-	GenerateTriangleMesh() RefTriangleMesh
+
 }
 type MeshConvexDecompositionSettings interface {
 	RefCounted
@@ -8482,6 +8653,7 @@ type MeshLibrary interface {
 	Resource
 	CreateItem(id int32)
 	SetItemName(id int32, name String)
+	SetItemCategory(id int32, category StringName)
 	SetItemMesh(id int32, mesh RefMesh)
 	SetItemMeshTransform(id int32, mesh_transform Transform3D)
 	SetItemMeshCastShadow(id int32, shadow_casting_setting RenderingServerShadowCastingSetting)
@@ -8491,6 +8663,7 @@ type MeshLibrary interface {
 	SetItemShapes(id int32, shapes Array)
 	SetItemPreview(id int32, texture RefTexture2D)
 	GetItemName(id int32) String
+	GetItemCategory(id int32) StringName
 	GetItemMesh(id int32) RefMesh
 	GetItemMeshTransform(id int32) Transform3D
 	GetItemMeshCastShadow(id int32) RenderingServerShadowCastingSetting
@@ -8571,14 +8744,15 @@ type ModifierBoneTarget3D interface {
 }
 type MovieWriter interface {
 	Object
+	AddWriter(writer MovieWriter)
 	// TODO: Implement virtual method: Internal_GetAudioMixRate() uint32
 	// TODO: Implement virtual method: Internal_GetAudioSpeakerMode() AudioServerSpeakerMode
 	// TODO: Implement virtual method: Internal_HandlesFile(path String,) bool
 	// TODO: Implement virtual method: Internal_GetSupportedExtensions() PackedStringArray
 	// TODO: Implement virtual method: Internal_WriteBegin(movie_size Vector2i,fps uint32,base_path String,) Error
-	// TODO: Implement virtual method: Internal_WriteFrame(frame_image RefImage,audio_frame_block unsafe.Pointer,) Error
+	// TODO: Implement virtual method: Internal_WriteFrame(frame_image RefImage,audio_frame_block *Int32T,) Error
 	// TODO: Implement virtual method: Internal_WriteEnd()
-	AddWriter(writer MovieWriter)
+
 }
 type MultiMesh interface {
 	Resource
@@ -8776,6 +8950,7 @@ type NativeMenu interface {
 	FindItemIndexWithTag(rid RID, tag Variant) int32
 	FindItemIndexWithSubmenu(rid RID, submenu_rid RID) int32
 	IsItemChecked(rid RID, idx int32) bool
+	IsItemIndeterminate(rid RID, idx int32) bool
 	IsItemCheckable(rid RID, idx int32) bool
 	IsItemRadioCheckable(rid RID, idx int32) bool
 	GetItemCallback(rid RID, idx int32) Callable
@@ -8792,6 +8967,7 @@ type NativeMenu interface {
 	GetItemIcon(rid RID, idx int32) RefTexture2D
 	GetItemIndentationLevel(rid RID, idx int32) int32
 	SetItemChecked(rid RID, idx int32, checked bool)
+	SetItemIndeterminate(rid RID, idx int32, indeterminate bool)
 	SetItemCheckable(rid RID, idx int32, checkable bool)
 	SetItemRadioCheckable(rid RID, idx int32, checkable bool)
 	SetItemCallback(rid RID, idx int32, callback Callable)
@@ -9699,18 +9875,6 @@ type NinePatchRect interface {
 }
 type Node interface {
 	Object
-	// TODO: Implement virtual method: Internal_Process(delta float64,)
-	// TODO: Implement virtual method: Internal_PhysicsProcess(delta float64,)
-	// TODO: Implement virtual method: Internal_EnterTree()
-	// TODO: Implement virtual method: Internal_ExitTree()
-	// TODO: Implement virtual method: Internal_Ready()
-	// TODO: Implement virtual method: Internal_GetConfigurationWarnings() PackedStringArray
-	// TODO: Implement virtual method: Internal_GetAccessibilityConfigurationWarnings() PackedStringArray
-	// TODO: Implement virtual method: Internal_Input(event RefInputEvent,)
-	// TODO: Implement virtual method: Internal_ShortcutInput(event RefInputEvent,)
-	// TODO: Implement virtual method: Internal_UnhandledInput(event RefInputEvent,)
-	// TODO: Implement virtual method: Internal_UnhandledKeyInput(event RefInputEvent,)
-	// TODO: Implement virtual method: Internal_GetFocusedAccessibilityElement() RID
 	PrintOrphanNodes()
 	GetOrphanNodeIds() int64
 	AddSibling(sibling Node, force_readable_name bool)
@@ -9832,6 +9996,19 @@ type Node interface {
 	CallThreadSafe(method StringName, varargs ...Variant) Variant
 	SetThreadSafe(property StringName, value Variant)
 	NotifyThreadSafe(what int32)
+	// TODO: Implement virtual method: Internal_Process(delta float64,)
+	// TODO: Implement virtual method: Internal_PhysicsProcess(delta float64,)
+	// TODO: Implement virtual method: Internal_EnterTree()
+	// TODO: Implement virtual method: Internal_ExitTree()
+	// TODO: Implement virtual method: Internal_Ready()
+	// TODO: Implement virtual method: Internal_GetConfigurationWarnings() PackedStringArray
+	// TODO: Implement virtual method: Internal_GetAccessibilityConfigurationWarnings() PackedStringArray
+	// TODO: Implement virtual method: Internal_Input(event RefInputEvent,)
+	// TODO: Implement virtual method: Internal_ShortcutInput(event RefInputEvent,)
+	// TODO: Implement virtual method: Internal_UnhandledInput(event RefInputEvent,)
+	// TODO: Implement virtual method: Internal_UnhandledKeyInput(event RefInputEvent,)
+	// TODO: Implement virtual method: Internal_GetFocusedAccessibilityElement() RID
+
 }
 type Node2D interface {
 	CanvasItem
@@ -10058,6 +10235,7 @@ type OS interface {
 	DelayUsec(usec int32)
 	DelayMsec(msec int32)
 	GetLocale() String
+	GetPreferredLocales() PackedStringArray
 	GetLocaleLanguage() String
 	GetModelName() String
 	IsUserfsPersistent() bool
@@ -10206,6 +10384,7 @@ type OpenXRAPIExtension interface {
 	EndDebugLabelRegion()
 	InsertDebugLabel(label_name String)
 	GetViewCount() uint32
+	GetPrimaryViewCount() uint32
 	GetViewConfiguration() uint64
 	IsInitialized() bool
 	IsRunning() bool
@@ -10413,6 +10592,8 @@ type OpenXRDpadBindingModifier interface {
 }
 type OpenXRExtensionWrapper interface {
 	Object
+	GetOpenxrApi() RefOpenXRAPIExtension
+	RegisterExtensionWrapper()
 	// TODO: Implement virtual method: Internal_GetRequestedExtensions(xr_version uint64,) Dictionary
 	// TODO: Implement virtual method: Internal_SetSystemPropertiesAndGetNextPointer(next_pointer unsafe.Pointer,) uint64
 	// TODO: Implement virtual method: Internal_SetInstanceCreateInfoAndGetNextPointer(xr_version uint64,next_pointer unsafe.Pointer,) uint64
@@ -10424,7 +10605,9 @@ type OpenXRExtensionWrapper interface {
 	// TODO: Implement virtual method: Internal_SetFrameEndInfoAndGetNextPointer(next_pointer unsafe.Pointer,) uint64
 	// TODO: Implement virtual method: Internal_SetProjectionLayerAndGetNextPointer(next_pointer unsafe.Pointer,) uint64
 	// TODO: Implement virtual method: Internal_SetViewLocateInfoAndGetNextPointer(next_pointer unsafe.Pointer,) uint64
+	// TODO: Implement virtual method: Internal_SetSpatialContainerViewsLocateInfoAndGetNextPointer(spatial_container RID,next_pointer unsafe.Pointer,) uint64
 	// TODO: Implement virtual method: Internal_SetReferenceSpaceCreateInfoAndGetNextPointer(reference_space_type int32,next_pointer unsafe.Pointer,) uint64
+	// TODO: Implement virtual method: Internal_SetSpatialContainerCreateInfoAndGetNextPointer(spatial_container RID,next_pointer unsafe.Pointer,) uint64
 	// TODO: Implement virtual method: Internal_PrepareViewConfiguration(view_count int32,)
 	// TODO: Implement virtual method: Internal_SetViewConfigurationAndGetNextPointer(view uint32,next_pointer unsafe.Pointer,) uint64
 	// TODO: Implement virtual method: Internal_PrintViewConfigurationInfo(view int32,)
@@ -10458,11 +10641,17 @@ type OpenXRExtensionWrapper interface {
 	// TODO: Implement virtual method: Internal_GetViewportCompositionLayerExtensionPropertyDefaults() Dictionary
 	// TODO: Implement virtual method: Internal_OnViewportCompositionLayerDestroyed(layer unsafe.Pointer,)
 	// TODO: Implement virtual method: Internal_SetAndroidSurfaceSwapchainCreateInfoAndGetNextPointer(property_values Dictionary,next_pointer unsafe.Pointer,) uint64
-	GetOpenxrApi() RefOpenXRAPIExtension
-	RegisterExtensionWrapper()
+	// TODO: Implement virtual method: Internal_GetCameraProjections(tracker_name StringName,aspect float64,z_near float64,z_far float64,) Projection
+	// TODO: Implement virtual method: Internal_GetCameraOffsets(tracker_name StringName,) Transform3D
+
 }
 type OpenXRExtensionWrapperExtension interface {
 	OpenXRExtensionWrapper
+}
+type OpenXRFoveatedInsetViewport interface {
+	SubViewport
+	GetXrOrigin3D() XROrigin3D
+	GetXrCamera3D() XRCamera3D
 }
 type OpenXRFrameSynthesisExtension interface {
 	OpenXRExtensionWrapper
@@ -10565,8 +10754,10 @@ type OpenXRInterface interface {
 	GetSessionState() OpenXRInterfaceSessionState
 	IsUserPresenceSupported() bool
 	IsUserPresent() bool
+	GetActiveViewConfiguration() OpenXRInterfaceViewConfiguration
 	GetDisplayRefreshRate() float32
 	SetDisplayRefreshRate(refresh_rate float32)
+	GetRecommendedTargetSize() Vector2
 	GetRenderTargetSizeMultiplier() float64
 	SetRenderTargetSizeMultiplier(multiplier float64)
 	IsFoveationSupported() bool
@@ -10621,6 +10812,8 @@ type OpenXRPlaneTracker interface {
 	SetMeshData(origin Transform3D, vertices PackedVector2Array, indices PackedInt32Array)
 	ClearMeshData()
 	GetMeshOffset() Transform3D
+	GetVertices() PackedVector2Array
+	GetIndices() PackedInt32Array
 	GetMesh() RefMesh
 	GetShape(thickness float32) RefShape3D
 }
@@ -10687,10 +10880,11 @@ type OpenXRSpatialCapabilityConfigurationAruco interface {
 }
 type OpenXRSpatialCapabilityConfigurationBaseHeader interface {
 	RefCounted
-	// TODO: Implement virtual method: Internal_HasValidConfiguration() bool
-	// TODO: Implement virtual method: Internal_GetConfiguration() uint64
 	HasValidConfiguration() bool
 	GetConfiguration() uint64
+	// TODO: Implement virtual method: Internal_HasValidConfiguration() bool
+	// TODO: Implement virtual method: Internal_GetConfiguration() uint64
+
 }
 type OpenXRSpatialCapabilityConfigurationMicroQrCode interface {
 	OpenXRSpatialCapabilityConfigurationBaseHeader
@@ -10723,11 +10917,12 @@ type OpenXRSpatialComponentBounded3DList interface {
 }
 type OpenXRSpatialComponentData interface {
 	RefCounted
+	SetCapacity(capacity uint32)
+	GetComponentType() int64
 	// TODO: Implement virtual method: Internal_SetCapacity(capacity uint32,)
 	// TODO: Implement virtual method: Internal_GetComponentType() uint64
 	// TODO: Implement virtual method: Internal_GetStructureData(next uint64,) uint64
-	SetCapacity(capacity uint32)
-	GetComponentType() int64
+
 }
 type OpenXRSpatialComponentMarkerList interface {
 	OpenXRSpatialComponentData
@@ -10768,6 +10963,26 @@ type OpenXRSpatialComponentPolygon2DList interface {
 	GetTransform(index int64) Transform3D
 	GetVertices(snapshot RID, index int64) PackedVector2Array
 }
+type OpenXRSpatialContainerExtension interface {
+	OpenXRExtensionWrapper
+	IsEnabled() bool
+	IsSpatialContainerActive() bool
+	GetSupportedBoundsModes() Array
+	GetSpatialContainerState() RefOpenXRSpatialContainerState
+	GetSpatialContainerBounds() Vector3
+	RequestSpatialContainerBoundsMode(bounds_mode OpenXRSpatialContainerStateBoundsMode) bool
+	RequestSpatialContainerVisible(visible bool) bool
+}
+type OpenXRSpatialContainerSelfRenderingExtension interface {
+	OpenXRExtensionWrapper
+	IsEnabled() bool
+}
+type OpenXRSpatialContainerState interface {
+	RefCounted
+	GetBoundsMode() OpenXRSpatialContainerStateBoundsMode
+	IsInteractable() bool
+	IsVisible() bool
+}
 type OpenXRSpatialContextPersistenceConfig interface {
 	OpenXRStructureBase
 	AddPersistenceContext(persistence_context RID)
@@ -10778,7 +10993,7 @@ type OpenXRSpatialEntityExtension interface {
 	OpenXRExtensionWrapper
 	SupportsCapability(capability OpenXRSpatialEntityExtensionCapability) bool
 	SupportsComponentType(capability OpenXRSpatialEntityExtensionCapability, component_type OpenXRSpatialEntityExtensionComponentType) bool
-	CreateSpatialContext(capability_configurations RefOpenXRSpatialCapabilityConfigurationBaseHeader, next RefOpenXRStructureBase, user_callback Callable) RefOpenXRFutureResult
+	CreateSpatialContext(capability_configurations RefOpenXRSpatialCapabilityConfigurationBaseHeader, next RefOpenXRStructureBase, user_callback Callable, failed_callback Callable) RefOpenXRFutureResult
 	GetSpatialContextReady(spatial_context RID) bool
 	FreeSpatialContext(spatial_context RID)
 	GetSpatialContextHandle(spatial_context RID) uint64
@@ -10823,11 +11038,17 @@ type OpenXRSpatialMarkerTrackingCapability interface {
 	IsAprilTagSupported() bool
 	StartEntityDiscovery(spatial_context RID, component_data RefOpenXRSpatialComponentData, next_snapshot_create RefOpenXRStructureBase, next_snapshot_query RefOpenXRStructureBase, user_callback Callable) RefOpenXRFutureResult
 	DoEntityUpdate(spatial_context RID, component_data RefOpenXRSpatialComponentData, next_snapshot_create RefOpenXRStructureBase, next_snapshot_query RefOpenXRStructureBase)
+	GetBuiltInTrackingState() OpenXRSpatialEntityExtensionTrackingState
+	StartBuiltInTracking(marker_types OpenXRSpatialMarkerTrackingCapabilityMarkerTypeFlags) bool
+	StopBuiltInTracking(clear_trackers bool)
 }
 type OpenXRSpatialPlaneTrackingCapability interface {
 	OpenXRExtensionWrapper
 	IsSupported() bool
 	StartEntityDiscovery(spatial_context RID, component_data RefOpenXRSpatialComponentData, next_snapshot_create RefOpenXRStructureBase, next_snapshot_query RefOpenXRStructureBase, user_callback Callable) RefOpenXRFutureResult
+	GetBuiltInTrackingState() OpenXRSpatialEntityExtensionTrackingState
+	StartBuiltInTracking() bool
+	StopBuiltInTracking(clear_trackers bool)
 }
 type OpenXRSpatialQueryResultData interface {
 	OpenXRSpatialComponentData
@@ -10837,10 +11058,12 @@ type OpenXRSpatialQueryResultData interface {
 }
 type OpenXRStructureBase interface {
 	RefCounted
-	// TODO: Implement virtual method: Internal_GetHeader(next uint64,) uint64
+	GetHeader(next uint64) uint64
 	GetStructureType() uint64
 	SetNext(entity RefOpenXRStructureBase)
 	GetNext() RefOpenXRStructureBase
+	// TODO: Implement virtual method: Internal_GetHeader(next uint64,) uint64
+
 }
 type OpenXRVisibilityMask interface {
 	VisualInstance3D
@@ -11231,11 +11454,11 @@ type PhysicalBone2D interface {
 }
 type PhysicalBone3D interface {
 	PhysicsBody3D
-	// TODO: Implement virtual method: Internal_IntegrateForces(state PhysicsDirectBodyState3D,)
 	ApplyCentralImpulse(impulse Vector3)
 	ApplyImpulse(impulse Vector3, position Vector3)
 	SetJointType(joint_type PhysicalBone3DJointType)
 	GetJointType() PhysicalBone3DJointType
+	GetJointRid() RID
 	SetJointOffset(offset Transform3D)
 	GetJointOffset() Transform3D
 	SetJointRotation(euler Vector3)
@@ -11269,6 +11492,8 @@ type PhysicalBone3D interface {
 	IsUsingCustomIntegrator() bool
 	SetCanSleep(able_to_sleep bool)
 	IsAbleToSleep() bool
+	// TODO: Implement virtual method: Internal_IntegrateForces(state PhysicsDirectBodyState3D,)
+
 }
 type PhysicalBoneSimulator3D interface {
 	SkeletonModifier3D
@@ -11322,6 +11547,32 @@ type PhysicsBody3D interface {
 	GetCollisionExceptions() PhysicsBody3D
 	AddCollisionExceptionWith(body Node)
 	RemoveCollisionExceptionWith(body Node)
+}
+type PhysicsCastMotionResult2D interface {
+	RefCounted
+	GetSafeFraction() float32
+	GetUnsafeFraction() float32
+}
+type PhysicsCastMotionResult3D interface {
+	RefCounted
+	GetSafeFraction() float32
+	GetUnsafeFraction() float32
+}
+type PhysicsCollideShapeResult2D interface {
+	RefCounted
+	GetMaxCollisions() int32
+	SetMaxCollisions(max_collisions int32)
+	GetCollisionCount() int32
+	GetPointOnQueriedShape(collision_index int32) Vector2
+	GetPointOnCollidingShape(collision_index int32) Vector2
+}
+type PhysicsCollideShapeResult3D interface {
+	RefCounted
+	GetMaxCollisions() int32
+	SetMaxCollisions(max_collisions int32)
+	GetCollisionCount() int32
+	GetPointOnQueriedShape(collision_index int32) Vector3
+	GetPointOnCollidingShape(collision_index int32) Vector3
 }
 type PhysicsDirectBodyState2D interface {
 	Object
@@ -11535,34 +11786,48 @@ type PhysicsDirectBodyState3DExtension interface {
 }
 type PhysicsDirectSpaceState2D interface {
 	Object
-	IntersectPoint(parameters RefPhysicsPointQueryParameters2D, max_results int32) Dictionary
 	IntersectRay(parameters RefPhysicsRayQueryParameters2D) Dictionary
+	IntersectPoint(parameters RefPhysicsPointQueryParameters2D, max_results int32) Dictionary
 	IntersectShape(parameters RefPhysicsShapeQueryParameters2D, max_results int32) Dictionary
 	CastMotion(parameters RefPhysicsShapeQueryParameters2D) PackedFloat32Array
 	CollideShape(parameters RefPhysicsShapeQueryParameters2D, max_results int32) Vector2
 	GetRestInfo(parameters RefPhysicsShapeQueryParameters2D) Dictionary
+	IntersectRayInto(parameters RefPhysicsRayQueryParameters2D, result RefPhysicsIntersectRayResult2D) bool
+	IntersectPointInto(parameters RefPhysicsPointQueryParameters2D, result RefPhysicsIntersectPointResult2D) bool
+	IntersectShapeInto(parameters RefPhysicsShapeQueryParameters2D, result RefPhysicsIntersectShapeResult2D) bool
+	CastMotionInto(parameters RefPhysicsShapeQueryParameters2D, result RefPhysicsCastMotionResult2D) bool
+	CollideShapeInto(parameters RefPhysicsShapeQueryParameters2D, result RefPhysicsCollideShapeResult2D) bool
+	GetRestInfoInto(parameters RefPhysicsShapeQueryParameters2D, result RefPhysicsGetRestInfoResult2D) bool
 }
 type PhysicsDirectSpaceState2DExtension interface {
 	PhysicsDirectSpaceState2D
+	IsBodyExcludedFromQuery(body RID) bool
 	// TODO: Implement virtual method: Internal_IntersectRay(from Vector2,to Vector2,collision_mask uint32,collide_with_bodies bool,collide_with_areas bool,hit_from_inside bool,r_result *PhysicsServer2DExtensionRayResult,) bool
 	// TODO: Implement virtual method: Internal_IntersectPoint(position Vector2,canvas_instance_id uint64,collision_mask uint32,collide_with_bodies bool,collide_with_areas bool,r_results *PhysicsServer2DExtensionShapeResult,max_results int32,) int32
 	// TODO: Implement virtual method: Internal_IntersectShape(shape_rid RID,transform Transform2D,motion Vector2,margin float32,collision_mask uint32,collide_with_bodies bool,collide_with_areas bool,r_result *PhysicsServer2DExtensionShapeResult,max_results int32,) int32
 	// TODO: Implement virtual method: Internal_CastMotion(shape_rid RID,transform Transform2D,motion Vector2,margin float32,collision_mask uint32,collide_with_bodies bool,collide_with_areas bool,r_closest_safe *float32,r_closest_unsafe *float32,) bool
 	// TODO: Implement virtual method: Internal_CollideShape(shape_rid RID,transform Transform2D,motion Vector2,margin float32,collision_mask uint32,collide_with_bodies bool,collide_with_areas bool,r_results unsafe.Pointer,max_results int32,r_result_count *Int32T,) bool
 	// TODO: Implement virtual method: Internal_RestInfo(shape_rid RID,transform Transform2D,motion Vector2,margin float32,collision_mask uint32,collide_with_bodies bool,collide_with_areas bool,r_rest_info *PhysicsServer2DExtensionShapeRestInfo,) bool
-	IsBodyExcludedFromQuery(body RID) bool
+
 }
 type PhysicsDirectSpaceState3D interface {
 	Object
-	IntersectPoint(parameters RefPhysicsPointQueryParameters3D, max_results int32) Dictionary
 	IntersectRay(parameters RefPhysicsRayQueryParameters3D) Dictionary
+	IntersectPoint(parameters RefPhysicsPointQueryParameters3D, max_results int32) Dictionary
 	IntersectShape(parameters RefPhysicsShapeQueryParameters3D, max_results int32) Dictionary
 	CastMotion(parameters RefPhysicsShapeQueryParameters3D) PackedFloat32Array
 	CollideShape(parameters RefPhysicsShapeQueryParameters3D, max_results int32) Vector3
 	GetRestInfo(parameters RefPhysicsShapeQueryParameters3D) Dictionary
+	IntersectRayInto(parameters RefPhysicsRayQueryParameters3D, result RefPhysicsIntersectRayResult3D) bool
+	IntersectPointInto(parameters RefPhysicsPointQueryParameters3D, result RefPhysicsIntersectPointResult3D) bool
+	IntersectShapeInto(parameters RefPhysicsShapeQueryParameters3D, result RefPhysicsIntersectShapeResult3D) bool
+	CastMotionInto(parameters RefPhysicsShapeQueryParameters3D, result RefPhysicsCastMotionResult3D) bool
+	CollideShapeInto(parameters RefPhysicsShapeQueryParameters3D, result RefPhysicsCollideShapeResult3D) bool
+	GetRestInfoInto(parameters RefPhysicsShapeQueryParameters3D, result RefPhysicsGetRestInfoResult3D) bool
 }
 type PhysicsDirectSpaceState3DExtension interface {
 	PhysicsDirectSpaceState3D
+	IsBodyExcludedFromQuery(body RID) bool
 	// TODO: Implement virtual method: Internal_IntersectRay(from Vector3,to Vector3,collision_mask uint32,collide_with_bodies bool,collide_with_areas bool,hit_from_inside bool,hit_back_faces bool,pick_ray bool,r_result *PhysicsServer3DExtensionRayResult,) bool
 	// TODO: Implement virtual method: Internal_IntersectPoint(position Vector3,collision_mask uint32,collide_with_bodies bool,collide_with_areas bool,r_results *PhysicsServer3DExtensionShapeResult,max_results int32,) int32
 	// TODO: Implement virtual method: Internal_IntersectShape(shape_rid RID,transform Transform3D,motion Vector3,margin float32,collision_mask uint32,collide_with_bodies bool,collide_with_areas bool,r_result_count *PhysicsServer3DExtensionShapeResult,max_results int32,) int32
@@ -11570,7 +11835,84 @@ type PhysicsDirectSpaceState3DExtension interface {
 	// TODO: Implement virtual method: Internal_CollideShape(shape_rid RID,transform Transform3D,motion Vector3,margin float32,collision_mask uint32,collide_with_bodies bool,collide_with_areas bool,r_results unsafe.Pointer,max_results int32,r_result_count *Int32T,) bool
 	// TODO: Implement virtual method: Internal_RestInfo(shape_rid RID,transform Transform3D,motion Vector3,margin float32,collision_mask uint32,collide_with_bodies bool,collide_with_areas bool,r_rest_info *PhysicsServer3DExtensionShapeRestInfo,) bool
 	// TODO: Implement virtual method: Internal_GetClosestPointToObjectVolume(object RID,point Vector3,) Vector3
-	IsBodyExcludedFromQuery(body RID) bool
+
+}
+type PhysicsGetRestInfoResult2D interface {
+	RefCounted
+	GetPoint() Vector2
+	GetNormal() Vector2
+	GetColliderRid() RID
+	GetColliderId() uint64
+	GetColliderShape() int32
+	GetColliderVelocity() Vector2
+}
+type PhysicsGetRestInfoResult3D interface {
+	RefCounted
+	GetPoint() Vector3
+	GetNormal() Vector3
+	GetColliderRid() RID
+	GetColliderId() uint64
+	GetColliderShape() int32
+	GetColliderVelocity() Vector3
+}
+type PhysicsIntersectPointResult2D interface {
+	RefCounted
+	GetMaxIntersections() int32
+	SetMaxIntersections(max_intersections int32)
+	GetIntersectionCount() int32
+	GetColliderId(intersection_index int32) uint64
+	GetColliderRid(intersection_index int32) RID
+	GetCollider(intersection_index int32) Object
+	GetColliderShape(intersection_index int32) int32
+}
+type PhysicsIntersectPointResult3D interface {
+	RefCounted
+	GetMaxIntersections() int32
+	SetMaxIntersections(max_intersections int32)
+	GetIntersectionCount() int32
+	GetColliderId(intersection_index int32) uint64
+	GetColliderRid(intersection_index int32) RID
+	GetCollider(intersection_index int32) Object
+	GetColliderShape(intersection_index int32) int32
+}
+type PhysicsIntersectRayResult2D interface {
+	RefCounted
+	GetPosition() Vector2
+	GetNormal() Vector2
+	GetColliderRid() RID
+	GetColliderId() uint64
+	GetCollider() Object
+	GetColliderShape() int32
+}
+type PhysicsIntersectRayResult3D interface {
+	RefCounted
+	GetPosition() Vector3
+	GetNormal() Vector3
+	GetColliderRid() RID
+	GetColliderId() uint64
+	GetCollider() Object
+	GetColliderShape() int32
+	GetColliderFaceIndex() int32
+}
+type PhysicsIntersectShapeResult2D interface {
+	RefCounted
+	GetMaxIntersections() int32
+	SetMaxIntersections(max_intersections int32)
+	GetIntersectionCount() int32
+	GetColliderId(intersection_index int32) uint64
+	GetColliderRid(intersection_index int32) RID
+	GetCollider(intersection_index int32) Object
+	GetColliderShape(intersection_index int32) int32
+}
+type PhysicsIntersectShapeResult3D interface {
+	RefCounted
+	GetMaxIntersections() int32
+	SetMaxIntersections(max_intersections int32)
+	GetIntersectionCount() int32
+	GetColliderId(intersection_index int32) uint64
+	GetColliderRid(intersection_index int32) RID
+	GetCollider(intersection_index int32) Object
+	GetColliderShape(intersection_index int32) int32
 }
 type PhysicsMaterial interface {
 	Resource
@@ -11773,6 +12115,8 @@ type PhysicsServer2D interface {
 }
 type PhysicsServer2DExtension interface {
 	PhysicsServer2D
+	BodyTestMotionIsExcludingBody(body RID) bool
+	BodyTestMotionIsExcludingObject(object uint64) bool
 	// TODO: Implement virtual method: Internal_WorldBoundaryShapeCreate() RID
 	// TODO: Implement virtual method: Internal_SeparationRayShapeCreate() RID
 	// TODO: Implement virtual method: Internal_SegmentShapeCreate() RID
@@ -11911,8 +12255,7 @@ type PhysicsServer2DExtension interface {
 	// TODO: Implement virtual method: Internal_Finish()
 	// TODO: Implement virtual method: Internal_IsFlushingQueries() bool
 	// TODO: Implement virtual method: Internal_GetProcessInfo(process_info PhysicsServer2DProcessInfo,) int32
-	BodyTestMotionIsExcludingBody(body RID) bool
-	BodyTestMotionIsExcludingObject(object uint64) bool
+
 }
 type PhysicsServer2DManager interface {
 	Object
@@ -12093,12 +12436,16 @@ type PhysicsServer3D interface {
 	Generic6DofJointGetParam(joint RID, axis Vector3Axis, param PhysicsServer3DG6DOFJointAxisParam) float32
 	Generic6DofJointSetFlag(joint RID, axis Vector3Axis, flag PhysicsServer3DG6DOFJointAxisFlag, enable bool)
 	Generic6DofJointGetFlag(joint RID, axis Vector3Axis, flag PhysicsServer3DG6DOFJointAxisFlag) bool
+	Generic6DofJointSetAngularTargetRotation(joint RID, target_rotation Quaternion)
+	Generic6DofJointGetAngularTargetRotation(joint RID) Quaternion
 	FreeRid(rid RID)
 	SetActive(active bool)
 	GetProcessInfo(process_info PhysicsServer3DProcessInfo) int32
 }
 type PhysicsServer3DExtension interface {
 	PhysicsServer3D
+	BodyTestMotionIsExcludingBody(body RID) bool
+	BodyTestMotionIsExcludingObject(object uint64) bool
 	// TODO: Implement virtual method: Internal_WorldBoundaryShapeCreate() RID
 	// TODO: Implement virtual method: Internal_SeparationRayShapeCreate() RID
 	// TODO: Implement virtual method: Internal_SphereShapeCreate() RID
@@ -12278,6 +12625,8 @@ type PhysicsServer3DExtension interface {
 	// TODO: Implement virtual method: Internal_Generic6DofJointGetParam(joint RID,axis Vector3Axis,param PhysicsServer3DG6DOFJointAxisParam,) float32
 	// TODO: Implement virtual method: Internal_Generic6DofJointSetFlag(joint RID,axis Vector3Axis,flag PhysicsServer3DG6DOFJointAxisFlag,enable bool,)
 	// TODO: Implement virtual method: Internal_Generic6DofJointGetFlag(joint RID,axis Vector3Axis,flag PhysicsServer3DG6DOFJointAxisFlag,) bool
+	// TODO: Implement virtual method: Internal_Generic6DofJointSetAngularTargetRotation(joint RID,target_rotation Quaternion,)
+	// TODO: Implement virtual method: Internal_Generic6DofJointGetAngularTargetRotation(joint RID,) Quaternion
 	// TODO: Implement virtual method: Internal_JointGetType(joint RID,) PhysicsServer3DJointType
 	// TODO: Implement virtual method: Internal_JointSetSolverPriority(joint RID,priority int32,)
 	// TODO: Implement virtual method: Internal_JointGetSolverPriority(joint RID,) int32
@@ -12293,8 +12642,7 @@ type PhysicsServer3DExtension interface {
 	// TODO: Implement virtual method: Internal_Finish()
 	// TODO: Implement virtual method: Internal_IsFlushingQueries() bool
 	// TODO: Implement virtual method: Internal_GetProcessInfo(process_info PhysicsServer3DProcessInfo,) int32
-	BodyTestMotionIsExcludingBody(body RID) bool
-	BodyTestMotionIsExcludingObject(object uint64) bool
+
 }
 type PhysicsServer3DManager interface {
 	Object
@@ -12303,12 +12651,13 @@ type PhysicsServer3DManager interface {
 }
 type PhysicsServer3DRenderingServerHandler interface {
 	Object
-	// TODO: Implement virtual method: Internal_SetVertex(vertex_id int32,vertex Vector3,)
-	// TODO: Implement virtual method: Internal_SetNormal(vertex_id int32,normal Vector3,)
-	// TODO: Implement virtual method: Internal_SetAabb(aabb AABB,)
 	SetVertex(vertex_id int32, vertex Vector3)
 	SetNormal(vertex_id int32, normal Vector3)
 	SetAabb(aabb AABB)
+	// TODO: Implement virtual method: Internal_SetVertex(vertex_id int32,vertex Vector3,)
+	// TODO: Implement virtual method: Internal_SetNormal(vertex_id int32,normal Vector3,)
+	// TODO: Implement virtual method: Internal_SetAabb(aabb AABB,)
+
 }
 type PhysicsShapeQueryParameters2D interface {
 	RefCounted
@@ -12586,6 +12935,7 @@ type PopupMenu interface {
 	SetItemIconMaxWidth(index int32, width int32)
 	SetItemIconModulate(index int32, modulate Color)
 	SetItemChecked(index int32, checked bool)
+	SetItemIndeterminate(index int32, indeterminate bool)
 	SetItemId(index int32, id int32)
 	SetItemAccelerator(index int32, accel Key)
 	SetItemMetadata(index int32, metadata Variant)
@@ -12612,6 +12962,7 @@ type PopupMenu interface {
 	GetItemIconMaxWidth(index int32) int32
 	GetItemIconModulate(index int32) Color
 	IsItemChecked(index int32) bool
+	IsItemIndeterminate(index int32) bool
 	GetItemId(index int32) int32
 	GetItemIndex(id int32) int32
 	GetItemAccelerator(index int32) Key
@@ -12679,7 +13030,6 @@ type PortableCompressedTexture2D interface {
 }
 type PrimitiveMesh interface {
 	Mesh
-	// TODO: Implement virtual method: Internal_CreateMeshArray() Array
 	SetMaterial(material RefMaterial)
 	GetMaterial() RefMaterial
 	GetMeshArrays() Array
@@ -12692,6 +13042,8 @@ type PrimitiveMesh interface {
 	SetUv2Padding(uv2_padding float32)
 	GetUv2Padding() float32
 	RequestUpdate()
+	// TODO: Implement virtual method: Internal_CreateMeshArray() Array
+
 }
 type PrismMesh interface {
 	PrimitiveMesh
@@ -13129,7 +13481,6 @@ type RandomNumberGenerator interface {
 }
 type Range interface {
 	Control
-	// TODO: Implement virtual method: Internal_ValueChanged(new_value float64,)
 	GetValue() float64
 	GetMin() float64
 	GetMax() float64
@@ -13153,6 +13504,8 @@ type Range interface {
 	IsLesserAllowed() bool
 	Share(with Node)
 	Unshare()
+	// TODO: Implement virtual method: Internal_ValueChanged(new_value float64,)
+
 }
 type RayCast2D interface {
 	Node2D
@@ -13438,7 +13791,7 @@ type RenderingDevice interface {
 	Object
 	TextureCreate(format RefRDTextureFormat, view RefRDTextureView, data PackedByteArray) RID
 	TextureCreateShared(view RefRDTextureView, with_texture RID) RID
-	TextureCreateSharedFromSlice(view RefRDTextureView, with_texture RID, layer uint32, mipmap uint32, mipmaps uint32, slice_type RenderingDeviceTextureSliceType) RID
+	TextureCreateSharedFromSlice(view RefRDTextureView, with_texture RID, layer uint32, mipmap uint32, mipmaps uint32, slice_type RenderingDeviceTextureSliceType, layers uint32) RID
 	TextureCreateFromExtension(typeName RenderingDeviceTextureType, format RenderingDeviceDataFormat, samples RenderingDeviceTextureSamples, usage_flags RenderingDeviceTextureUsageBits, image uint64, width uint64, height uint64, depth uint64, layers uint64, mipmaps uint64) RID
 	TextureUpdate(texture RID, layer uint32, data PackedByteArray) Error
 	TextureGetData(texture RID, layer uint32) PackedByteArray
@@ -13452,6 +13805,7 @@ type RenderingDevice interface {
 	TextureClear(texture RID, color Color, base_mipmap uint32, mipmap_count uint32, base_layer uint32, layer_count uint32) Error
 	TextureResolveMultisample(from_texture RID, to_texture RID) Error
 	TextureGetFormat(texture RID) RefRDTextureFormat
+	TextureGetNearestSupportedSamples(format RefRDTextureFormat) RenderingDeviceTextureSamples
 	TextureGetNativeHandle(texture RID) uint64
 	FramebufferFormatCreate(attachments RefRDAttachmentFormat, view_count uint32) int64
 	FramebufferFormatCreateMultipass(attachments RefRDAttachmentFormat, passes RefRDFramebufferPass, view_count uint32) int64
@@ -13593,6 +13947,7 @@ type RenderingServer interface {
 	TextureDrawableGenerateMipmaps(texture RID)
 	TextureDrawableGetDefaultMaterial() RID
 	TextureReplace(texture RID, by_texture RID)
+	TextureReplaceCompatible(texture RID, by_texture RID)
 	TextureSetSizeOverride(texture RID, width int32, height int32)
 	TextureSetPath(texture RID, path String)
 	TextureGetPath(texture RID) String
@@ -13643,6 +13998,10 @@ type RenderingServer interface {
 	MeshSurfaceUpdateAttributeRegion(mesh RID, surface int32, offset int32, data PackedByteArray)
 	MeshSurfaceUpdateSkinRegion(mesh RID, surface int32, offset int32, data PackedByteArray)
 	MeshSurfaceUpdateIndexRegion(mesh RID, surface int32, offset int32, data PackedByteArray)
+	MeshSurfaceGetVertexBufferRdRid(mesh RID, surface int32) RID
+	MeshSurfaceGetAttributeBufferRdRid(mesh RID, surface int32) RID
+	MeshSurfaceGetSkinBufferRdRid(mesh RID, surface int32) RID
+	MeshSurfaceGetIndexBufferRdRid(mesh RID, surface int32) RID
 	MeshSetShadowMesh(mesh RID, shadow_mesh RID)
 	MultimeshCreate() RID
 	MultimeshAllocateData(multimesh RID, instances int32, transform_format RenderingServerMultimeshTransformFormat, color_format bool, custom_data_format bool, use_indirect bool)
@@ -13694,6 +14053,7 @@ type RenderingServer interface {
 	LightSetShadowCasterMask(light RID, mask uint32)
 	LightSetBakeMode(light RID, bake_mode RenderingServerLightBakeMode)
 	LightSetMaxSdfgiCascade(light RID, cascade uint32)
+	LightSetAllowContactShadows(light RID, enable bool)
 	LightOmniSetShadowMode(light RID, mode RenderingServerLightOmniShadowMode)
 	LightDirectionalSetShadowMode(light RID, mode RenderingServerLightDirectionalShadowMode)
 	LightDirectionalSetBlendSplits(light RID, enable bool)
@@ -13824,6 +14184,7 @@ type RenderingServer interface {
 	CameraSetPerspective(camera RID, fovy_degrees float32, z_near float32, z_far float32)
 	CameraSetOrthogonal(camera RID, size float32, z_near float32, z_far float32)
 	CameraSetFrustum(camera RID, size float32, offset Vector2, z_near float32, z_far float32)
+	CameraSetXrProjections(camera RID, projections Projection, offsets Transform3D)
 	CameraSetTransform(camera RID, transform Transform3D)
 	CameraSetCullMask(camera RID, layers uint32)
 	CameraSetEnvironment(camera RID, env RID)
@@ -14112,10 +14473,6 @@ type RenderingServer interface {
 }
 type Resource interface {
 	RefCounted
-	// TODO: Implement virtual method: Internal_SetupLocalToScene()
-	// TODO: Implement virtual method: Internal_GetRid() RID
-	// TODO: Implement virtual method: Internal_ResetState()
-	// TODO: Implement virtual method: Internal_SetPathCache(path String,)
 	SetPath(path String)
 	TakeOverPath(path String)
 	GetPath() String
@@ -14138,6 +14495,11 @@ type Resource interface {
 	Duplicate(deep bool) RefResource
 	DuplicateDeep(deep_subresources_mode ResourceDeepDuplicateMode) RefResource
 	CopyFromResource(resource RefResource) Error
+	// TODO: Implement virtual method: Internal_SetupLocalToScene()
+	// TODO: Implement virtual method: Internal_GetRid() RID
+	// TODO: Implement virtual method: Internal_ResetState()
+	// TODO: Implement virtual method: Internal_SetPathCache(path String,)
+
 }
 type ResourceFormatLoader interface {
 	RefCounted
@@ -14209,6 +14571,9 @@ type ResourceImporterScene interface {
 type ResourceImporterShaderFile interface {
 	ResourceImporter
 }
+type ResourceImporterStreamedTexture interface {
+	ResourceImporter
+}
 type ResourceImporterTexture interface {
 	ResourceImporter
 }
@@ -14233,6 +14598,7 @@ type ResourceLoader interface {
 	GetCachedRef(path String) RefResource
 	Exists(path String, type_hint String) bool
 	GetResourceUid(path String) int64
+	GetResourceType(path String) String
 	ListDirectory(directory_path String) PackedStringArray
 }
 type ResourcePreloader interface {
@@ -14272,6 +14638,8 @@ type RetargetModifier3D interface {
 	SkeletonModifier3D
 	SetProfile(profile RefSkeletonProfile)
 	GetProfile() RefSkeletonProfile
+	SetCopyBoneSkinScale(enabled bool)
+	IsCopyingBoneSkinScale() bool
 	SetUseGlobalPose(use_global_pose bool)
 	IsUsingGlobalPose() bool
 	SetEnableFlags(enable_flags RetargetModifier3DTransformFlag)
@@ -14387,6 +14755,13 @@ type RichTextLabel interface {
 	GetTabSize() int32
 	SetFitContent(enabled bool)
 	IsFitContentEnabled() bool
+	SetResizeFontToFit(enabled bool)
+	IsResizeFontToFitEnabled() bool
+	SetMinimumFontSize(size int32)
+	GetMinimumFontSize() int32
+	SetMaximumFontSize(size int32)
+	GetMaximumFontSize() int32
+	GetRenderedFontSize() int32
 	SetSelectionEnabled(enabled bool)
 	IsSelectionEnabled() bool
 	SetContextMenuEnabled(enabled bool)
@@ -14443,10 +14818,11 @@ type RichTextLabel interface {
 	GetMenu() PopupMenu
 	IsMenuVisible() bool
 	MenuOption(option int32)
+	GetResourceAccessFlags() RichTextLabelResourceAccessFlag
+	SetResourceAccessFlags(flags RichTextLabelResourceAccessFlag)
 }
 type RigidBody2D interface {
 	PhysicsBody2D
-	// TODO: Implement virtual method: Internal_IntegrateForces(state PhysicsDirectBodyState2D,)
 	SetMass(mass float32)
 	GetMass() float32
 	GetInertia() float32
@@ -14480,6 +14856,8 @@ type RigidBody2D interface {
 	IsContactMonitorEnabled() bool
 	SetContinuousCollisionDetectionMode(mode RigidBody2DCCDMode)
 	GetContinuousCollisionDetectionMode() RigidBody2DCCDMode
+	GetVelocityAtLocalPosition(local_position Vector2) Vector2
+	GetVelocityAtPosition(global_point Vector2) Vector2
 	SetAxisVelocity(axis_velocity Vector2)
 	ApplyCentralImpulse(impulse Vector2)
 	ApplyImpulse(impulse Vector2, position Vector2)
@@ -14505,10 +14883,11 @@ type RigidBody2D interface {
 	SetFreezeMode(freeze_mode RigidBody2DFreezeMode)
 	GetFreezeMode() RigidBody2DFreezeMode
 	GetCollidingBodies() Node2D
+	// TODO: Implement virtual method: Internal_IntegrateForces(state PhysicsDirectBodyState2D,)
+
 }
 type RigidBody3D interface {
 	PhysicsBody3D
-	// TODO: Implement virtual method: Internal_IntegrateForces(state PhysicsDirectBodyState3D,)
 	SetMass(mass float32)
 	GetMass() float32
 	SetInertia(inertia Vector3)
@@ -14543,6 +14922,8 @@ type RigidBody3D interface {
 	IsContactMonitorEnabled() bool
 	SetUseContinuousCollisionDetection(enable bool)
 	IsUsingContinuousCollisionDetection() bool
+	GetVelocityAtLocalPosition(local_position Vector3) Vector3
+	GetVelocityAtPosition(global_point Vector3) Vector3
 	SetAxisVelocity(axis_velocity Vector3)
 	ApplyCentralImpulse(impulse Vector3)
 	ApplyImpulse(impulse Vector3, position Vector3)
@@ -14568,6 +14949,8 @@ type RigidBody3D interface {
 	SetFreezeMode(freeze_mode RigidBody3DFreezeMode)
 	GetFreezeMode() RigidBody3DFreezeMode
 	GetCollidingBodies() Node3D
+	// TODO: Implement virtual method: Internal_IntegrateForces(state PhysicsDirectBodyState3D,)
+
 }
 type RootMotionView interface {
 	VisualInstance3D
@@ -14606,6 +14989,13 @@ type SceneMultiplayer interface {
 	SetMaxSyncPacketSize(size int32)
 	GetMaxDeltaPacketSize() int32
 	SetMaxDeltaPacketSize(size int32)
+}
+type ScenePaint2DEditor interface {
+	Control
+	RegisterSceneProvider(control Control, callback Callable)
+	UnregisterSceneProvider(control Control)
+	SetPaintedScene(scene Node2D)
+	GetPaintedScene() Node2D
 }
 type SceneReplicationConfig interface {
 	Resource
@@ -14750,7 +15140,7 @@ type ScriptCreateDialog interface {
 	Config(inherits String, path String, built_in_enabled bool, load_enabled bool)
 }
 type ScriptEditor interface {
-	PanelContainer
+	EditorDock
 	GetCurrentEditor() ScriptEditorBase
 	GetOpenScriptEditors() ScriptEditorBase
 	GetBreakpoints() PackedStringArray
@@ -14836,6 +15226,7 @@ type ScriptLanguageExtension interface {
 	// TODO: Implement virtual method: Internal_ValidatePath(path String,) String
 	// TODO: Implement virtual method: Internal_CreateScript() Object
 	// TODO: Implement virtual method: Internal_HasNamedClasses() bool
+	// TODO: Implement virtual method: Internal_GetRecognizedExtensions() PackedStringArray
 	// TODO: Implement virtual method: Internal_SupportsBuiltinMode() bool
 	// TODO: Implement virtual method: Internal_SupportsDocumentation() bool
 	// TODO: Implement virtual method: Internal_CanInheritFromFile() bool
@@ -14867,7 +15258,6 @@ type ScriptLanguageExtension interface {
 	// TODO: Implement virtual method: Internal_ReloadAllScripts()
 	// TODO: Implement virtual method: Internal_ReloadScripts(scripts Array,soft_reload bool,)
 	// TODO: Implement virtual method: Internal_ReloadToolScript(script RefScript,soft_reload bool,)
-	// TODO: Implement virtual method: Internal_GetRecognizedExtensions() PackedStringArray
 	// TODO: Implement virtual method: Internal_GetPublicFunctions() Dictionary
 	// TODO: Implement virtual method: Internal_GetPublicConstants() Dictionary
 	// TODO: Implement virtual method: Internal_GetPublicAnnotations() Dictionary
@@ -14954,6 +15344,7 @@ type Shader interface {
 	SetDefaultTextureParameter(name StringName, texture RefTexture, index int32)
 	GetDefaultTextureParameter(name StringName, index int32) RefTexture
 	GetShaderUniformList(get_groups bool) Array
+	SetIncludePath(path String)
 	InspectNativeShaderCode()
 }
 type ShaderGlobalsOverride interface {
@@ -15129,8 +15520,10 @@ type Skeleton3D interface {
 	GetBonePosePosition(bone_idx int32) Vector3
 	GetBonePoseRotation(bone_idx int32) Quaternion
 	GetBonePoseScale(bone_idx int32) Vector3
-	ResetBonePose(bone_idx int32)
-	ResetBonePoses()
+	SetBoneSkinScale(bone_idx int32, skin_scale Vector3)
+	GetBoneSkinScale(bone_idx int32) Vector3
+	ResetBonePose(bone_idx int32, reset_bone_skin_scale bool)
+	ResetBonePoses(reset_bone_skin_scale bool)
 	IsBoneEnabled(bone_idx int32) bool
 	SetBoneEnabled(bone_idx int32, enabled bool)
 	GetBoneGlobalPose(bone_idx int32) Transform3D
@@ -15184,9 +15577,6 @@ type SkeletonIK3D interface {
 }
 type SkeletonModification2D interface {
 	Resource
-	// TODO: Implement virtual method: Internal_Execute(delta float64,)
-	// TODO: Implement virtual method: Internal_SetupModification(modification_stack RefSkeletonModificationStack2D,)
-	// TODO: Implement virtual method: Internal_DrawEditorGizmo()
 	SetEnabled(enabled bool)
 	GetEnabled() bool
 	GetModificationStack() RefSkeletonModificationStack2D
@@ -15197,6 +15587,10 @@ type SkeletonModification2D interface {
 	ClampAngle(angle float32, min float32, max float32, invert bool) float32
 	SetEditorDrawGizmo(draw_gizmo bool)
 	GetEditorDrawGizmo() bool
+	// TODO: Implement virtual method: Internal_Execute(delta float64,)
+	// TODO: Implement virtual method: Internal_SetupModification(modification_stack RefSkeletonModificationStack2D,)
+	// TODO: Implement virtual method: Internal_DrawEditorGizmo()
+
 }
 type SkeletonModification2DCCDIK interface {
 	SkeletonModification2D
@@ -15347,15 +15741,16 @@ type SkeletonModificationStack2D interface {
 }
 type SkeletonModifier3D interface {
 	Node3D
-	// TODO: Implement virtual method: Internal_ProcessModificationWithDelta(delta float64,)
-	// TODO: Implement virtual method: Internal_ProcessModification()
-	// TODO: Implement virtual method: Internal_SkeletonChanged(old_skeleton Skeleton3D,new_skeleton Skeleton3D,)
-	// TODO: Implement virtual method: Internal_ValidateBoneNames()
 	GetSkeleton() Skeleton3D
 	SetActive(active bool)
 	IsActive() bool
 	SetInfluence(influence float32)
 	GetInfluence() float32
+	// TODO: Implement virtual method: Internal_ProcessModificationWithDelta(delta float64,)
+	// TODO: Implement virtual method: Internal_ProcessModification()
+	// TODO: Implement virtual method: Internal_SkeletonChanged(old_skeleton Skeleton3D,new_skeleton Skeleton3D,)
+	// TODO: Implement virtual method: Internal_ValidateBoneNames()
+
 }
 type SkeletonProfile interface {
 	Resource
@@ -15484,6 +15879,7 @@ type SoftBody3D interface {
 	ApplyCentralForce(force Vector3)
 	SetPointPinned(point_index int32, pinned bool, attachment_path NodePath, insert_at int32)
 	IsPointPinned(point_index int32) bool
+	GetPointCount() int32
 	SetRayPickable(ray_pickable bool)
 	IsRayPickable() bool
 }
@@ -15514,6 +15910,12 @@ type SpinBox interface {
 	Range
 	SetHorizontalAlignment(alignment HorizontalAlignment)
 	GetHorizontalAlignment() HorizontalAlignment
+	SetFormat(format String)
+	GetFormat() String
+	SetPluralFormat(format String)
+	GetPluralFormat() String
+	SetFormatAutoTranslateMode(mode NodeAutoTranslateMode)
+	GetFormatAutoTranslateMode() NodeAutoTranslateMode
 	SetSuffix(suffix String)
 	GetSuffix() String
 	SetPrefix(prefix String)
@@ -15943,12 +16345,17 @@ type StreamPeerUDS interface {
 	ConnectToHost(path String) Error
 	GetConnectedPath() String
 }
+type StreamedTexture2D interface {
+	Texture2D
+	Load(path String) Error
+	GetLoadPath() String
+	SetMaxLodOverride(max_lod int32)
+	GetMaxLodOverride() int32
+	SetMinLodOverride(min_lod int32)
+	GetMinLodOverride() int32
+}
 type StyleBox interface {
 	Resource
-	// TODO: Implement virtual method: Internal_Draw(to_canvas_item RID,rect Rect2,)
-	// TODO: Implement virtual method: Internal_GetDrawRect(rect Rect2,) Rect2
-	// TODO: Implement virtual method: Internal_GetMinimumSize() Vector2
-	// TODO: Implement virtual method: Internal_TestMask(point Vector2,rect Rect2,) bool
 	GetMinimumSize() Vector2
 	SetContentMargin(margin Side, offset float32)
 	SetContentMarginAll(offset float32)
@@ -15958,6 +16365,11 @@ type StyleBox interface {
 	Draw(canvas_item RID, rect Rect2)
 	GetCurrentItemDrawn() CanvasItem
 	TestMask(point Vector2, rect Rect2) bool
+	// TODO: Implement virtual method: Internal_Draw(to_canvas_item RID,rect Rect2,)
+	// TODO: Implement virtual method: Internal_GetDrawRect(rect Rect2,) Rect2
+	// TODO: Implement virtual method: Internal_GetMinimumSize() Vector2
+	// TODO: Implement virtual method: Internal_TestMask(point Vector2,rect Rect2,) bool
+
 }
 type StyleBoxEmpty interface {
 	StyleBox
@@ -16048,13 +16460,14 @@ type SubViewport interface {
 }
 type SubViewportContainer interface {
 	Container
-	// TODO: Implement virtual method: Internal_PropagateInputEvent(event RefInputEvent,) bool
 	SetStretch(enable bool)
 	IsStretchEnabled() bool
 	SetStretchShrink(amount int32)
 	GetStretchShrink() int32
 	SetMouseTarget(amount bool)
 	IsMouseTargetEnabled() bool
+	// TODO: Implement virtual method: Internal_PropagateInputEvent(event RefInputEvent,) bool
+
 }
 type SubtweenTweener interface {
 	Tweener
@@ -16098,13 +16511,14 @@ type SurfaceTool interface {
 }
 type SyntaxHighlighter interface {
 	Resource
-	// TODO: Implement virtual method: Internal_GetLineSyntaxHighlighting(line int32,) Dictionary
-	// TODO: Implement virtual method: Internal_ClearHighlightingCache()
-	// TODO: Implement virtual method: Internal_UpdateCache()
 	GetLineSyntaxHighlighting(line int32) Dictionary
 	UpdateCache()
 	ClearHighlightingCache()
 	GetTextEdit() TextEdit
+	// TODO: Implement virtual method: Internal_GetLineSyntaxHighlighting(line int32,) Dictionary
+	// TODO: Implement virtual method: Internal_ClearHighlightingCache()
+	// TODO: Implement virtual method: Internal_UpdateCache()
+
 }
 type SystemFont interface {
 	Font
@@ -16193,6 +16607,8 @@ type TabBar interface {
 	GetTabIdxAtPoint(point Vector2) int32
 	SetTabAlignment(alignment TabBarAlignmentMode)
 	GetTabAlignment() TabBarAlignmentMode
+	SetTabSizing(tab_sizing TabBarSizingMode)
+	GetTabSizing() TabBarSizingMode
 	SetClipTabs(clip_tabs bool)
 	GetClipTabs() bool
 	GetTabOffset() int32
@@ -16235,6 +16651,8 @@ type TabContainer interface {
 	GetTabControl(tab_idx int32) Control
 	SetTabAlignment(alignment TabBarAlignmentMode)
 	GetTabAlignment() TabBarAlignmentMode
+	SetTabSizing(tab_sizing TabBarSizingMode)
+	GetTabSizing() TabBarSizingMode
 	SetTabsPosition(tabs_position TabContainerTabPosition)
 	GetTabsPosition() TabContainerTabPosition
 	SetClipTabs(clip_tabs bool)
@@ -16278,12 +16696,6 @@ type TabContainer interface {
 }
 type TextEdit interface {
 	Control
-	// TODO: Implement virtual method: Internal_HandleUnicodeInput(unicode_char int32,caret_index int32,)
-	// TODO: Implement virtual method: Internal_Backspace(caret_index int32,)
-	// TODO: Implement virtual method: Internal_Cut(caret_index int32,)
-	// TODO: Implement virtual method: Internal_Copy(caret_index int32,)
-	// TODO: Implement virtual method: Internal_Paste(caret_index int32,)
-	// TODO: Implement virtual method: Internal_PastePrimaryClipboard(caret_index int32,)
 	HasImeText() bool
 	CancelIme()
 	ApplyIme()
@@ -16442,6 +16854,8 @@ type TextEdit interface {
 	IsCaretAfterSelectionOrigin(caret_index int32) bool
 	Deselect(caret_index int32)
 	DeleteSelection(caret_index int32)
+	SetSelectionHandleEnabled(enable bool)
+	IsSelectionHandleEnabled() bool
 	SetLineWrappingMode(mode TextEditLineWrappingMode)
 	GetLineWrappingMode() TextEditLineWrappingMode
 	SetAutowrapMode(autowrap_mode TextServerAutowrapMode)
@@ -16533,6 +16947,13 @@ type TextEdit interface {
 	GetCaretIndexEditOrder() PackedInt32Array
 	GetSelectionLine(caret_index int32) int32
 	GetSelectionColumn(caret_index int32) int32
+	// TODO: Implement virtual method: Internal_HandleUnicodeInput(unicode_char int32,caret_index int32,)
+	// TODO: Implement virtual method: Internal_Backspace(caret_index int32,)
+	// TODO: Implement virtual method: Internal_Cut(caret_index int32,)
+	// TODO: Implement virtual method: Internal_Copy(caret_index int32,)
+	// TODO: Implement virtual method: Internal_Paste(caret_index int32,)
+	// TODO: Implement virtual method: Internal_PastePrimaryClipboard(caret_index int32,)
+
 }
 type TextLine interface {
 	RefCounted
@@ -16684,6 +17105,7 @@ type TextServer interface {
 	RefCounted
 	HasFeature(feature TextServerFeature) bool
 	GetName() String
+	GetShortName() String
 	GetFeatures() int64
 	LoadSupportData(filename String) bool
 	GetSupportDataFilename() String
@@ -16937,6 +17359,7 @@ type TextServerExtension interface {
 	TextServer
 	// TODO: Implement virtual method: Internal_HasFeature(feature TextServerFeature,) bool
 	// TODO: Implement virtual method: Internal_GetName() String
+	// TODO: Implement virtual method: Internal_GetShortName() String
 	// TODO: Implement virtual method: Internal_GetFeatures() int64
 	// TODO: Implement virtual method: Internal_FreeRid(rid RID,)
 	// TODO: Implement virtual method: Internal_Has(rid RID,) bool
@@ -16953,6 +17376,7 @@ type TextServerExtension interface {
 	// TODO: Implement virtual method: Internal_CreateFontLinkedVariation(font_rid RID,) RID
 	// TODO: Implement virtual method: Internal_FontSetData(font_rid RID,data PackedByteArray,)
 	// TODO: Implement virtual method: Internal_FontSetDataPtr(font_rid RID,data_ptr *uint8,data_size int64,)
+	// TODO: Implement virtual method: Internal_FontValidate(font_rid RID,) bool
 	// TODO: Implement virtual method: Internal_FontSetFaceIndex(font_rid RID,face_index int64,)
 	// TODO: Implement virtual method: Internal_FontGetFaceIndex(font_rid RID,) int64
 	// TODO: Implement virtual method: Internal_FontGetFaceCount(font_rid RID,) int64
@@ -17202,17 +17626,6 @@ type Texture interface {
 }
 type Texture2D interface {
 	Texture
-	// TODO: Implement virtual method: Internal_GetImage() RefImage
-	// TODO: Implement virtual method: Internal_GetFormat() ImageFormat
-	// TODO: Implement virtual method: Internal_GetMipmapCount() int32
-	// TODO: Implement virtual method: Internal_GetWidth() int32
-	// TODO: Implement virtual method: Internal_GetHeight() int32
-	// TODO: Implement virtual method: Internal_IsPixelOpaque(x int32,y int32,) bool
-	// TODO: Implement virtual method: Internal_HasAlpha() bool
-	// TODO: Implement virtual method: Internal_HasMipmaps() bool
-	// TODO: Implement virtual method: Internal_Draw(to_canvas_item RID,pos Vector2,modulate Color,transpose bool,)
-	// TODO: Implement virtual method: Internal_DrawRect(to_canvas_item RID,rect Rect2,tile bool,modulate Color,transpose bool,)
-	// TODO: Implement virtual method: Internal_DrawRectRegion(to_canvas_item RID,rect Rect2,src_rect Rect2,modulate Color,transpose bool,clip_uv bool,)
 	GetFormat() ImageFormat
 	GetMipmapCount() int32
 	GetWidth() int32
@@ -17225,6 +17638,18 @@ type Texture2D interface {
 	DrawRectRegion(canvas_item RID, rect Rect2, src_rect Rect2, modulate Color, transpose bool, clip_uv bool)
 	GetImage() RefImage
 	CreatePlaceholder() RefResource
+	// TODO: Implement virtual method: Internal_GetImage() RefImage
+	// TODO: Implement virtual method: Internal_GetFormat() ImageFormat
+	// TODO: Implement virtual method: Internal_GetMipmapCount() int32
+	// TODO: Implement virtual method: Internal_GetWidth() int32
+	// TODO: Implement virtual method: Internal_GetHeight() int32
+	// TODO: Implement virtual method: Internal_IsPixelOpaque(x int32,y int32,) bool
+	// TODO: Implement virtual method: Internal_HasAlpha() bool
+	// TODO: Implement virtual method: Internal_HasMipmaps() bool
+	// TODO: Implement virtual method: Internal_Draw(to_canvas_item RID,pos Vector2,modulate Color,transpose bool,)
+	// TODO: Implement virtual method: Internal_DrawRect(to_canvas_item RID,rect Rect2,tile bool,modulate Color,transpose bool,)
+	// TODO: Implement virtual method: Internal_DrawRectRegion(to_canvas_item RID,rect Rect2,src_rect Rect2,modulate Color,transpose bool,clip_uv bool,)
+
 }
 type Texture2DArray interface {
 	ImageTextureLayered
@@ -17240,12 +17665,6 @@ type Texture2DRD interface {
 }
 type Texture3D interface {
 	Texture
-	// TODO: Implement virtual method: Internal_GetFormat() ImageFormat
-	// TODO: Implement virtual method: Internal_GetWidth() int32
-	// TODO: Implement virtual method: Internal_GetHeight() int32
-	// TODO: Implement virtual method: Internal_GetDepth() int32
-	// TODO: Implement virtual method: Internal_HasMipmaps() bool
-	// TODO: Implement virtual method: Internal_GetData() RefImage
 	GetFormat() ImageFormat
 	GetWidth() int32
 	GetHeight() int32
@@ -17253,6 +17672,13 @@ type Texture3D interface {
 	HasMipmaps() bool
 	GetData() RefImage
 	CreatePlaceholder() RefResource
+	// TODO: Implement virtual method: Internal_GetFormat() ImageFormat
+	// TODO: Implement virtual method: Internal_GetWidth() int32
+	// TODO: Implement virtual method: Internal_GetHeight() int32
+	// TODO: Implement virtual method: Internal_GetDepth() int32
+	// TODO: Implement virtual method: Internal_HasMipmaps() bool
+	// TODO: Implement virtual method: Internal_GetData() RefImage
+
 }
 type Texture3DRD interface {
 	Texture3D
@@ -17290,13 +17716,6 @@ type TextureCubemapRD interface {
 }
 type TextureLayered interface {
 	Texture
-	// TODO: Implement virtual method: Internal_GetFormat() ImageFormat
-	// TODO: Implement virtual method: Internal_GetLayeredType() uint32
-	// TODO: Implement virtual method: Internal_GetWidth() int32
-	// TODO: Implement virtual method: Internal_GetHeight() int32
-	// TODO: Implement virtual method: Internal_GetLayers() int32
-	// TODO: Implement virtual method: Internal_HasMipmaps() bool
-	// TODO: Implement virtual method: Internal_GetLayerData(layer_index int32,) RefImage
 	GetFormat() ImageFormat
 	GetLayeredType() TextureLayeredLayeredType
 	GetWidth() int32
@@ -17304,6 +17723,14 @@ type TextureLayered interface {
 	GetLayers() int32
 	HasMipmaps() bool
 	GetLayerData(layer int32) RefImage
+	// TODO: Implement virtual method: Internal_GetFormat() ImageFormat
+	// TODO: Implement virtual method: Internal_GetLayeredType() uint32
+	// TODO: Implement virtual method: Internal_GetWidth() int32
+	// TODO: Implement virtual method: Internal_GetHeight() int32
+	// TODO: Implement virtual method: Internal_GetLayers() int32
+	// TODO: Implement virtual method: Internal_HasMipmaps() bool
+	// TODO: Implement virtual method: Internal_GetLayerData(layer_index int32,) RefImage
+
 }
 type TextureLayeredRD interface {
 	TextureLayered
@@ -17352,6 +17779,17 @@ type TextureRect interface {
 	SetStretchMode(stretch_mode TextureRectStretchMode)
 	GetStretchMode() TextureRectStretchMode
 }
+type TextureStreaming interface {
+	Object
+	GetMinLodOverride() int32
+	SetMinLodOverride(min_lod int32)
+	GetMaxLodOverride() int32
+	SetMaxLodOverride(max_lod int32)
+	GetMemoryBudgetMbOverride() uint32
+	SetMemoryBudgetMbOverride(mb uint32)
+	GetMemoryBudgetBytesUsed() uint64
+	FlushTextureStreaming()
+}
 type Theme interface {
 	Resource
 	SetIcon(name StringName, theme_type StringName, texture RefTexture2D)
@@ -17396,6 +17834,13 @@ type Theme interface {
 	ClearConstant(name StringName, theme_type StringName)
 	GetConstantList(theme_type String) PackedStringArray
 	GetConstantTypeList() PackedStringArray
+	SetSound(name StringName, theme_type StringName, sound RefAudioStream)
+	GetSound(name StringName, theme_type StringName) RefAudioStream
+	HasSound(name StringName, theme_type StringName) bool
+	RenameSound(old_name StringName, name StringName, theme_type StringName)
+	ClearSound(name StringName, theme_type StringName)
+	GetSoundList(theme_type String) PackedStringArray
+	GetSoundTypeList() PackedStringArray
 	SetDefaultBaseScale(base_scale float32)
 	GetDefaultBaseScale() float32
 	HasDefaultBaseScale() bool
@@ -17438,6 +17883,8 @@ type ThemeDB interface {
 	GetFallbackIcon() RefTexture2D
 	SetFallbackStylebox(stylebox RefStyleBox)
 	GetFallbackStylebox() RefStyleBox
+	SetFallbackSound(audio RefAudioStream)
+	GetFallbackSound() RefAudioStream
 }
 type Thread interface {
 	RefCounted
@@ -17508,8 +17955,6 @@ type TileData interface {
 }
 type TileMap interface {
 	Node2D
-	// TODO: Implement virtual method: Internal_UseTileDataRuntimeUpdate(layer int32,coords Vector2i,) bool
-	// TODO: Implement virtual method: Internal_TileDataRuntimeUpdate(layer int32,coords Vector2i,tile_data TileData,)
 	SetNavigationMap(layer int32, resourceMap RID)
 	GetNavigationMap(layer int32) RID
 	ForceUpdate(layer int32)
@@ -17571,12 +18016,12 @@ type TileMap interface {
 	MapToLocal(map_position Vector2i) Vector2
 	LocalToMap(local_position Vector2) Vector2i
 	GetNeighborCell(coords Vector2i, neighbor TileSetCellNeighbor) Vector2i
+	// TODO: Implement virtual method: Internal_UseTileDataRuntimeUpdate(layer int32,coords Vector2i,) bool
+	// TODO: Implement virtual method: Internal_TileDataRuntimeUpdate(layer int32,coords Vector2i,tile_data TileData,)
+
 }
 type TileMapLayer interface {
 	Node2D
-	// TODO: Implement virtual method: Internal_UseTileDataRuntimeUpdate(coords Vector2i,) bool
-	// TODO: Implement virtual method: Internal_TileDataRuntimeUpdate(coords Vector2i,tile_data TileData,)
-	// TODO: Implement virtual method: Internal_UpdateCells(coords Vector2i,forced_cleanup bool,)
 	SetCell(coords Vector2i, source_id int32, atlas_coords Vector2i, alternative_tile int32)
 	EraseCell(coords Vector2i)
 	FixInvalidTiles()
@@ -17632,6 +18077,10 @@ type TileMapLayer interface {
 	GetNavigationMap() RID
 	SetNavigationVisibilityMode(show_navigation TileMapLayerDebugVisibilityMode)
 	GetNavigationVisibilityMode() TileMapLayerDebugVisibilityMode
+	// TODO: Implement virtual method: Internal_UseTileDataRuntimeUpdate(coords Vector2i,) bool
+	// TODO: Implement virtual method: Internal_TileDataRuntimeUpdate(coords Vector2i,tile_data TileData,)
+	// TODO: Implement virtual method: Internal_UpdateCells(coords Vector2i,forced_cleanup bool,)
+
 }
 type TileMapPattern interface {
 	Resource
@@ -17882,10 +18331,43 @@ type TouchScreenButton interface {
 	IsPassbyPressEnabled() bool
 	IsPressed() bool
 }
+type Trail3D interface {
+	LineBase3D
+	SetWidth(width float32)
+	GetWidth() float32
+	SetWidthCurve(curve RefCurve)
+	GetWidthCurve() RefCurve
+	SetEmitting(emitting bool)
+	IsEmitting() bool
+	SetColor(color Color)
+	GetColor() Color
+	SetColorGradient(gradient RefGradient)
+	GetColorGradient() RefGradient
+	SetMaterialMode(material_mode LineBase3DMaterialMode)
+	GetMaterialMode() LineBase3DMaterialMode
+	SetMaterial(material RefShaderMaterial)
+	GetMaterial() RefShaderMaterial
+	SetMeshAlignment(alignment LineBase3DMeshAlignment)
+	GetMeshAlignment() LineBase3DMeshAlignment
+	SetTilingMultiplier(tiling_multiplier float32)
+	GetTilingMultiplier() float32
+	SetTilingMode(tiling_mode LineBase3DTilingMode)
+	GetTilingMode() LineBase3DTilingMode
+	Clear()
+	SetMinSectionLength(min_section_length float32)
+	GetMinSectionLength() float32
+	SetLimitMode(limit_mode Trail3DLimitMode)
+	GetLimitMode() Trail3DLimitMode
+	SetLifetime(lifetime float32)
+	GetLifetime() float32
+	SetMaxLength(max_length float32)
+	GetMaxLength() float32
+	SetPinUv(pin_uv bool)
+	GetPinUv() bool
+	GetCurrentLength() float32
+}
 type Translation interface {
 	Resource
-	// TODO: Implement virtual method: Internal_GetPluralMessage(src_message StringName,src_plural_message StringName,n int32,context StringName,) StringName
-	// TODO: Implement virtual method: Internal_GetMessage(src_message StringName,context StringName,) StringName
 	SetLocale(locale String)
 	GetLocale() String
 	AddMessage(src_message StringName, xlated_message StringName, context StringName)
@@ -17898,6 +18380,9 @@ type Translation interface {
 	GetMessageCount() int32
 	SetPluralRulesOverride(rules String)
 	GetPluralRulesOverride() String
+	// TODO: Implement virtual method: Internal_GetPluralMessage(src_message StringName,src_plural_message StringName,n int32,context StringName,) StringName
+	// TODO: Implement virtual method: Internal_GetMessage(src_message StringName,context StringName,) StringName
+
 }
 type TranslationDomain interface {
 	RefCounted
@@ -18418,12 +18903,14 @@ type VehicleWheel3D interface {
 }
 type VideoStream interface {
 	Resource
-	// TODO: Implement virtual method: Internal_InstantiatePlayback() RefVideoStreamPlayback
 	SetFile(file String)
 	GetFile() String
+	// TODO: Implement virtual method: Internal_InstantiatePlayback() RefVideoStreamPlayback
+
 }
 type VideoStreamPlayback interface {
 	Resource
+	MixAudio(num_frames int32, buffer PackedFloat32Array, offset int32) int32
 	// TODO: Implement virtual method: Internal_Stop()
 	// TODO: Implement virtual method: Internal_Play()
 	// TODO: Implement virtual method: Internal_IsPlaying() bool
@@ -18437,7 +18924,7 @@ type VideoStreamPlayback interface {
 	// TODO: Implement virtual method: Internal_Update(delta float64,)
 	// TODO: Implement virtual method: Internal_GetChannels() int32
 	// TODO: Implement virtual method: Internal_GetMixRate() int32
-	MixAudio(num_frames int32, buffer PackedFloat32Array, offset int32) int32
+
 }
 type VideoStreamPlayer interface {
 	Control
@@ -18667,7 +19154,6 @@ type VisibleOnScreenNotifier3D interface {
 }
 type VisualInstance3D interface {
 	Node3D
-	// TODO: Implement virtual method: Internal_GetAabb() AABB
 	SetBase(base RID)
 	GetBase() RID
 	GetInstance() RID
@@ -18680,6 +19166,8 @@ type VisualInstance3D interface {
 	SetSortingUseAabbCenter(enabled bool)
 	IsSortingUseAabbCenter() bool
 	GetAabb() AABB
+	// TODO: Implement virtual method: Internal_GetAabb() AABB
+
 }
 type VisualShader interface {
 	Shader
@@ -18705,6 +19193,45 @@ type VisualShader interface {
 	HasVarying(name String) bool
 	SetGraphOffset(offset Vector2)
 	GetGraphOffset() Vector2
+}
+type VisualShaderGroup interface {
+	Resource
+	SetGroupName(name String)
+	GetGroupName() String
+	InsertInputPort(id int32, typeName VisualShaderNodePortType, name String) String
+	RemoveInputPort(id int32)
+	MoveInputPort(from int32, to int32)
+	SetInputPortName(id int32, name String)
+	SetInputPortType(id int32, typeName VisualShaderNodePortType)
+	SetInputPortCount(count int32)
+	GetInputPortCount() int32
+	GetInputPortName(id int32) String
+	GetInputPortType(id int32) VisualShaderNodePortType
+	InsertOutputPort(id int32, typeName VisualShaderNodePortType, name String) String
+	RemoveOutputPort(id int32)
+	MoveOutputPort(from int32, to int32)
+	SetOutputPortName(id int32, name String)
+	SetOutputPortType(id int32, typeName VisualShaderNodePortType)
+	SetOutputPortCount(count int32)
+	GetOutputPortCount() int32
+	GetOutputPortName(id int32) String
+	GetOutputPortType(id int32) VisualShaderNodePortType
+	AddNode(node RefVisualShaderNode, position Vector2, id int32)
+	GetNode(id int32) RefVisualShaderNode
+	SetNodePosition(id int32, position Vector2)
+	GetNodePosition(id int32) Vector2
+	GetNodeList() PackedInt32Array
+	GetValidNodeId() int32
+	RemoveNode(id int32)
+	ReplaceNode(id int32, new_class StringName)
+	IsNodeConnection(from_node int32, from_port int32, to_node int32, to_port int32) bool
+	CanConnectNodes(from_node int32, from_port int32, to_node int32, to_port int32) bool
+	ConnectNodes(from_node int32, from_port int32, to_node int32, to_port int32) Error
+	DisconnectNodes(from_node int32, from_port int32, to_node int32, to_port int32)
+	ConnectNodesForced(from_node int32, from_port int32, to_node int32, to_port int32)
+	GetNodeConnections() Dictionary
+	AttachNodeToFrame(id int32, frame int32)
+	DetachNodeFromFrame(id int32)
 }
 type VisualShaderNode interface {
 	Resource
@@ -18807,6 +19334,7 @@ type VisualShaderNodeCurveXYZTexture interface {
 }
 type VisualShaderNodeCustom interface {
 	VisualShaderNode
+	GetOptionIndex(option int32) int32
 	// TODO: Implement virtual method: Internal_GetName() String
 	// TODO: Implement virtual method: Internal_GetDescription() String
 	// TODO: Implement virtual method: Internal_GetCategory() String
@@ -18828,7 +19356,7 @@ type VisualShaderNodeCustom interface {
 	// TODO: Implement virtual method: Internal_GetGlobalCode(mode ShaderMode,) String
 	// TODO: Implement virtual method: Internal_IsHighend() bool
 	// TODO: Implement virtual method: Internal_IsAvailable(mode ShaderMode,typeName VisualShaderType,) bool
-	GetOptionIndex(option int32) int32
+
 }
 type VisualShaderNodeDerivativeFunc interface {
 	VisualShaderNode
@@ -18907,6 +19435,11 @@ type VisualShaderNodeFresnel interface {
 type VisualShaderNodeGlobalExpression interface {
 	VisualShaderNodeExpression
 }
+type VisualShaderNodeGroup interface {
+	VisualShaderNode
+	SetGroup(group RefVisualShaderGroup)
+	GetGroup() RefVisualShaderGroup
+}
 type VisualShaderNodeGroupBase interface {
 	VisualShaderNodeResizableBase
 	SetInputs(inputs String)
@@ -18930,6 +19463,12 @@ type VisualShaderNodeGroupBase interface {
 	SetOutputPortType(id int32, typeName int32)
 	GetFreeInputPortId() int32
 	GetFreeOutputPortId() int32
+}
+type VisualShaderNodeGroupInput interface {
+	VisualShaderNode
+}
+type VisualShaderNodeGroupOutput interface {
+	VisualShaderNode
 }
 type VisualShaderNodeIf interface {
 	VisualShaderNode
@@ -19494,6 +20033,8 @@ type WebXRInterface interface {
 	GetEnabledFeatures() String
 	SetRequestedReferenceSpaceTypes(requested_reference_space_types String)
 	GetRequestedReferenceSpaceTypes() String
+	SetDisableWebxrLayers(disable bool)
+	GetDisableWebxrLayers() bool
 	IsInputSourceActive(input_source_id int32) bool
 	GetInputSourceTracker(input_source_id int32) RefXRControllerTracker
 	GetInputSourceTargetRayMode(input_source_id int32) WebXRInterfaceTargetRayMode
@@ -19504,7 +20045,6 @@ type WebXRInterface interface {
 }
 type Window interface {
 	Viewport
-	// TODO: Implement virtual method: Internal_GetContentsMinimumSize() Vector2
 	SetTitle(title String)
 	GetTitle() String
 	SetInitialPosition(initial_position WindowWindowInitialPosition)
@@ -19530,6 +20070,8 @@ type Window interface {
 	SetHdrOutputRequested(requested bool)
 	IsHdrOutputRequested() bool
 	GetOutputMaxLinearValue() float32
+	SetFullscreenShortcutEnabled(enabled bool)
+	IsFullscreenShortcutEnabled() bool
 	IsMaximizeAllowed() bool
 	RequestAttention()
 	SetTaskbarProgressValue(value float32)
@@ -19553,6 +20095,7 @@ type Window interface {
 	StartResize(edge DisplayServerWindowResizeEdge)
 	SetImeActive(active bool)
 	SetImePosition(position Vector2i)
+	SetImeRect(rect Rect2i)
 	IsEmbedded() bool
 	GetContentsMinimumSize() Vector2
 	SetForceNative(force_native bool)
@@ -19588,30 +20131,35 @@ type Window interface {
 	AddThemeFontSizeOverride(name StringName, font_size int32)
 	AddThemeColorOverride(name StringName, color Color)
 	AddThemeConstantOverride(name StringName, constant int32)
+	AddThemeSoundOverride(name StringName, sound RefAudioStream)
 	RemoveThemeIconOverride(name StringName)
 	RemoveThemeStyleboxOverride(name StringName)
 	RemoveThemeFontOverride(name StringName)
 	RemoveThemeFontSizeOverride(name StringName)
 	RemoveThemeColorOverride(name StringName)
 	RemoveThemeConstantOverride(name StringName)
+	RemoveThemeSoundOverride(name StringName)
 	GetThemeIcon(name StringName, theme_type StringName) RefTexture2D
 	GetThemeStylebox(name StringName, theme_type StringName) RefStyleBox
 	GetThemeFont(name StringName, theme_type StringName) RefFont
 	GetThemeFontSize(name StringName, theme_type StringName) int32
 	GetThemeColor(name StringName, theme_type StringName) Color
 	GetThemeConstant(name StringName, theme_type StringName) int32
+	GetThemeSound(name StringName, theme_type StringName) RefAudioStream
 	HasThemeIconOverride(name StringName) bool
 	HasThemeStyleboxOverride(name StringName) bool
 	HasThemeFontOverride(name StringName) bool
 	HasThemeFontSizeOverride(name StringName) bool
 	HasThemeColorOverride(name StringName) bool
 	HasThemeConstantOverride(name StringName) bool
+	HasThemeSoundOverride(name StringName) bool
 	HasThemeIcon(name StringName, theme_type StringName) bool
 	HasThemeStylebox(name StringName, theme_type StringName) bool
 	HasThemeFont(name StringName, theme_type StringName) bool
 	HasThemeFontSize(name StringName, theme_type StringName) bool
 	HasThemeColor(name StringName, theme_type StringName) bool
 	HasThemeConstant(name StringName, theme_type StringName) bool
+	HasThemeSound(name StringName, theme_type StringName) bool
 	GetThemeDefaultBaseScale() float32
 	GetThemeDefaultFont() RefFont
 	GetThemeDefaultFontSize() int32
@@ -19638,6 +20186,8 @@ type Window interface {
 	PopupExclusiveCentered(from_node Node, minsize Vector2i)
 	PopupExclusiveCenteredRatio(from_node Node, ratio float32)
 	PopupExclusiveCenteredClamped(from_node Node, minsize Vector2i, fallback_ratio float32)
+	// TODO: Implement virtual method: Internal_GetContentsMinimumSize() Vector2
+
 }
 type WorkerThreadPool interface {
 	Object
@@ -19746,6 +20296,8 @@ type XRBodyTracker interface {
 }
 type XRCamera3D interface {
 	Camera3D
+	SetTracker(tracker_name StringName)
+	GetTracker() StringName
 }
 type XRController3D interface {
 	XRNode3D
@@ -19821,6 +20373,8 @@ type XRInterface interface {
 	IsPassthroughEnabled() bool
 	StartPassthrough() bool
 	StopPassthrough()
+	GetCameraProjections(tracker_name StringName, aspect float64, near float64, far float64) Projection
+	GetCameraOffsets(tracker_name StringName) Transform3D
 	GetTransformForView(view uint32, cam_transform Transform3D) Transform3D
 	GetProjectionForView(view uint32, aspect float64, near float64, far float64) Projection
 	GetSupportedEnvironmentBlendModes() Array
@@ -19829,6 +20383,11 @@ type XRInterface interface {
 }
 type XRInterfaceExtension interface {
 	XRInterface
+	GetColorTexture() RID
+	GetDepthTexture() RID
+	GetVelocityTexture() RID
+	AddBlit(render_target RID, src_rect Rect2, dst_rect Rect2i, use_layer bool, layer uint32, apply_lens_distortion bool, eye_center Vector2, k1 float64, k2 float64, upscale float64, aspect_ratio float64)
+	GetRenderTargetTexture(render_target RID) RID
 	// TODO: Implement virtual method: Internal_GetName() StringName
 	// TODO: Implement virtual method: Internal_GetCapabilities() uint32
 	// TODO: Implement virtual method: Internal_IsInitialized() bool
@@ -19842,6 +20401,8 @@ type XRInterfaceExtension interface {
 	// TODO: Implement virtual method: Internal_GetRenderTargetSize() Vector2
 	// TODO: Implement virtual method: Internal_GetViewCount() uint32
 	// TODO: Implement virtual method: Internal_GetCameraTransform() Transform3D
+	// TODO: Implement virtual method: Internal_GetCameraProjections(tracker_name StringName,aspect float64,z_near float64,z_far float64,) Projection
+	// TODO: Implement virtual method: Internal_GetCameraOffsets(tracker_name StringName,) Transform3D
 	// TODO: Implement virtual method: Internal_GetTransformForView(view uint32,cam_transform Transform3D,) Transform3D
 	// TODO: Implement virtual method: Internal_GetProjectionForView(view uint32,aspect float64,z_near float64,z_far float64,) PackedFloat64Array
 	// TODO: Implement virtual method: Internal_GetVrsTexture() RID
@@ -19861,11 +20422,7 @@ type XRInterfaceExtension interface {
 	// TODO: Implement virtual method: Internal_GetColorTexture() RID
 	// TODO: Implement virtual method: Internal_GetDepthTexture() RID
 	// TODO: Implement virtual method: Internal_GetVelocityTexture() RID
-	GetColorTexture() RID
-	GetDepthTexture() RID
-	GetVelocityTexture() RID
-	AddBlit(render_target RID, src_rect Rect2, dst_rect Rect2i, use_layer bool, layer uint32, apply_lens_distortion bool, eye_center Vector2, k1 float64, k2 float64, upscale float64, aspect_ratio float64)
-	GetRenderTargetTexture(render_target RID) RID
+
 }
 type XRNode3D interface {
 	Node3D
@@ -19938,6 +20495,8 @@ type XRServer interface {
 	RemoveTracker(tracker RefXRTracker)
 	GetTrackers(tracker_types int32) Dictionary
 	GetTracker(tracker_name StringName) RefXRTracker
+	GetCameraProjections(tracker_name StringName, aspect float64, near float64, far float64) Projection
+	GetCameraOffsets(tracker_name StringName) Transform3D
 	GetPrimaryInterface() RefXRInterface
 	SetPrimaryInterface(interfaceName RefXRInterface)
 }

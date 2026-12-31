@@ -33,17 +33,18 @@ type CaretInfo struct {
 	Trailing_direction TextServerDirection
 }
 type Glyph struct {
-	Start     int64
-	End       int64
-	Count     uint8
-	Repeat    uint8
-	Flags     uint16
-	X_off     float32
-	Y_off     float32
-	Advance   float32
-	Font_rid  RID
-	Font_size int64
-	Index     Int32T
+	Start      int64
+	End        int64
+	Count      uint8
+	Repeat     uint8
+	Flags      uint16
+	X_off      float32
+	Y_off      float32
+	Advance    float32
+	Font_rid   RID
+	Font_size  int64
+	Index      Int32T
+	Span_index int64
 }
 type ObjectID struct {
 	Id uint64

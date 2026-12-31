@@ -1604,7 +1604,7 @@ cgo_callfn_GDExtensionInterfaceObjectGetScriptInstance(
 void cgo_callfn_GDExtensionInterfaceObjectSetScriptInstance(
     const GDExtensionInterfaceObjectSetScriptInstance fn,
     GDExtensionObjectPtr p_object,
-    GDExtensionScriptInstanceDataPtr p_script_instance) {
+    GDExtensionScriptInstancePtr p_script_instance) {
   printStacktrace();
   fn(p_object, p_script_instance);
 }

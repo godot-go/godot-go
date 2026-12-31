@@ -32,8 +32,8 @@ All checked-in generated binding artifacts SHALL be reproducible by running `mak
 
 ### Requirement: Docs, demo, and CI target the declared release
 
-README version statements, the demo's `compatibility_minimum` and project features, and the CI workflow Godot download URLs SHALL reference the same Godot 4.8-stable release as the bundled headers.
+README version statements, the demo's `compatibility_minimum` and project features, and all GHA workflow Godot download URLs (including `ci_build_godot_*`) SHALL reference the same Godot 4.8-stable release as the bundled headers.
 
 #### Scenario: Version references agree
-- **WHEN** documentation, demo configuration, and CI workflows are searched for Godot version references
+- **WHEN** documentation, demo configuration, and all GitHub Actions workflow YAML files are searched for Godot version references
 - **THEN** they consistently name Godot 4.8 / 4.8-stable with no stale 4.7 references.

@@ -30,7 +30,7 @@ A trial refresh in this worktree showed:
 
 **Goals:**
 - Regenerate headers and all generated artifacts from the 4.8-stable binary.
-- Align README, demo config, and CI workflow downloads to 4.8-stable.
+- Align README, demo config, and all GHA workflow Godot downloads to 4.8-stable.
 - Verify codegen fixtures and the full test suite against the new bindings.
 
 **Non-Goals:**
@@ -56,6 +56,12 @@ A trial refresh in this worktree showed:
    tested.
 4. **Leave `goimports` optional.** It is absent on this machine; `go fmt` already
    formats the generated files and `make generate` handles missing goimports.
+5. **Replace the stale Godot source build in `ci_build_godot_*` with official
+   4.8-stable downloads.** Those helper workflows still built a 2023 Godot
+   commit from source; downloading the matching 4.8-stable release binaries
+   keeps every workflow that provisions Godot aligned and removes the obsolete
+   compile path. The active `ci_{linux,macos,windows}.yaml` workflows already
+   download 4.8-stable directly.
 
 ## Risks / Trade-offs
 

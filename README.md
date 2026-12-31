@@ -19,6 +19,24 @@ Here are some high level bullet points:
 * Not all variant types have been tested.
 * Go to [godot-go-demo-projects](https://github.com/godot-go/godot-go-demo-projects) to look at demo projects running a mix of godot-go and GDScript classes.
 
+## Supported Platforms
+
+CI builds and runs the full test suite on:
+
+| Platform | Architectures |
+|----------|---------------|
+| Linux    | amd64         |
+| Windows  | amd64         |
+| macOS    | arm64, amd64  |
+
+Other `GOOS`/`GOARCH` combinations may build with `-buildmode=c-shared`
+(see [Build the shared library](#4-build-the-shared-library)), but are not
+gated by CI.
+
+Web exports (WASM) are not supported: GDExtension web loading requires an
+Emscripten-built wasm module, and Go's `c-shared` buildmode cannot target
+`js/wasm` (no cgo, no dynamic library loading in the browser).
+
 ## Getting Started
 
 Requirements:

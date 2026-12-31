@@ -100,7 +100,187 @@ This will run the demo project in the test directory.
 
 The expected output can be found in the CI logs.
 
+### Using godot-go in your own project
 
+This walks through the smallest possible project: one Go class exposed to
+GDScript. Full working examples live in
+[godot-go-demo-projects](https://github.com/godot-go/godot-go-demo-projects)
+and in this repo's own [test/demo](test/demo) project.
+
+Suggested layout:
+
+    mygame/
+      project.godot
+      main.tscn
+      mygame.gdextension
+      lib/                # built extension libraries live here
+      go.mod
+      main.go
+      hello/hello.go
+
+#### 1. Add godot-go to your Go module
+
+    go mod init mygame
+    go get github.com/godot-go/godot-go@v0.3.75
+
+When developing against a local checkout instead, point the module at it:
+
+    go mod edit -replace github.com/godot-go/godot-go=/path/to/godot-go
+
+#### 2. Write the extension entry point
+
+The library is a Go `package main` built in `c-shared` mode. Its `//export`
+function name must match `entry_symbol` in the `.gdextension` file. At least
+one initialisation level must be registered or `Init()` refuses to start.
+
+```go
+package main
+
+import "C"
+
+import (
+    "mygame/hello"
+    "unsafe"
+
+    "github.com/godot-go/godot-go/pkg/core"
+    "github.com/godot-go/godot-go/pkg/ffi"
+    "github.com/godot-go/godot-go/pkg/gdclassimpl"
+)
+
+//export MyGameInit
+func MyGameInit(p_get_proc_address unsafe.Pointer, p_library unsafe.Pointer, r_initialization unsafe.Pointer) bool {
+    initObj := core.NewInitObject(
+        (ffi.GDExtensionInterfaceGetProcAddress)(p_get_proc_address),
+        (ffi.GDExtensionClassLibraryPtr)(p_library),
+        (*ffi.GDExtensionInitialization)(unsafe.Pointer(r_initialization)),
+    )
+
+    initObj.RegisterSceneInitializer(func() {
+        hello.RegisterClassHello()
+    })
+
+    initObj.RegisterSceneTerminator(func() {
+        hello.UnregisterClassHello()
+        gdclassimpl.DestroyAllCachedClassNames()
+    })
+
+    return initObj.Init()
+}
+
+func main() {}
+```
+
+#### 3. Define a class in Go
+
+A valid extension class must:
+
+* have a Go struct name equal to its reported Godot class name,
+* embed its parent class's generated `Impl` type as the **first** field,
+* report the parent name without the `Impl` suffix.
+
+```go
+package hello
+
+import (
+    "github.com/godot-go/godot-go/pkg/builtin"
+    "github.com/godot-go/godot-go/pkg/core"
+    "github.com/godot-go/godot-go/pkg/gdclassimpl"
+)
+
+type Hello struct {
+    gdclassimpl.NodeImpl
+}
+
+func NewHelloFromOwnerObject(owner *builtin.GodotObject) builtin.GDClass {
+    obj := &Hello{}
+    obj.SetGodotObjectOwner(owner)
+    return obj
+}
+
+func (h *Hello) GetClassName() string       { return "Hello" }
+func (h *Hello) GetParentClassName() string { return "Node" }
+
+func (h *Hello) SayHello() string { return "hello from Go" }
+
+func RegisterClassHello() {
+    core.ClassDBRegisterClass(NewHelloFromOwnerObject, []core.PropertyDescriptor{}, nil, func(t *Hello) {
+        core.ClassDBBindMethod(t, "SayHello", "say_hello", nil, nil)
+    })
+}
+
+func UnregisterClassHello() {
+    core.ClassDBUnregisterClass[*Hello]()
+}
+```
+
+`ClassDBBindMethod` binds the Go method `SayHello` as the GDScript method
+`say_hello`. Virtuals, signals, properties, typed method overloads, and
+varargs methods are covered in [docs/overview.md](docs/overview.md).
+
+#### 4. Build the shared library
+
+    mkdir -p lib
+    CGO_ENABLED=1 go build -buildmode=c-shared \
+        -o lib/libmygame-linux-amd64.so .
+
+Go also writes a matching `.h` file next to the output. For other targets set
+`GOOS`/`GOARCH` and the matching output name/extension (`*.dll` for Windows,
+`*.framework` for macOS) — for example Linux arm64:
+
+    CGO_ENABLED=1 GOOS=linux GOARCH=arm64 go build -buildmode=c-shared \
+        -o lib/libmygame-linux-arm64.so .
+
+#### 5. Declare the extension to Godot
+
+Create `mygame.gdextension` describing the entry symbol and where to find the
+built library per platform:
+
+    [configuration]
+
+    entry_symbol = "MyGameInit"
+    compatibility_minimum = "4.7"
+
+    [libraries]
+
+    linux.debug.x86_64 = "res://lib/libmygame-linux-amd64.so"
+    linux.release.x86_64 = "res://lib/libmygame-linux-amd64.so"
+    windows.debug.x86_64 = "res://lib/libmygame-windows-amd64.dll"
+    windows.release.x86_64 = "res://lib/libmygame-windows-amd64.dll"
+    macos.debug.x86_64 = "res://lib/libmygame-macos-amd64.framework"
+    macos.release.x86_64 = "res://lib/libmygame-macos-amd64.framework"
+
+Open the project in the Godot editor once (or run
+`godot --headless --path . --editor --quit`) so Godot imports the extension;
+it records the `.gdextension` in `project.godot` under `[native_extensions]`.
+From then on the classes are available in GDScript:
+
+```gdscript
+extends Node
+
+func _ready() -> void:
+    var hello := Hello.new()
+    print(hello.say_hello())
+```
+
+Then run the project:
+
+    godot --path .
+
+#### Notes
+
+* Keep `godot_headers/` in sync with the Godot binary you run
+  (`make update_godot_headers_from_binary`, then `make generate`); mismatched
+  headers and engine versions are the most common cause of mysterious load
+  failures.
+* On macOS the `c-shared` output is a plain Mach-O dylib, but naming it
+  `*.framework` matches the examples here: Godot falls back to `dlopen` when
+  the path is not a framework bundle, so the name works.
+* On Windows the extension library stays pinned in the process and cannot be
+  hot-reloaded — restart the process after rebuilding.
+* On musl systems (e.g. Alpine), see the Alpine / musl section above.
+* If Godot reports "Can't open dynamic library", check the library path in
+  your `.gdextension` file matches the actual filename and architecture, and
+  that the module was built with `-buildmode=c-shared`.
 
 ## Documentation
 

@@ -151,11 +151,10 @@ func wrapStaticVarcallNone0(fn func(), defaultValues []Variant, gdMethodName str
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet0[TImpl any, S selfTyped[TImpl], R RetCopyEncodable](fn func(*TImpl) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	storeRet := newVarCopyRetEncoder[R]()
 	destroy := newVarcallRetDestroyer[R]()
@@ -351,11 +350,10 @@ func wrapStaticVarcallNone1[A1 varArgSlot](fn func(A1), defaultValues []Variant,
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet1[TImpl any, S selfTyped[TImpl], A1 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -595,11 +593,10 @@ func wrapStaticVarcallNone2[A1 varArgSlot, A2 varArgSlot](fn func(A1, A2), defau
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet2[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -887,11 +884,10 @@ func wrapStaticVarcallNone3[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot](fn func
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet3[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -1227,11 +1223,10 @@ func wrapStaticVarcallNone4[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varA
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet4[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -1615,11 +1610,10 @@ func wrapStaticVarcallNone5[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varA
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet5[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, A5 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4, A5) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -2051,11 +2045,10 @@ func wrapStaticVarcallNone6[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varA
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet6[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, A5 varArgSlot, A6 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4, A5, A6) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -2535,11 +2528,10 @@ func wrapStaticVarcallNone7[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varA
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet7[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, A5 varArgSlot, A6 varArgSlot, A7 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4, A5, A6, A7) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -3067,11 +3059,10 @@ func wrapStaticVarcallNone8[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varA
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet8[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, A5 varArgSlot, A6 varArgSlot, A7 varArgSlot, A8 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4, A5, A6, A7, A8) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -3647,11 +3638,10 @@ func wrapStaticVarcallNone9[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varA
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet9[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, A5 varArgSlot, A6 varArgSlot, A7 varArgSlot, A8 varArgSlot, A9 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4, A5, A6, A7, A8, A9) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -4275,11 +4265,10 @@ func wrapStaticVarcallNone10[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 var
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet10[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, A5 varArgSlot, A6 varArgSlot, A7 varArgSlot, A8 varArgSlot, A9 varArgSlot, A10 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -4951,11 +4940,10 @@ func wrapStaticVarcallNone11[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 var
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet11[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, A5 varArgSlot, A6 varArgSlot, A7 varArgSlot, A8 varArgSlot, A9 varArgSlot, A10 varArgSlot, A11 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -5675,11 +5663,10 @@ func wrapStaticVarcallNone12[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 var
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet12[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, A5 varArgSlot, A6 varArgSlot, A7 varArgSlot, A8 varArgSlot, A9 varArgSlot, A10 varArgSlot, A11 varArgSlot, A12 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -6447,11 +6434,10 @@ func wrapStaticVarcallNone13[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 var
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet13[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, A5 varArgSlot, A6 varArgSlot, A7 varArgSlot, A8 varArgSlot, A9 varArgSlot, A10 varArgSlot, A11 varArgSlot, A12 varArgSlot, A13 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -7267,11 +7253,10 @@ func wrapStaticVarcallNone14[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 var
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet14[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, A5 varArgSlot, A6 varArgSlot, A7 varArgSlot, A8 varArgSlot, A9 varArgSlot, A10 varArgSlot, A11 varArgSlot, A12 varArgSlot, A13 varArgSlot, A14 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -8135,11 +8120,10 @@ func wrapStaticVarcallNone15[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 var
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet15[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, A5 varArgSlot, A6 varArgSlot, A7 varArgSlot, A8 varArgSlot, A9 varArgSlot, A10 varArgSlot, A11 varArgSlot, A12 varArgSlot, A13 varArgSlot, A14 varArgSlot, A15 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -9051,11 +9035,10 @@ func wrapStaticVarcallNone16[A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 var
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet16[TImpl any, S selfTyped[TImpl], A1 varArgSlot, A2 varArgSlot, A3 varArgSlot, A4 varArgSlot, A5 varArgSlot, A6 varArgSlot, A7 varArgSlot, A8 varArgSlot, A9 varArgSlot, A10 varArgSlot, A11 varArgSlot, A12 varArgSlot, A13 varArgSlot, A14 varArgSlot, A15 varArgSlot, A16 varArgSlot, R RetCopyEncodable](fn func(*TImpl, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16) R, defaultValues []Variant, gdMethodName string) varcallFn {
 	dec1 := newVarArgDecoder[A1]()
 	rel1 := newVarArgReleaser[A1]()
@@ -9505,9 +9488,9 @@ func wrapStaticVarcallVariadicNone(fn func(...Variant)) varcallFn {
 
 // variadic copy-constructor returns (design D5, borrow-echo-detection): the
 // handler receives raw Variants and never holds a borrow, so no echo
-// classification applies — the varcall release matrix (StringName/NodePath
-// destroy, containers no release) runs unconditionally, matching the
-// reflective variadic branch's hard-coded destroySource=true.
+// classification applies — the varcall release matrix (every copy-return
+// member destroys) runs unconditionally, matching the reflective variadic
+// branch's hard-coded destroySource=true.
 func wrapVarcallVariadicCopyRet[TImpl any, S selfTyped[TImpl], R RetCopyEncodable](fn func(*TImpl, ...Variant) R) varcallFn {
 	storeRet := newVarCopyRetEncoder[R]()
 	destroy := newVarcallRetDestroyer[R]()

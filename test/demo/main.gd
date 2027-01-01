@@ -44,6 +44,7 @@ func _ready():
 	await test_main_loop_callbacks(example)
 	assert_equal(example.test_singleton_helpers(), 0)
 	await test_string_boundary_marshalling(example)
+	test_builtin_leak_regressions(example)
 	await test_native_slice_marshalling(example)
 	test_variant_matrix_audit(example)
 	await test_ref_method_boundary(example)
@@ -303,6 +304,8 @@ func test_suite(i: int, example: Example):
 	assert_equal(example.call("test_consume_packed_vector2_array", _pv2a), _pv2a.size())
 	assert_equal(example.test_consume_packed_vector3_array(_pv3a), _pv3a.size())
 	assert_equal(example.call("test_consume_packed_vector3_array", _pv3a), _pv3a.size())
+	assert_equal(example.test_consume_packed_vector4_array(_pv4a), _pv4a.size())
+	assert_equal(example.call("test_consume_packed_vector4_array", _pv4a), _pv4a.size())
 	assert_equal(example.test_consume_packed_color_array(_pca), _pca.size())
 	assert_equal(example.call("test_consume_packed_color_array", _pca), _pca.size())
 
@@ -1007,6 +1010,54 @@ func test_string_boundary_marshalling(example: Example) -> void:
 	await get_tree().process_frame
 	assert_equal(example.test_string_copy_verify_release("retained_name"), 0)
 
+
+func test_builtin_leak_regressions(example: Example) -> void:
+	assert_equal(example.test_string_name_conversion_leak_probe(), 1)
+	# Reflective ptrcall PackedVector4Array decode must borrow the buffer; a
+	# leaked owned copy keeps each dropped buffer alive and shows up as static
+	# memory growth. 64 * 4096 Vector4 is ~4 MiB before the fix.
+	var before_pv4 := OS.get_static_memory_usage()
+	for _i in range(64):
+		var pv4 := PackedVector4Array()
+		pv4.resize(4096)
+		assert_equal(example.test_consume_packed_vector4_array(pv4), 4096)
+		pv4 = PackedVector4Array()
+	var after_pv4 := OS.get_static_memory_usage()
+	assert_true(after_pv4 <= before_pv4 + (1 << 20))
+
+	# Varcall returns of Go-created containers must release their source; a
+	# leaked Array keeps the contained RefCounted one reference above baseline.
+	var image := Image.new()
+	assert_equal(example.test_builtin_leak_probe_prepare(image), 1)
+	var base := example.test_builtin_leak_probe_ref_count()
+	assert_true(base > 0)
+
+	var typed_result = example.call("test_varcall_return_array_with_ref_typed")
+	assert_equal(typed_result.size(), 1)
+	assert_equal(example.test_builtin_leak_probe_ref_count(), base + 1)
+	typed_result = null
+	assert_equal(example.test_builtin_leak_probe_ref_count(), base)
+
+	var reflective_result = example.call("test_varcall_return_array_with_ref_reflective")
+	assert_equal(reflective_result.size(), 1)
+	assert_equal(example.test_builtin_leak_probe_ref_count(), base + 1)
+	reflective_result = null
+	assert_equal(example.test_builtin_leak_probe_ref_count(), base)
+
+	var echo_input := [image]
+	assert_equal(example.test_builtin_leak_probe_ref_count(), base + 1)
+	var typed_echo_out = example.call("test_echo_array", echo_input)
+	assert_equal(typed_echo_out, echo_input)
+	typed_echo_out = null
+	assert_equal(example.test_builtin_leak_probe_ref_count(), base + 1)
+	var reflective_echo_out = example.call("test_reflective_echo_array", echo_input)
+	assert_equal(reflective_echo_out, echo_input)
+	reflective_echo_out = null
+	assert_equal(example.test_builtin_leak_probe_ref_count(), base + 1)
+
+	echo_input = []
+	assert_equal(example.test_builtin_leak_probe_ref_count(), base)
+	assert_equal(example.test_builtin_leak_probe_cleanup(), 1)
 
 # support-native-slice-marshalling fixtures: Go native slice parameters decode
 # from every Packed*K kind. These probes assert the decode side; the echo pass

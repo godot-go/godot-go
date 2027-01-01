@@ -193,60 +193,36 @@ func TestEchoCompareAssertsNilForForeignReturn(t *testing.T) {
 	}
 }
 
-// TestVarcallRetDestroyerMatrix pins the varcall release matrix: only
-// StringName/NodePath release their Go-side source after the return Variant
-// is constructed; container varcall returns perform no return-path release
-// (their lifecycle follows the owned-copy argument rules).
+// TestVarcallRetDestroyerMatrix pins the varcall release matrix: every
+// RetCopyEncodable member releases its Go-side source after the return
+// Variant is constructed; the echo gate that can suppress this release is the
+// wrapper's, mirroring the reflective destroySource flag.
 func TestVarcallRetDestroyerMatrix(t *testing.T) {
-	if newVarcallRetDestroyer[StringName]() == nil {
-		t.Fatal("StringName varcall return must release its source")
+	cases := []struct {
+		name    string
+		nonNil  bool
+	}{
+		{"StringName", newVarcallRetDestroyer[StringName]() != nil},
+		{"NodePath", newVarcallRetDestroyer[NodePath]() != nil},
+		{"Callable", newVarcallRetDestroyer[Callable]() != nil},
+		{"Signal", newVarcallRetDestroyer[Signal]() != nil},
+		{"Array", newVarcallRetDestroyer[Array]() != nil},
+		{"Dictionary", newVarcallRetDestroyer[Dictionary]() != nil},
+		{"PackedByteArray", newVarcallRetDestroyer[PackedByteArray]() != nil},
+		{"PackedInt32Array", newVarcallRetDestroyer[PackedInt32Array]() != nil},
+		{"PackedInt64Array", newVarcallRetDestroyer[PackedInt64Array]() != nil},
+		{"PackedFloat32Array", newVarcallRetDestroyer[PackedFloat32Array]() != nil},
+		{"PackedFloat64Array", newVarcallRetDestroyer[PackedFloat64Array]() != nil},
+		{"PackedStringArray", newVarcallRetDestroyer[PackedStringArray]() != nil},
+		{"PackedVector2Array", newVarcallRetDestroyer[PackedVector2Array]() != nil},
+		{"PackedVector3Array", newVarcallRetDestroyer[PackedVector3Array]() != nil},
+		{"PackedVector4Array", newVarcallRetDestroyer[PackedVector4Array]() != nil},
+		{"PackedColorArray", newVarcallRetDestroyer[PackedColorArray]() != nil},
 	}
-	if newVarcallRetDestroyer[NodePath]() == nil {
-		t.Fatal("NodePath varcall return must release its source")
-	}
-	// Checked per concrete closure type: erasing a nil func into `any` would
-	// produce a non-nil interface and silently pass every assertion below.
-	if d := newVarcallRetDestroyer[Callable](); d != nil {
-		t.Fatal("Callable varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[Signal](); d != nil {
-		t.Fatal("Signal varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[Array](); d != nil {
-		t.Fatal("Array varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[Dictionary](); d != nil {
-		t.Fatal("Dictionary varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[PackedByteArray](); d != nil {
-		t.Fatal("PackedByteArray varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[PackedInt32Array](); d != nil {
-		t.Fatal("PackedInt32Array varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[PackedInt64Array](); d != nil {
-		t.Fatal("PackedInt64Array varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[PackedFloat32Array](); d != nil {
-		t.Fatal("PackedFloat32Array varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[PackedFloat64Array](); d != nil {
-		t.Fatal("PackedFloat64Array varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[PackedStringArray](); d != nil {
-		t.Fatal("PackedStringArray varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[PackedVector2Array](); d != nil {
-		t.Fatal("PackedVector2Array varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[PackedVector3Array](); d != nil {
-		t.Fatal("PackedVector3Array varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[PackedVector4Array](); d != nil {
-		t.Fatal("PackedVector4Array varcall return must not release its source")
-	}
-	if d := newVarcallRetDestroyer[PackedColorArray](); d != nil {
-		t.Fatal("PackedColorArray varcall return must not release its source")
+	for _, c := range cases {
+		if !c.nonNil {
+			t.Fatalf("%s varcall return must release its source", c.name)
+		}
 	}
 }
 

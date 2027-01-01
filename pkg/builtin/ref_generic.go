@@ -77,7 +77,13 @@ func (r *RefBase[T]) Unref() {
 		// to the caller (godot-cpp's Ref destructor does the same). Ignoring
 		// the return leaks the object at reference count 0.
 		if r.m_ref.Unreference() {
-			CallFunc_GDExtensionInterfaceObjectDestroy(ObjectArgPtr(r.m_ref))
+			// FFI.ObjectDestroy is nil in engine-free unit tests, where no
+			// GDExtension interface is loaded; a live engine always populates
+			// it, so guard the call to keep ownership tests runnable without
+			// the engine.
+			if FFI.ObjectDestroy != nil {
+				CallFunc_GDExtensionInterfaceObjectDestroy(ObjectArgPtr(r.m_ref))
+			}
 		}
 	}
 	r.m_ref = zero

@@ -1446,8 +1446,8 @@ func ClassDBBindVariadicValueMethod[TImpl any, S selfTyped[TImpl], R varRetSlot]
 
 // instance bind, variadic copy-constructor return family. No echo
 // suppression: the handler receives raw Variants and holds no borrows, so
-// the varcall release matrix (StringName/NodePath destroy their source,
-// containers no return-path release) applies unconditionally.
+// the varcall release matrix (every copy-return member destroys its source)
+// applies unconditionally.
 func ClassDBBindVariadicCopyRetMethod[TImpl any, S selfTyped[TImpl], R RetCopyEncodable](
 	t S,
 	fn func(*TImpl, ...Variant) R,

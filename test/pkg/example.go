@@ -1257,6 +1257,10 @@ func (e *Example) TestConsumePackedVector3Array(arr PackedVector3Array) int64 {
 	return arr.Size()
 }
 
+func (e *Example) TestConsumePackedVector4Array(arr PackedVector4Array) int64 {
+	return arr.Size()
+}
+
 func (e *Example) TestConsumePackedColorArray(arr PackedColorArray) int64 {
 	return arr.Size()
 }
@@ -1709,6 +1713,13 @@ func RegisterClassExample() {
 		ClassDBBindMethod(t, "TestReturnUint16", "test_return_uint16", nil, nil)
 		ClassDBBindMethod(t, "TestReturnFloat32", "test_return_float32", nil, nil)
 		ClassDBBindMethod(t, "TestGoStringRepeat", "test_go_string_repeat", nil, nil)
+		ClassDBBindMethod(t, "TestStringNameConversionLeakProbe", "test_string_name_conversion_leak_probe", nil, nil)
+		ClassDBBindMethod(t, "TestBuiltinLeakProbePrepare", "test_builtin_leak_probe_prepare", []string{"ref"}, nil)
+		ClassDBBindMethod(t, "TestBuiltinLeakProbeRefCount", "test_builtin_leak_probe_ref_count", nil, nil)
+		ClassDBBindMethod(t, "TestBuiltinLeakProbeCleanup", "test_builtin_leak_probe_cleanup", nil, nil)
+		ClassDBBindCopyRetMethod0(t, (*Example).TestVarcallReturnArrayWithRefTyped, "test_varcall_return_array_with_ref_typed", nil, nil)
+		ClassDBBindMethod(t, "TestVarcallReturnArrayWithRefReflective", "test_varcall_return_array_with_ref_reflective", nil, nil)
+		ClassDBBindMethod(t, "TestReflectiveEchoArray", "test_reflective_echo_array", []string{"v"}, nil)
 		ClassDBBindMethod(t, "TestStringParamTextConversion", "test_string_param_text_conversion", []string{"p_expected", "p_value"}, nil)
 		ClassDBBindMethod(t, "TestStringCopyStore", "test_string_copy_store", []string{"p_name"}, nil)
 		ClassDBBindMethod(t, "TestStringCopyVerifyRelease", "test_string_copy_verify_release", []string{"p_expected"}, nil)
@@ -1778,6 +1789,7 @@ func RegisterClassExample() {
 		ClassDBBindMethod(t, "TestConsumePackedStringArray", "test_consume_packed_string_array", []string{"v"}, nil)
 		ClassDBBindMethod(t, "TestConsumePackedVector2Array", "test_consume_packed_vector2_array", []string{"v"}, nil)
 		ClassDBBindMethod(t, "TestConsumePackedVector3Array", "test_consume_packed_vector3_array", []string{"v"}, nil)
+		ClassDBBindMethod(t, "TestConsumePackedVector4Array", "test_consume_packed_vector4_array", []string{"v"}, nil)
 		ClassDBBindMethod(t, "TestConsumePackedColorArray", "test_consume_packed_color_array", []string{"v"}, nil)
 		ClassDBBindMethod(t, "TestMutateArray", "test_mutate_array", []string{"v"}, nil)
 		ClassDBBindMethod(t, "TestCloneEchoArray", "test_clone_echo_array", []string{"v"}, nil)

@@ -15,7 +15,6 @@ The project is currently under heavy development. The API should be considered _
 Here are some high level bullet points:
 * You must have a minimum of Godot 4.8.
 * The tests confirm basic functionality.
-* Object, StringName, and built-in refcount lifetimes are covered by the test leak gates and regression probes. One documented bounded leak remains: returning an unmutated defensive clone as a borrow echo retains one reference per call (see `openspec/specs/borrow-echo-detection/spec.md`).
 * Not all variant types have been tested.
 * Go to [godot-go-demo-projects](https://github.com/godot-go/godot-go-demo-projects) to look at demo projects running a mix of godot-go and GDScript classes.
 

@@ -160,10 +160,10 @@ Add tests in two layers:
 
 ### Decision 5: README wording
 
-Replace the blanket "more than likely leaking memory" bullet with an accurate
-statement: leaks are gated and fixed for object/stringname/builtin refcount
-paths, with the documented bounded same-content clone leak noted by reference
-to the borrow-echo behavior. No code behavior depends on this text.
+Remove the blanket "more than likely leaking memory" bullet from the README
+entirely. The leak gates, regression probes, and the documented bounded
+same-content clone leak live in the specs and tests; no code behavior depends
+on the README text.
 
 ## Risks / Trade-offs
 

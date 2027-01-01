@@ -18,7 +18,7 @@
 
 ## 4. Documentation and integration verification
 
-- [x] 4.1 Update the README memory-leak bullet to state the gated/fixed lifetimes and the remaining documented bounded same-content clone leak; verify the text matches `openspec/specs/borrow-echo-detection/spec.md` and contains no blanket leak claim.
+- [x] 4.1 Remove the README memory-leak bullet entirely; verify the README contains no memory-leak claim.
 - [x] 4.2 Run `openspec validate --strict fix-remaining-builtin-leaks`, `make test_gate`, `make test_dispatch_budget`, `go test ./pkg/...`, and (with a Godot binary) `GODOT=... make test`; verify all pass, the new probes pass, and the engine leak/orphan gates stay clean.
 
 ## Workflow follow-up

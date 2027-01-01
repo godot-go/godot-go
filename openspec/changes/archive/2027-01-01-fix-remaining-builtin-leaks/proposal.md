@@ -38,8 +38,7 @@ orphan `StringName`s, so they cannot detect these built-in refcount leaks.
   varcall fresh container return must release its source (verified by a
   contained `RefCounted` reference count), with an echo case proving no
   double-release.
-- Update the README's memory-leak note to state the remaining known bounded
-  echo-clone leak accurately.
+- Remove the README's memory-leak note entirely.
 
 ## Capabilities
 

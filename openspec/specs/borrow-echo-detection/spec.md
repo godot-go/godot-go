@@ -11,19 +11,27 @@ Before any source release on a return path, the returned refcounted built-in SHA
 - **WHEN** a Go method returns the same borrowed argument it received, via either call style
 - **THEN** the output receives a fresh reference and the borrowed source is not released
 
-### Requirement: Non-Echo Source Release Depends On Type And Return Path
-Where a return path releases Go-created sources after encoding — ptrcall for all covered types (every covered type's ptrcall return copy-constructs and releases; `PackedVector4Array` was upgraded from a raw byte copy with no release), and varcall for `StringName`/`NodePath` — a value classified as owned (not an echo) SHALL be destroyed after encoding. Container values returned through varcall are not released by the return path (their varcall lifecycle is governed by owned-copy argument decoding and post-call release per `container-lifecycle-management`; that Go-created container sources are not released by the return encoder itself is recorded deferred behavior there).
+### Requirement: Non-Echo Source Release Applies To Both Return Paths
+A value classified as owned (not an echo) SHALL be destroyed after encoding on both ptrcall and varcall for every covered type: `StringName`, `NodePath`, `Callable`, `Signal`, `Array`, `Dictionary`, and the nine `Packed*Array` types.
 
 #### Scenario: Distinct value on a releasing path is destroyed after encoding
-- **WHEN** a Go method returns a StringName, NodePath (via either call style), or container (via ptrcall) whose bytes differ from every argument of the call
+- **WHEN** a Go method returns a `StringName`, `NodePath`, `Callable`, `Signal`, `Array`, `Dictionary`, or `Packed*Array` whose bytes differ from every argument of the call, through either ptrcall or varcall
 - **THEN** the source is classified as owned and destroyed after the output is encoded
 
-#### Scenario: Container returned via varcall has no return-path release
-- **WHEN** a Go method returns an `Array` or `Packed*Array` through the varcall return path
-- **THEN** the output Variant holds its own reference and the return path performs no source release; lifecycle accounting for the source follows the container capability's owned-copy rules
+#### Scenario: Fresh container returned via varcall releases its source
+- **WHEN** a Go method returns a freshly built `Array`, `Dictionary`, or `Packed*Array` through the varcall return path
+- **THEN** the output Variant holds its own reference and the return path destroys the Go-side source after encoding
+
+#### Scenario: Variadic return releases unconditionally
+- **WHEN** a variadic Go method returns a freshly built refcounted copy-return built-in
+- **THEN** no echo classification applies and the return path destroys the Go-side source after encoding
+
+#### Scenario: Echo on varcall defers release to owned-argument cleanup
+- **WHEN** a varcall passes a container argument and the Go method returns that argument unchanged
+- **THEN** the return encoder classifies it as an echo and does not destroy the source, and the post-call owned-argument cleanup releases the decoded copy exactly once, after the return Variant has been encoded
 
 ### Requirement: Same-Content Clones Are Misclassified As Echoes
-Content-based classification cannot distinguish an owned copy from the borrow it was cloned from when their bytes are identical — Godot copy constructors share storage (copy-on-write) and StringName interns data. An unmutated defensive clone returned through a path that would release it (ptrcall for all covered types; varcall for `StringName`/`NodePath`) SHALL be treated as a borrow echo, silently retaining exactly one reference per call; this bounded leak is accepted behavior and SHALL NOT crash or corrupt state. Methods that clone an argument and return it unmutated accept this leak; mutating the clone before returning, or returning a freshly built value, avoids it.
+Content-based classification cannot distinguish an owned copy from the borrow it was cloned from when their bytes are identical — Godot copy constructors share storage (copy-on-write) and StringName interns data. An unmutated defensive clone returned through a path that would release it (both ptrcall and varcall for all covered types) SHALL be treated as a borrow echo, silently retaining exactly one reference per call; this bounded leak is accepted behavior and SHALL NOT crash or corrupt state. Methods that clone an argument and return it unmutated accept this leak; mutating the clone before returning, or returning a freshly built value, avoids it.
 
 #### Scenario: Unmutated defensive clone leaks one reference per call
 - **WHEN** a Go method clones a borrowed container or interned-type argument without modifying it and returns the clone through a releasing return path
@@ -34,8 +42,12 @@ Content-based classification cannot distinguish an owned copy from the borrow it
 - **THEN** it is classified as owned and destroyed normally after encoding
 
 ### Requirement: Detection Spans The Refcounted Built-In Types
-The same classification mechanism SHALL apply to `StringName`, `NodePath`, `Array`, and the nine `Packed*Array` types wherever a return path performs source release. Dispatch styles whose methods receive raw Variants and never hold borrows (variadic calls) SHALL NOT apply echo suppression.
+The same classification mechanism SHALL apply to `StringName`, `NodePath`, `Callable`, `Signal`, `Array`, `Dictionary`, and the nine `Packed*Array` types wherever a return path performs source release. Dispatch styles whose methods receive raw Variants and never hold borrows (variadic calls) SHALL NOT apply echo suppression.
 
 #### Scenario: Variadic dispatch applies no echo suppression
 - **WHEN** a variadic Go method returns a refcounted built-in it constructed from raw Variants
 - **THEN** no echo classification applies and the source is released per the type-and-path matrix above
+
+#### Scenario: Varcall container echo is suppressed without double-release
+- **WHEN** a Go method returns an `Array` or `Dictionary` argument it received via varcall unchanged
+- **THEN** it is classified as a borrow echo so the return encoder does not destroy it, and the post-call owned-argument cleanup releases the decoded copy exactly once

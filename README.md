@@ -15,7 +15,6 @@ The project is currently under heavy development. The API should be considered _
 Here are some high level bullet points:
 * You must have a minimum of Godot 4.8.
 * The tests confirm basic functionality.
-* The bindings are more than likely leaking memory.
 * Not all variant types have been tested.
 * Go to [godot-go-demo-projects](https://github.com/godot-go/godot-go-demo-projects) to look at demo projects running a mix of godot-go and GDScript classes.
 

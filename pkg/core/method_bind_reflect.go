@@ -1005,14 +1005,7 @@ func reflectFuncCallArgsFromGDExtensionConstTypePtrSliceArgs(inst GDClass, suppl
 				v := *(*PackedVector3Array)(arg)
 				args[i+base] = reflect.ValueOf(v)
 			case PackedVector4Array:
-				pV := (*PackedVector4Array)(unsafe.Pointer(arg))
-				if pV == nil {
-					log.Panic("GDExtensionConstTypePtr is nil",
-						zap.Int("arg_index", i),
-						zap.Any("type", t),
-					)
-				}
-				v := NewPackedVector4ArrayWithPackedVector4Array(*pV)
+				v := *(*PackedVector4Array)(arg)
 				args[i+base] = reflect.ValueOf(v)
 			case PackedColorArray:
 				v := *(*PackedColorArray)(arg)

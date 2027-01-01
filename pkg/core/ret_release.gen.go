@@ -12,10 +12,9 @@ package core
 //   - ptrcall destroys the Go-side source of every copy-return family member
 //     after its copy constructor fills the return cell, unless the value is a
 //     borrow echo of a same-type call argument;
-//   - varcall destroys the source only for StringName and NodePath —
-//     container varcall returns are not released by the return path (their
-//     lifecycle follows the owned-copy argument rules of
-//     container-lifecycle-management);
+//   - varcall destroys the source of every copy-return family member after the
+//     return Variant is constructed, unless the value is a borrow echo; echo
+//     suppression keeps the post-call owned-argument release single-shot;
 //   - variadic dispatch never suppresses (raw Variants hold no borrows), so
 //     its wrappers use the varcall destroyer unconditionally.
 
@@ -87,19 +86,13 @@ func newEchoCompare[R RetCopyEncodable]() any {
 	}
 }
 
-// newVarcallRetDestroyer reproduces the varcall return release matrix:
-// StringName and NodePath release their Go-side source after the return
-// Variant is constructed (when not an echo); every other member returns nil,
-// meaning the return path performs no source release. The returned closure
-// destroys unconditionally — the echo gate is the wrapper's, mirroring how
-// the destroySource flag is computed upstream in the reflective path.
+// newVarcallRetDestroyer implements the varcall return release matrix: every
+// RetCopyEncodable member releases its Go-side source after the return
+// Variant is constructed. The returned closure destroys unconditionally — the
+// echo gate is the wrapper's, mirroring how the destroySource flag is
+// computed upstream in the reflective path.
 func newVarcallRetDestroyer[R RetCopyEncodable]() func(R) {
-	switch reflect.TypeFor[R]() {
-	case reflect.TypeFor[StringName](), reflect.TypeFor[NodePath]():
-		return func(r R) { r.RetDestroy() }
-	default:
-		return nil
-	}
+	return func(r R) { r.RetDestroy() }
 }
 
 // newVarCopyRetEncoder resolves the per-type Variant return encode at bind

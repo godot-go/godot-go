@@ -245,11 +245,10 @@ func wrapStaticVarcallValue{{ $n }}[{{ range $i, $_ := counts $n }}A{{ inc $i }}
 
 // instance binding, varcall copy-constructor return (design D5): the return
 // Variant is built through the type's Variant encoder (the reflective Variant
-// return matrix's case), the source is released only where the varcall matrix
-// releases (StringName/NodePath — the destroyer folds to nil for containers),
-// and the echo gate suppresses that release when the returned value byte-
-// matches a decoded same-type argument. Release order matches the reflective
-// path exactly: encode, source release, then owned-argument release.
+// return matrix's case), the source is released for every non-echo copy-return
+// value, and the echo gate suppresses that release when the returned value
+// byte-matches a decoded same-type argument. Release order matches the
+// reflective path exactly: encode, source release, then owned-argument release.
 func wrapVarcallCopyRet{{ $n }}[TImpl any, S selfTyped[TImpl]{{ range $i, $_ := counts $n }}, A{{ inc $i }} varArgSlot{{ end }}, R RetCopyEncodable](fn func(*TImpl{{ range $i, $_ := counts $n }}, A{{ inc $i }}{{ end }}) R, defaultValues []Variant, gdMethodName string) varcallFn {
 {{- range $i, $_ := counts $n }}
 	dec{{ inc $i }} := newVarArgDecoder[A{{ inc $i }}]()
@@ -402,9 +401,9 @@ func wrapStaticVarcallVariadicNone(fn func(...Variant)) varcallFn {
 
 // variadic copy-constructor returns (design D5, borrow-echo-detection): the
 // handler receives raw Variants and never holds a borrow, so no echo
-// classification applies — the varcall release matrix (StringName/NodePath
-// destroy, containers no release) runs unconditionally, matching the
-// reflective variadic branch's hard-coded destroySource=true.
+// classification applies — the varcall release matrix (every copy-return
+// member destroys) runs unconditionally, matching the reflective variadic
+// branch's hard-coded destroySource=true.
 func wrapVarcallVariadicCopyRet[TImpl any, S selfTyped[TImpl], R RetCopyEncodable](fn func(*TImpl, ...Variant) R) varcallFn {
 	storeRet := newVarCopyRetEncoder[R]()
 	destroy := newVarcallRetDestroyer[R]()

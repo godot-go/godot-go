@@ -481,32 +481,74 @@ func GDExtensionVariantPtrFromReflectValue(value reflect.Value, rOut GDExtension
 			RIDEncoder.EncodeVariantPtrArg(inst, rOut)
 		case Callable:
 			CallableEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case Signal:
 			SignalEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case Dictionary:
 			DictionaryEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case Array:
 			ArrayEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case PackedByteArray:
 			PackedByteArrayEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case PackedInt32Array:
 			PackedInt32ArrayEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case PackedInt64Array:
 			PackedInt64ArrayEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case PackedFloat32Array:
 			PackedFloat32ArrayEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case PackedFloat64Array:
 			PackedFloat64ArrayEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case PackedStringArray:
 			PackedStringArrayEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case PackedVector2Array:
 			PackedVector2ArrayEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case PackedVector3Array:
 			PackedVector3ArrayEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case PackedVector4Array:
 			PackedVector4ArrayEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		case PackedColorArray:
 			PackedColorArrayEncoder.EncodeVariantPtrArg(inst, rOut)
+			if destroySource {
+				inst.Destroy()
+			}
 		default:
 			log.Panic("unhandled array type to GDExtensionTypePtr",
 				zap.Any("value", value),
